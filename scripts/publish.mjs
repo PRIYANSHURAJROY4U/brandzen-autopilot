@@ -9,7 +9,10 @@ const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
 const date = pickDate(args.find((a) => !a.startsWith("--")));
 const token = process.env.IG_ACCESS_TOKEN?.trim();
-const API = `https://graph.instagram.com/${process.env.IG_API_VERSION || "v24.0"}`;
+// Instagram-login tokens (IGAA...) use graph.instagram.com; Facebook/unified-login tokens (EAA...) use
+// graph.facebook.com with the Instagram account id in IG_USER_ID.
+const FB = token?.startsWith("EAA");
+const API = `https://graph.${FB ? "facebook" : "instagram"}.com/${process.env.IG_API_VERSION || "v24.0"}`;
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "brand", "config.json"), "utf8"));
 const handle = config.handle.replace(/^@/, "").toLowerCase();
 
@@ -48,9 +51,10 @@ async function waitReady(id, label) {
 
 try {
   // 1. Right account?
-  const me = await api("GET", "me", { fields: "user_id,username" });
+  if (FB && !process.env.IG_USER_ID) fail("Facebook-type token: set the IG_USER_ID repo variable to the @brandzen4u Instagram account id.");
+  const me = FB ? await api("GET", process.env.IG_USER_ID.trim(), { fields: "id,username" }) : await api("GET", "me", { fields: "user_id,username" });
   if (me.username?.toLowerCase() !== handle) fail(`Token belongs to @${me.username}, not @${handle}. Nothing posted.`);
-  const uid = me.user_id ?? me.id;
+  const uid = FB ? me.id : (me.user_id ?? me.id);
   if (args.includes("--check")) {
     const lim = await api("GET", `${uid}/content_publishing_limit`, { fields: "quota_usage,config" });
     done("check", `Instagram token OK: @${me.username}, publishing allowed (${lim.data?.[0]?.quota_usage ?? 0} of ${lim.data?.[0]?.config?.quota_total ?? "?"} posts used in 24 h). Nothing posted.`);

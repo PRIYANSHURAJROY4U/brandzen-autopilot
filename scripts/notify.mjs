@@ -19,7 +19,8 @@ if (text === "--made") {
   else text = `BrandZen ${date} is ${post.status}: "${post.hook}"${post.review?.notes ? `\nReviewer: ${post.review.notes}` : ""}${run}`;
 }
 console.log(text);
-const { TELEGRAM_BOT_TOKEN: bot, TELEGRAM_CHAT_ID: chat } = process.env;
+const bot = process.env.TELEGRAM_BOT_TOKEN?.trim();
+const chat = process.env.TELEGRAM_CHAT_ID?.trim();
 if (!bot || !chat) {
   console.log("(Telegram not set up: message printed only)");
   process.exit(0);

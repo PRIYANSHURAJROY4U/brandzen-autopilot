@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { output } from "./lib.mjs";
 
-const token = process.env.IG_ACCESS_TOKEN;
+const token = process.env.IG_ACCESS_TOKEN?.trim();
 if (!token) {
   output("message", "IG_ACCESS_TOKEN is not set, nothing to refresh.");
   process.exit(0);

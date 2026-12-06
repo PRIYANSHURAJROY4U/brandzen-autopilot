@@ -8,7 +8,7 @@ import { ROOT, pickDate, readPost, writePost, mediaUrls, updateLog, output } fro
 const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
 const date = pickDate(args.find((a) => !a.startsWith("--")));
-const token = process.env.IG_ACCESS_TOKEN;
+const token = process.env.IG_ACCESS_TOKEN?.trim();
 const API = `https://graph.instagram.com/${process.env.IG_API_VERSION || "v24.0"}`;
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "brand", "config.json"), "utf8"));
 const handle = config.handle.replace(/^@/, "").toLowerCase();

@@ -63,7 +63,7 @@ try {
   if (!post) done("none", `No BrandZen post was made for ${date}, nothing posted.`);
   if (post.status === "posted") done("posted-already", `Already posted: ${post.link}`);
   // --force (owner said "post" on Telegram): a held post that passed review may go out now.
-  if (args.includes("--force") && post.status === "held") post.status = "ready";
+  if (args.includes("--force") && ["held", "awaiting-approval"].includes(post.status)) post.status = "ready";
   if (post.status !== "ready") done("held", `BrandZen ${date} not posted: status is "${post.status}".`);
   if (post.review?.verdict !== "PASS") done("held", `BrandZen ${date} not posted: no reviewer PASS.`);
 

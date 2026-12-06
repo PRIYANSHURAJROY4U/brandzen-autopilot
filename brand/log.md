@@ -6,4 +6,4 @@
 | 2026-12-06 | reel | Chaar alag vendors, phir bhi growth zero? | GROW | posted | https://www.instagram.com/brandzen4u/reel/DgnTWauCdCx/ |
 | 2026-12-07 | reel | Badi sale chal rahi hai. Aap kya karoge? (bundle, personal touch, early access) | BUNDLE | held |  |
 | 2026-12-08 | carousel | Your store has 24 days to fix this (e-commerce rules 1 Jan 2027) | STORE | ready |  |
-| 2026-12-09 | reel | Funny ad banane ke liye budget nahi chahiye | FUNNY | ready | |
+| 2026-12-09 | reel | Funny ad banane ke liye budget nahi chahiye | FUNNY | posted | https://www.instagram.com/reel/Dgn1-VNKVpl/ |

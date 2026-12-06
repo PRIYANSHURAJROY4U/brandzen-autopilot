@@ -43,6 +43,8 @@ for (const u of result) {
     await reply(`No cloud post for ${date}, nothing to ${cmd}.`);
   } else if (post.status === "posted") {
     await reply(`Already posted: ${post.link}`);
+  } else if (!["ready", "held", "awaiting-approval"].includes(post.status)) {
+    await reply(post.status === "laptop" ? `${what} is the laptop's post today; the laptop posts it at 8 PM.` : `${what} can't be changed: status is "${post.status}".`);
   } else if (cmd === "post") {
     if (post.review?.verdict !== "PASS") await reply(`${what} did not pass review, so it can't be posted.`);
     else {

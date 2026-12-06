@@ -1,0 +1,57 @@
+// Read the owner's Telegram replies and act on them. Runs every few minutes from telegram-inbox.yml.
+// Commands (only from TELEGRAM_CHAT_ID, only messages from the last 30 minutes):
+//   post [date]     publish now (also releases a held post that passed review)   aliases: yes, approve, publish
+//   hold [date]     do not post it                                               aliases: stop, no
+//   release [date]  undo hold, post at 8 PM
+//   status [date]   what is queued
+// Date defaults to today (India). Actions run through the publish / hold workflows, so they queue safely.
+import { execFileSync } from "node:child_process";
+import { indiaDate, readPost, pagesBase } from "./lib.mjs";
+
+const bot = process.env.TELEGRAM_BOT_TOKEN?.trim();
+const chat = process.env.TELEGRAM_CHAT_ID?.trim();
+if (!bot || !chat) {
+  console.log("Telegram not set up.");
+  process.exit(0);
+}
+const api = (m, body) =>
+  fetch(`https://api.telegram.org/bot${bot}/${m}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+const reply = (text) => api("sendMessage", { chat_id: chat, text, disable_web_page_preview: true });
+const dispatch = (wf, inputs) =>
+  execFileSync("gh", ["workflow", "run", wf, ...Object.entries(inputs).flatMap(([k, v]) => ["-f", `${k}=${v}`])], { stdio: "inherit" });
+
+const { result = [] } = await api("getUpdates", { timeout: 0, allowed_updates: ["message"] });
+const HELP = 'Reply with:\npost - publish today\'s post now\nhold - stop it\nrelease - undo hold (posts at 8 PM)\nstatus - what is queued\nAdd a date for another day, e.g. "post 2026-12-08".';
+const ALIAS = { yes: "post", approve: "post", publish: "post", stop: "hold", no: "hold" };
+let last = 0;
+for (const u of result) {
+  last = Math.max(last, u.update_id);
+  const m = u.message;
+  if (!m?.text || String(m.chat?.id) !== chat) continue; // only the owner's chat
+  if (Date.now() / 1000 - m.date > 30 * 60) continue; // ignore stale messages
+  const [w, d] = m.text.trim().toLowerCase().replace(/^\//, "").split(/\s+/);
+  const cmd = ALIAS[w] ?? w;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : indiaDate();
+  const post = readPost(date);
+  const what = post ? `${post.type} "${post.hook}"` : null;
+  console.log(`Command: ${cmd} ${date}`);
+  if (cmd === "status") {
+    await reply(post ? `${date}: ${what}\nStatus: ${post.status}${post.link ? `\n${post.link}` : `\nPreview: ${pagesBase()}/q/${date}/`}` : `No cloud post for ${date}.`);
+  } else if (!["post", "hold", "release"].includes(cmd)) {
+    await reply(HELP);
+  } else if (!post) {
+    await reply(`No cloud post for ${date}, nothing to ${cmd}.`);
+  } else if (post.status === "posted") {
+    await reply(`Already posted: ${post.link}`);
+  } else if (cmd === "post") {
+    if (post.review?.verdict !== "PASS") await reply(`${what} did not pass review, so it can't be posted.`);
+    else {
+      dispatch("publish.yml", { date, force: "true" });
+      await reply(`OK, posting ${what} now. The link follows in a minute or two.`);
+    }
+  } else {
+    dispatch("hold.yml", { date, action: cmd });
+    await reply(cmd === "hold" ? `OK, holding ${what}. It won't be posted.` : `OK, releasing ${what}. It posts at 8 PM.`);
+  }
+}
+if (last) await api("getUpdates", { offset: last + 1, timeout: 0 }); // mark handled

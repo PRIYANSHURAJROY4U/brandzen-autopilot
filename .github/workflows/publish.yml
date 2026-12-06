@@ -12,6 +12,10 @@ on:
         description: "Dry run: check token and media, post nothing"
         type: boolean
         default: false
+      force:
+        description: "Post even if held (it must have passed review)"
+        type: boolean
+        default: false
       check_token:
         description: "Only check the Instagram token, post nothing"
         type: boolean
@@ -41,7 +45,8 @@ jobs:
           D: ${{ inputs.date }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
           CHECK: ${{ inputs.check_token && '--check' || '' }}
-        run: node scripts/publish.mjs "$D" $DRY $CHECK
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: node scripts/publish.mjs "$D" $DRY $CHECK $FORCE
       - name: Save status
         if: always()
         run: |

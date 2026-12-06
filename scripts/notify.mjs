@@ -14,7 +14,7 @@ if (text === "--made") {
   const run = process.env.GITHUB_SERVER_URL ? `\nRun: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : "";
   if (!post) text = `BrandZen: no post was made for ${date}.${run}`;
   else if (post.status === "ready")
-    text = `BrandZen ${post.type} ready for 8 PM: "${post.hook}" (review ${post.review?.score}/10)\nPreview: ${pagesBase()}/q/${date}/\nTo stop it: GitHub app > Actions > hold > Run workflow.`;
+    text = `BrandZen ${post.type} ready for 8 PM: "${post.hook}" (review ${post.review?.score}/10)\nPreview: ${pagesBase()}/q/${date}/\nReply "hold" to stop it, or "post" to post it now.`;
   else if (post.status === "awaiting-approval") text = `BrandZen ${post.type} waiting for your OK: "${post.hook}"\nPreview: ${pagesBase()}/q/${date}/`;
   else text = `BrandZen ${date} is ${post.status}: "${post.hook}"${post.review?.notes ? `\nReviewer: ${post.review.notes}` : ""}${run}`;
 }

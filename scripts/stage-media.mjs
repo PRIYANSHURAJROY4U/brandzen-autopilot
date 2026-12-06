@@ -12,8 +12,20 @@ const site = path.join(ROOT, "site");
 fs.mkdirSync(site, { recursive: true });
 fs.writeFileSync(path.join(site, ".nojekyll"), "");
 fs.writeFileSync(path.join(site, "index.html"), `<!doctype html><meta charset="utf-8"><title>BrandZen</title><p>BrandZen media. Latest: <a href="q/${date}/">${date}</a></p>`);
+// A Pages deploy replaces the whole site, so carry forward media of other queued posts from the live site.
+for (const d of fs.existsSync(QUEUE) ? fs.readdirSync(QUEUE) : []) {
+  const other = d !== date && readPost(d);
+  if (!other || !["ready", "awaiting-approval"].includes(other.status)) continue;
+  const dir = path.join(site, "q", d);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const name of [...other.files.map(servedName), "check.png", "index.html"]) {
+    const res = await fetch(`${pagesBase()}/q/${d}/${name}`);
+    if (res.ok) fs.writeFileSync(path.join(dir, name), Buffer.from(await res.arrayBuffer()));
+    else console.log(`Could not carry forward ${d}/${name} (${res.status})`);
+  }
+}
 if (!post) {
-  console.log(`No post.json for ${date}; staged an empty site.`);
+  console.log(`No post.json for ${date}; staged the site without it.`);
   process.exit(0);
 }
 const dir = path.join(site, "q", date);

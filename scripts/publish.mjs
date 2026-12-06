@@ -1,5 +1,5 @@
 // Publish a day's reviewed BrandZen post through the Instagram API (Instagram Login).
-// Usage: node scripts/publish.mjs [date] [--dry-run]
+// Usage: node scripts/publish.mjs [date] [--dry-run | --check]  (--check: token and permission only)
 // Env: IG_ACCESS_TOKEN (long-lived Instagram user token), optional IG_API_VERSION, PAGES_BASE.
 import fs from "node:fs";
 import path from "node:path";
@@ -27,11 +27,6 @@ const fail = (message) => {
 };
 
 if (!token) done("skipped", "IG_ACCESS_TOKEN is not set: cloud publishing is off, nothing posted.");
-const post = readPost(date);
-if (!post) done("none", `No BrandZen post was made for ${date}, nothing posted.`);
-if (post.status === "posted") done("posted-already", `Already posted: ${post.link}`);
-if (post.status !== "ready") done("held", `BrandZen ${date} not posted: status is "${post.status}".`);
-if (post.review?.verdict !== "PASS") done("held", `BrandZen ${date} not posted: no reviewer PASS.`);
 
 async function api(method, p, params = {}) {
   const body = new URLSearchParams({ ...params, access_token: token });
@@ -56,6 +51,15 @@ try {
   const me = await api("GET", "me", { fields: "user_id,username" });
   if (me.username?.toLowerCase() !== handle) fail(`Token belongs to @${me.username}, not @${handle}. Nothing posted.`);
   const uid = me.user_id ?? me.id;
+  if (args.includes("--check")) {
+    const lim = await api("GET", `${uid}/content_publishing_limit`, { fields: "quota_usage,config" });
+    done("check", `Instagram token OK: @${me.username}, publishing allowed (${lim.data?.[0]?.quota_usage ?? 0} of ${lim.data?.[0]?.config?.quota_total ?? "?"} posts used in 24 h). Nothing posted.`);
+  }
+  const post = readPost(date);
+  if (!post) done("none", `No BrandZen post was made for ${date}, nothing posted.`);
+  if (post.status === "posted") done("posted-already", `Already posted: ${post.link}`);
+  if (post.status !== "ready") done("held", `BrandZen ${date} not posted: status is "${post.status}".`);
+  if (post.review?.verdict !== "PASS") done("held", `BrandZen ${date} not posted: no reviewer PASS.`);
 
   // 2. Never post twice: is the hook already on the profile?
   const firstLine = post.caption.split("\n")[0].trim();

@@ -12,6 +12,10 @@ on:
         description: "Dry run: check token and media, post nothing"
         type: boolean
         default: false
+      check_token:
+        description: "Only check the Instagram token, post nothing"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -35,7 +39,8 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           D: ${{ inputs.date }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node scripts/publish.mjs "$D" $DRY
+          CHECK: ${{ inputs.check_token && '--check' || '' }}
+        run: node scripts/publish.mjs "$D" $DRY $CHECK
       - name: Save status
         if: always()
         run: |

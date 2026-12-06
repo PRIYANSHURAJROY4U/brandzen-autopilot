@@ -1,0 +1,90 @@
+{
+  "name": "BrandZen",
+  "aliases": [
+    "brandzen",
+    "brand zen",
+    "bz"
+  ],
+  "handle": "@brandzen4u",
+  "tagline": "Brand. Sell. Grow.",
+  "style": "futuristic",
+  "colors": {
+    "bg": "#0B0A12",
+    "accent": "#FF7A2F",
+    "accent2": "#2a1d3a",
+    "text": "#F5F1E8"
+  },
+  "endLine": "Brand. Sell. Grow.",
+  "palette": {
+    "dark": {
+      "bg": "#0B0A12",
+      "text": "#F5F1E8",
+      "mute": "#9C97A8",
+      "card": "#18151f",
+      "line": "#2c2736",
+      "accent": "#FF7A2F",
+      "onAccent": "#0B0A12",
+      "sel": "#5a2a10",
+      "ink": "#0B0A12",
+      "deep": "#2a1d3a",
+      "glow": "#3a1f12"
+    },
+    "light": {
+      "bg": "#F5F1E8",
+      "text": "#0B0A12",
+      "mute": "#6b6577",
+      "card": "#ffffff",
+      "line": "#e6dfd2",
+      "accent": "#E8601A",
+      "onAccent": "#ffffff",
+      "sel": "#ffd9bf",
+      "ink": "#0B0A12",
+      "deep": "#2a1d3a",
+      "glow": "#FFB37A"
+    }
+  },
+  "logo": "logo.png",
+  "logoRound": false,
+  "about": "Umbrella growth agency: brand and social media marketing (same services as SCALAE) plus e-commerce seller launch and growth (same services as SellandGrow). New account, launched December 2026.",
+  "services": [
+    "Social media management",
+    "Reels and content",
+    "Meta Ads",
+    "Local SEO",
+    "Branding",
+    "Online store launch",
+    "Meta and Google Ads for e-commerce",
+    "RTO and COD control",
+    "Creative testing",
+    "WhatsApp retention",
+    "AI reels"
+  ],
+  "verifiedFacts": [],
+  "voice": [
+    "Build the brand. Sell online. Grow, calmly.",
+    "Get seen. Then get sold.",
+    "Your brand, in flow.",
+    "One team, two engines"
+  ],
+  "cta": "Comment or DM GROW",
+  "neverSay": [
+    "Client names, logos or results from SCALAE or SellandGrow",
+    "Guaranteed results, leads, sales, followers or rankings",
+    "Invented follower counts, reviews, testimonials, prices or statistics",
+    "A phone number, email or website until the owner gives one",
+    "'Free' audit or any offer price, unless the owner says so"
+  ],
+  "hashtags": [
+    "#BrandZen",
+    "#BrandSellGrow",
+    "#DigitalMarketingIndia",
+    "#D2CIndia",
+    "#SocialMediaMarketing"
+  ],
+  "media": {},
+  "voiceover": {
+    "voice": "eleven:pHG3exaXQt8bmTWbaVOs",
+    "voiceName": "Viraj (ElevenLabs)",
+    "rate": "+6%"
+  }
+}

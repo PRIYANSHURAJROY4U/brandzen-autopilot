@@ -1,0 +1,8 @@
+# BrandZen post log
+
+| Date | Type | Topic / hook | Comment word | Status | Link |
+|---|---|---|---|---|---|
+| 2026-12-06 | carousel | Launch: Build the brand. Sell online. Grow, calmly. | GROW | posted | https://www.instagram.com/p/DgnSOvmkjH1/ |
+| 2026-12-06 | reel | Chaar alag vendors, phir bhi growth zero? | GROW | posted | https://www.instagram.com/brandzen4u/reel/DgnTWauCdCx/ |
+| 2026-12-07 | reel | Badi sale chal rahi hai. Aap kya karoge? (bundle, personal touch, early access) | BUNDLE | ready |  |
+| 2026-12-08 | carousel | Your store has 24 days to fix this (e-commerce rules 1 Jan 2027) | STORE | ready |  |

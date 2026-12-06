@@ -1,0 +1,17 @@
+{
+  "brand": "brandzen",
+  "tint": "#ffb37a",
+  "topic": "Meet BrandZen: one team for brand, social media and e-commerce growth",
+  "scenes": [
+    { "theme": "dark", "say": "चार अलग vendors, फिर भी growth zero?", "text": "Chaar alag *vendors,* phir bhi growth *zero?*", "visual": { "type": "hook", "kicker": "Business owners", "icon": "user" } },
+    { "theme": "light", "say": "Content कोई और, ads कोई और, website कोई और।", "text": "Content koi *aur,* ads koi *aur,* website koi aur.", "visual": { "type": "versus", "left": ["Content agency", "Ads freelancer", "Website wala"], "right": ["Ek team", "Ek plan", "Ek report"] } },
+    { "theme": "dark", "say": "इसीलिए हमने बनाया BrandZen. एक team, दो engines।", "text": "Isiliye humne banaya *BrandZen.* Ek team, do *engines.*", "visual": { "type": "stack", "title": "BrandZen", "items": [{ "icon": "bulb", "title": "Engine 1", "sub": "Brand and Social", "on": 5 }, { "icon": "cart", "title": "Engine 2", "sub": "Sell and Grow", "on": 7 }] } },
+    { "theme": "light", "say": "पहला engine: social media, reels, Meta ads और local SEO।", "text": "Pehla *engine:* social media, *reels,* Meta ads aur local SEO.", "visual": { "type": "profile", "handle": "your.brand", "category": "Local business", "steps": [{ "icon": "calendar", "label": "Calendar", "chips": ["Posts"], "on": 2 }, { "icon": "play", "label": "Reels", "chips": ["Hooks"], "on": 4 }, { "icon": "search", "label": "Local SEO", "chips": ["Google"], "on": 8 }], "button": "Follow" } },
+    { "theme": "dark", "say": "दूसरा engine: आपका online store, Razorpay, Shiprocket, सब setup।", "text": "Doosra *engine:* aapka online *store,* Razorpay, Shiprocket, sab setup.", "visual": { "type": "browser", "url": "yourstore.example", "headline": "Store live hai", "rows": [{ "title": "Razorpay", "sub": "Payments ready", "on": 5 }, { "title": "Shiprocket", "sub": "Shipping ready", "on": 6 }], "toast": "Setup complete" } },
+    { "theme": "light", "say": "Ads profit देखकर, सिर्फ likes नहीं। और COD returns भी कम।", "text": "Ads *profit* dekhkar, sirf likes nahi. Aur COD *returns* bhi kam.", "visual": { "type": "versus", "left": ["Sirf likes", "Zyada RTO"], "right": ["Profit per order", "Kam returns"] } },
+    { "theme": "dark", "say": "और AI reels, English, Hindi या Hinglish में, दिनों में।", "text": "Aur *AI* *reels,* English, Hindi ya Hinglish mein, dinon mein.", "visual": { "type": "phone", "hook": "Reel ready", "marks": [{ "label": "English", "on": 3 }, { "label": "Hindi", "on": 4 }, { "label": "Hinglish", "on": 6 }] } },
+    { "theme": "dark", "say": "Brand बनाओ, online बेचो, आराम से बढ़ो।", "text": "Brand *banao,* online *becho,* aaram se *badho.*", "visual": { "type": "stack", "items": [{ "icon": "star", "title": "Brand", "sub": "Banao", "on": 0 }, { "icon": "cart", "title": "Sell", "sub": "Online becho", "on": 2 }, { "icon": "chart", "title": "Grow", "sub": "Aaram se", "on": 4 }] } },
+    { "theme": "dark", "say": "शुरू करना है? Comment करो ग्रो, और follow करो।", "text": "Shuru karna hai? Comment karo *GROW,* aur follow karo.", "visual": { "type": "cta", "word": "GROW", "note": "Follow @brandzen4u" } },
+    { "theme": "dark", "visual": { "type": "end" } }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "D2C & online sellers",
+   "title": "Your store has\n*24 days*\nto fix this",
+   "lead": "New e-commerce rules start 1 January 2027. Here's a 5-point store check. Save it."
+  },
+  {
+   "type": "list",
+   "kicker": "What's changing",
+   "title": "The rules target *tricks*",
+   "items": [
+    {
+     "h": "Dark patterns",
+     "p": "Fake urgency, forced action and subscription traps."
+    },
+    {
+     "h": "Hidden charges",
+     "p": "Fees that only appear at the last step of checkout."
+    },
+    {
+     "h": "Misleading price claims",
+     "p": "Discounts and 'old prices' that aren't real."
+    },
+    {
+     "h": "Missing seller details",
+     "p": "Who sells it and how buyers reach you."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "Store check · 1 to 3",
+   "title": "Start with *checkout*",
+   "items": [
+    {
+     "h": "Remove fake timers",
+     "p": "No countdowns or 'only 2 left' unless it's true."
+    },
+    {
+     "h": "Show the full price early",
+     "p": "Delivery, COD and convenience fees before the last step."
+    },
+    {
+     "h": "Keep discounts honest",
+     "p": "The 'old price' must be a price you really charged."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "Store check · 4 and 5",
+   "title": "Then add-ons and *pages*",
+   "items": [
+    {
+     "h": "No pre-ticked add-ons",
+     "p": "Insurance, gift wrap or tips only if the buyer opts in."
+    },
+    {
+     "h": "Add seller details",
+     "p": "Business name, address, contact and return policy, easy to find."
+    }
+   ],
+   "start": 4
+  },
+  {
+   "type": "versus",
+   "kicker": "Before vs after",
+   "title": "Same store, *cleaner*",
+   "rows": [
+    [
+     "'Only 2 left!' (always)",
+     "Real stock only"
+    ],
+    [
+     "Fees at the last step",
+     "Full price upfront"
+    ],
+    [
+     "Pre-ticked add-ons",
+     "Opt-in add-ons"
+    ],
+    [
+     "Fake 'old price'",
+     "Real old price"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "kicker": "Do it this week",
+   "title": "Four calm *steps*",
+   "items": [
+    {
+     "h": "Audit",
+     "p": "Click through your store like a new buyer."
+    },
+    {
+     "h": "Fix checkout",
+     "p": "Fees, timers and add-ons first."
+    },
+    {
+     "h": "Update pages",
+     "p": "Seller details and policies."
+    },
+    {
+     "h": "Check with your adviser",
+     "p": "This post is a summary, not legal advice."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "kicker": "Want the checklist?",
+   "title": "Comment *STORE*",
+   "lead": "We'll send the 5-point store check as a list.",
+   "button": "Comment \"STORE\"",
+   "sub": "Follow @brandzen4u for daily growth tips."
+  }
+ ]
+}

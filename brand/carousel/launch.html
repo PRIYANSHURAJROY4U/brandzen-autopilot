@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0A12;--card:#16141f;--line:#2a2635;--cream:#F5F1E8;--mute:#9C97A8;--sf:#FF7A2F;--sf2:#FFB37A}
+*{box-sizing:border-box}
+body{margin:0;background:#000;font-family:Sora,sans-serif;color:var(--cream)}
+.slide.c{justify-content:center;padding-top:130px;padding-bottom:120px}
+.slide.c .list{margin-top:44px;gap:18px}
+.slide.c .it{padding:24px 32px}
+.slide.c .k{margin-top:0}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--ink);padding:110px 96px 120px;display:flex;flex-direction:column}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 8%,rgba(255,122,47,.16),transparent 45%),radial-gradient(circle at 0% 100%,rgba(120,90,200,.12),transparent 50%);pointer-events:none}
+.top{position:absolute;top:56px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:var(--mute);letter-spacing:2px}
+.top b{color:var(--cream);font-weight:700;letter-spacing:0}
+.top b i{font-style:normal;color:var(--sf)}
+.foot{position:absolute;bottom:56px;left:96px;right:96px;display:flex;justify-content:space-between;font-size:24px;color:var(--mute)}
+.foot .sw{color:var(--sf);font-weight:600}
+.k{font-size:26px;letter-spacing:6px;text-transform:uppercase;color:var(--sf);font-weight:600;margin-top:60px}
+h1{font-size:104px;line-height:1.02;letter-spacing:-4px;margin:28px 0 0;font-weight:800}
+h2{font-size:80px;line-height:1.05;letter-spacing:-3px;margin:24px 0 0;font-weight:800}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-1px;color:var(--sf2)}
+p.lead{font-size:36px;line-height:1.45;color:#cfcad8;margin:36px 0 0;max-width:860px}
+.list{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+.it{display:flex;gap:28px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 34px}
+.it .n{flex:0 0 64px;height:64px;border-radius:50%;background:rgba(255,122,47,.14);color:var(--sf);display:grid;place-items:center;font-weight:700;font-size:26px}
+.it h3{margin:4px 0 6px;font-size:34px;font-weight:700;letter-spacing:-.5px}
+.it p{margin:0;font-size:28px;line-height:1.4;color:var(--mute)}
+.enso{position:absolute;right:-180px;bottom:-160px;width:820px;height:820px;opacity:.95}
+.pill{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:18px 30px;font-size:30px;margin:0 14px 18px 0;color:#d9d4e2;background:var(--card)}
+.pill.on{border-color:var(--sf);color:var(--sf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:48px 38px 30px}
+.col .tag{font-size:22px;letter-spacing:4px;color:var(--sf);text-transform:uppercase;font-weight:600}
+.col h3{font-size:46px;margin:14px 0 22px;letter-spacing:-1.5px;line-height:1.05}
+.col li{font-size:31px;line-height:1.35;color:#cfcad8;margin-bottom:22px;list-style:none;padding-left:34px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:12px;width:14px;height:14px;border-radius:50%;background:var(--sf)}
+.vs{margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.vs .row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:30px 0;font-size:36px}
+.vs .row span:last-child{color:var(--mute);font-size:29px}
+.steps{margin-top:70px;position:relative}
+.steps::before{content:"";position:absolute;left:41px;top:40px;bottom:40px;width:3px;background:linear-gradient(var(--sf),rgba(255,122,47,.1))}
+.st{display:flex;gap:36px;align-items:flex-start;margin-bottom:46px;position:relative}
+.st .d{flex:0 0 84px;height:84px;border-radius:50%;background:var(--ink);border:3px solid var(--sf);display:grid;place-items:center;font-size:30px;font-weight:700;color:var(--sf)}
+.st h3{margin:8px 0 6px;font-size:42px;letter-spacing:-1px}
+.st p{margin:0;font-size:28px;color:var(--mute);line-height:1.4}
+.big{font-size:240px;font-weight:800;letter-spacing:-12px;line-height:.9;color:var(--sf)}
+.cta{margin-top:auto;background:var(--sf);color:var(--ink);border-radius:36px;padding:44px 48px}
+.cta h3{margin:0;font-size:56px;letter-spacing:-2px;line-height:1.05}
+.cta p{margin:14px 0 0;font-size:30px;font-weight:500}
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="slide">
+  <div class="top"><b>Brand<i>Zen</i></b><span>@brandzen4u</span></div>
+  <div class="k">Hello, world</div>
+  <h1>Build the brand.<br>Sell online.<br><span class="serif">Grow, calmly.</span></h1>
+  <p class="lead">One growth team for your social media, reels, ads and online store.</p>
+  <svg class="enso" viewBox="0 0 1000 1000">%%MARK%%</svg>
+  <div class="foot"><span>01 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 2 problem -->
+<section class="slide c">
+  <div class="top"><b>Brand<i>Zen</i></b><span>The problem</span></div>
+  <div class="k">Sound familiar?</div>
+  <h2>Four vendors.<br>Zero <span class="serif">ownership.</span></h2>
+  <div class="vs">
+    <div class="row"><span>The content person</span><span>posts without a plan</span></div>
+    <div class="row"><span>The ads person</span><span>chases likes, not sales</span></div>
+    <div class="row"><span>The website person</span><span>vanishes after launch</span></div>
+    <div class="row"><span>The marketplace person</span><span>never sees your margins</span></div>
+  </div>
+  <p class="lead">Nobody owns the full picture. So growth stays stuck.</p>
+  <div class="foot"><span>02 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 3 two pillars -->
+<section class="slide c">
+  <div class="top"><b>Brand<i>Zen</i></b><span>What we do</span></div>
+  <div class="k">One team, two engines</div>
+  <h2>Get seen.<br>Then get <span class="serif">sold.</span></h2>
+  <div class="two">
+    <div class="col"><div class="tag">Engine 01</div><h3>Brand &amp; Social</h3>
+      <ul style="margin:0;padding:0"><li>Social media management</li><li>Reels &amp; content</li><li>Meta Ads</li><li>Local SEO</li><li>Branding</li></ul></div>
+    <div class="col"><div class="tag">Engine 02</div><h3>Sell &amp; Grow</h3>
+      <ul style="margin:0;padding:0"><li>Online store launch</li><li>Meta + Google Ads</li><li>RTO &amp; COD control</li><li>Creative testing</li><li>WhatsApp retention</li></ul></div>
+  </div>
+  <div class="foot"><span>03 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 4 brand & social -->
+<section class="slide c">
+  <div class="top"><b>Brand<i>Zen</i></b><span>Engine 01</span></div>
+  <div class="k">Brand &amp; Social</div>
+  <h2>A feed people<br><span class="serif">stop</span> scrolling for</h2>
+  <div class="list">
+    <div class="it"><div class="n">01</div><div><h3>Social media management</h3><p>Monthly calendar, posting, replies and festive campaigns.</p></div></div>
+    <div class="it"><div class="n">02</div><div><h3>Reels &amp; content</h3><p>Reels, carousels and posts built around one clear hook.</p></div></div>
+    <div class="it"><div class="n">03</div><div><h3>Meta Ads</h3><p>Targeted ads for calls, walk-ins, bookings and enquiries.</p></div></div>
+    <div class="it"><div class="n">04</div><div><h3>Local SEO &amp; branding</h3><p>Google Business Profile, reviews and a look people remember.</p></div></div>
+  </div>
+  <div class="foot"><span>04 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 5 sell & grow -->
+<section class="slide c">
+  <div class="top"><b>Brand<i>Zen</i></b><span>Engine 02</span></div>
+  <div class="k">Sell &amp; Grow</div>
+  <h2>E-commerce that<br>counts <span class="serif">profit,</span> not likes</h2>
+  <div class="list">
+    <div class="it"><div class="n">01</div><div><h3>Complete seller launch</h3><p>Domain, Shopify or WooCommerce, Razorpay, Shiprocket, pixel and first campaign.</p></div></div>
+    <div class="it"><div class="n">02</div><div><h3>Profit-first ads</h3><p>Meta and Google Ads judged on margin after spend, returns and shipping.</p></div></div>
+    <div class="it"><div class="n">03</div><div><h3>RTO &amp; COD control</h3><p>Order confirmation, risky pin-codes and courier mix, so fewer parcels come back.</p></div></div>
+    <div class="it"><div class="n">04</div><div><h3>Retention on WhatsApp</h3><p>Flows that turn first orders into repeat buyers.</p></div></div>
+  </div>
+  <div class="foot"><span>05 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 6 AI reels -->
+<section class="slide c">
+  <div class="top"><b>Brand<i>Zen</i></b><span>Studio</span></div>
+  <div class="k">AI reels studio</div>
+  <h2>Reels in <span class="serif">days,</span><br>not weeks</h2>
+  <p class="lead">AI visuals, voiceover and motion. Directed and checked by humans.</p>
+  <div style="margin-top:50px">
+    <span class="pill on">Product showcase</span><span class="pill">Explainer reels</span>
+    <span class="pill">UGC-style ads</span><span class="pill on">Festive &amp; sale drops</span>
+    <span class="pill">English</span><span class="pill">Hindi</span><span class="pill on">Hinglish</span>
+  </div>
+  <div class="list" style="margin-top:40px">
+    <div class="it"><div class="n">→</div><div><h3>Brief → Script → Generate → Deliver</h3><p>Ready-to-post 9:16 files, plus versions for ads.</p></div></div>
+  </div>
+  <div class="foot"><span>06 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 7 process -->
+<section class="slide c">
+  <div class="top"><b>Brand<i>Zen</i></b><span>How it works</span></div>
+  <div class="k">Every month</div>
+  <h2>Four calm steps</h2>
+  <div class="steps">
+    <div class="st"><div class="d">1</div><div><h3>Audit</h3><p>Profile, offer, numbers and nearby competitors.</p></div></div>
+    <div class="st"><div class="d">2</div><div><h3>Plan</h3><p>A calendar and budget built around your goals.</p></div></div>
+    <div class="st"><div class="d">3</div><div><h3>Create &amp; run</h3><p>Content, ads and store work, on schedule.</p></div></div>
+    <div class="st"><div class="d">4</div><div><h3>Report</h3><p>Plain numbers, and what we change next month.</p></div></div>
+  </div>
+  <div class="foot"><span>07 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 8 who -->
+<section class="slide c">
+  <div class="top"><b>Brand<i>Zen</i></b><span>Who we help</span></div>
+  <div class="k">Built for</div>
+  <h2>Local brands and<br><span class="serif">online sellers</span></h2>
+  <div style="margin-top:60px">
+    <span class="pill">🍽 Restaurants &amp; cafés</span><span class="pill">🦷 Clinics</span>
+    <span class="pill">💇 Salons</span><span class="pill">🏨 Hotels &amp; travel</span>
+    <span class="pill">🏡 Real estate</span><span class="pill on">🛒 D2C &amp; e-commerce</span>
+    <span class="pill">🚀 New sellers</span>
+  </div>
+  <p class="lead" style="margin-top:50px">Starting out, or ready to scale, there is a plan that fits your stage.</p>
+  <div class="foot"><span>08 / 09</span><span class="sw">Swipe →</span></div>
+</section>
+
+<!-- 9 CTA -->
+<section class="slide">
+  <div class="top"><b>Brand<i>Zen</i></b><span>@brandzen4u</span></div>
+  <div class="k">Let's begin</div>
+  <h2>Your brand,<br>in <span class="serif">flow.</span></h2>
+  <p class="lead">Tell us what you sell. We'll map your next 90 days.</p>
+  <svg class="enso" style="right:-120px;bottom:300px;width:560px;height:560px;opacity:.5" viewBox="0 0 1000 1000">%%MARK%%</svg>
+  <div class="cta"><h3>Comment or DM "GROW"</h3><p>Follow @brandzen4u for daily growth tips.</p></div>
+  <div class="foot"><span>09 / 09</span><span>Brand · Sell · Grow</span></div>
+</section>
+
+</body></html>

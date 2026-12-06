@@ -1,0 +1,50 @@
+name: publish
+# 8 PM India time: post today's reviewed post through the Instagram API.
+on:
+  schedule:
+    - cron: "30 14 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date YYYY-MM-DD (India). Blank = today"
+        required: false
+      dry_run:
+        description: "Dry run: check token and media, post nothing"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: brandzen
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish
+        id: pub
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          D: ${{ inputs.date }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/publish.mjs "$D" $DRY
+      - name: Save status
+        if: always()
+        run: |
+          git config user.name "brandzen-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand
+          git diff --cached --quiet || git commit -m "publish: ${{ steps.pub.outputs.result }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Notify
+        if: always() && steps.pub.outputs.result != 'skipped'
+        env:
+          MSG: ${{ steps.pub.outputs.message || 'BrandZen publish run failed, see GitHub Actions.' }}
+        run: node scripts/notify.mjs "$MSG"

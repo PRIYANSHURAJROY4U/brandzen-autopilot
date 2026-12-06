@@ -1,0 +1,44 @@
+{
+  "brand": "brandzen",
+  "handle": "@brandzen4u",
+  "profileUrl": "https://www.instagram.com/brandzen4u/",
+  "mode": "auto",
+  "modeNote": "auto = post at 8 PM if the reviewer passes it. manual = make and review, then wait for the owner to say 'post it'.",
+  "rotation": {
+    "Mon": "reel",
+    "Tue": "carousel",
+    "Wed": "reel",
+    "Thu": "carousel",
+    "Fri": "reel",
+    "Sat": "carousel",
+    "Sun": "question"
+  },
+  "pillars": [
+    "Marketing fundamentals and psychology (positioning, pricing, offers, consumer behaviour)",
+    "Branding and brand stories (what big and Indian brands did, and the lesson for small owners)",
+    "Social media and content growth (hooks, reels, carousels, algorithm changes)",
+    "Performance marketing (Meta and Google Ads, funnels, landing pages)",
+    "E-commerce and D2C selling (store launch, RTO and COD, marketplaces, retention)",
+    "Local business growth (restaurants, cafes, clinics, salons, hotels, real estate)",
+    "AI tools for marketing",
+    "Marketing news and viral campaigns in India (ad campaigns, brand moments, platform news)"
+  ],
+  "trendAccounts": [],
+  "trendAccountsNote": "Add Instagram handles (without @) of accounts in this niche to study. Empty = the scout uses hashtag pages and web search only.",
+  "trendHashtags": [
+    "marketing",
+    "digitalmarketing",
+    "marketingtips",
+    "branding",
+    "brandstrategy",
+    "contentmarketing",
+    "socialmediamarketing",
+    "marketingstrategy",
+    "d2cindia",
+    "ecommerceindia",
+    "smallbusinessindia",
+    "instagramgrowth"
+  ],
+  "language": "Hinglish for reels; simple English for carousels and questions",
+  "maxReelMB": 9.5
+}

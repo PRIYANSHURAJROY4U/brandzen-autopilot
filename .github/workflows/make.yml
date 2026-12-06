@@ -1,0 +1,79 @@
+name: make
+# 6 PM India time: scout, make, review and queue today's post. Media goes to GitHub Pages.
+on:
+  schedule:
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date YYYY-MM-DD (India). Blank = today"
+        required: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: brandzen
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Claude token present?
+        id: gate
+        env:
+          T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: if [ -n "$T" ]; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "::notice::CLAUDE_CODE_OAUTH_TOKEN not set, skipping"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.on
+      - uses: ./.github/actions/setup
+        if: steps.gate.outputs.on
+      - name: Date
+        if: steps.gate.outputs.on
+        env:
+          IN_DATE: ${{ inputs.date }}
+        run: |
+          D="$IN_DATE"; [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || D=""; [ -z "$D" ] && D=$(TZ=Asia/Kolkata date +%F)
+          echo "DATE=$D" >> "$GITHUB_ENV"; echo "WEEKDAY=$(date -d "$D" +%A)" >> "$GITHUB_ENV"
+      - name: Make, review, queue (Claude Code)
+        if: steps.gate.outputs.on
+        timeout-minutes: 75
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          npm install -g @anthropic-ai/claude-code > /dev/null
+          PROMPT=$(sed "s/DATE/$DATE/g; s/WEEKDAY/$WEEKDAY/g" .github/prompts/make.md)
+          claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 250
+      - name: Stage media for Pages
+        if: steps.gate.outputs.on
+        run: node scripts/stage-media.mjs "$DATE"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.on
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        if: steps.gate.outputs.on
+      - name: Save queue (text only) to the repo
+        if: steps.gate.outputs.on && always()
+        run: |
+          git config user.name "brandzen-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand engine/reels
+          git diff --cached --quiet || git commit -m "make: $DATE"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.on && always()
+        with:
+          name: post-${{ env.DATE }}
+          path: brand/queue/${{ env.DATE }}
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Notify
+        if: steps.gate.outputs.on && always()
+        run: node scripts/notify.mjs --made "$DATE"

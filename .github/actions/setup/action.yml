@@ -1,0 +1,23 @@
+name: setup
+description: Node, Python, ffmpeg, Playwright Chromium and the Remotion engine
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: |
+          package-lock.json
+          engine/package-lock.json
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+        pip install -q edge-tts
+        npm ci --no-audit --no-fund
+        npx playwright install --with-deps chromium
+        cd engine && npm ci --no-audit --no-fund && npx remotion browser ensure

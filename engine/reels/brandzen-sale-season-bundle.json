@@ -1,0 +1,191 @@
+{
+  "brand": "brandzen",
+  "tint": "#ffb37a",
+  "topic": "Marketplace year-end sales are live: 3 ways a small D2C store wins orders without matching discounts",
+  "scenes": [
+    {
+      "theme": "dark",
+      "say": "बड़ी sale चल रही है। आप क्या करोगे?",
+      "text": "Badi *sale* chal rahi hai. Aap kya *karoge?*",
+      "visual": {
+        "type": "hook",
+        "kicker": "Discount match mat karo",
+        "icon": "tag"
+      }
+    },
+    {
+      "theme": "light",
+      "say": "Discount match मत करो। तीन चीज़ें करो।",
+      "text": "Discount *match* mat karo. *Teen* cheezein karo.",
+      "visual": {
+        "type": "versus",
+        "left": [
+          "Aur discount",
+          "Margin khatam",
+          "Loss pe sale"
+        ],
+        "right": [
+          "Gift bundle",
+          "Personal touch",
+          "Early access"
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "say": "पहला, price मत गिराओ, bundle बनाओ। दो products, एक gift box।",
+      "text": "Pehla, price mat girao, *bundle* banao. Do products, ek *gift* box.",
+      "visual": {
+        "type": "stack",
+        "title": "Gift bundle",
+        "items": [
+          {
+            "icon": "tag",
+            "title": "Price cut nahi",
+            "sub": "Margin bachao",
+            "on": 1
+          },
+          {
+            "icon": "cart",
+            "title": "Do products",
+            "sub": "Ek gift box",
+            "on": 7
+          }
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "say": "Bundle को gift की तरह दिखाओ: नाम दो, photo अच्छी लो।",
+      "text": "Bundle ko *gift* ki tarah dikhao: naam do, *photo* achhi lo.",
+      "visual": {
+        "type": "browser",
+        "url": "yourstore.example",
+        "headline": "Christmas gift box",
+        "rows": [
+          {
+            "title": "Naam wala bundle",
+            "sub": "Gift ke liye ready",
+            "on": 6
+          },
+          {
+            "title": "Achhi photo",
+            "sub": "Box khula hua",
+            "on": 8
+          }
+        ],
+        "toast": "Bundle live"
+      }
+    },
+    {
+      "theme": "dark",
+      "say": "दूसरा, personal touch. हाथ से लिखा note और free gift wrap।",
+      "text": "Doosra, *personal* touch. Haath se likha *note* aur free gift wrap.",
+      "visual": {
+        "type": "phone",
+        "hook": "Unboxing moment",
+        "marks": [
+          {
+            "label": "Personal",
+            "on": 1
+          },
+          {
+            "label": "Note",
+            "on": 6
+          },
+          {
+            "label": "Gift wrap",
+            "on": 10
+          }
+        ]
+      }
+    },
+    {
+      "theme": "light",
+      "say": "तीसरा, WhatsApp पर पुराने customers को early access दो।",
+      "text": "Teesra, *WhatsApp* par purane customers ko *early* access do.",
+      "visual": {
+        "type": "chat",
+        "title": "Your Brand",
+        "messages": [
+          {
+            "from": "us",
+            "text": "Sale kal se, aapke liye aaj se",
+            "on": 1
+          },
+          {
+            "from": "them",
+            "text": "Wow, link bhejo!",
+            "on": 6
+          },
+          {
+            "from": "us",
+            "text": "Ye raha aapka link",
+            "on": 8
+          }
+        ],
+        "toast": "Purane customer wapas"
+      }
+    },
+    {
+      "theme": "dark",
+      "say": "Marketplace पर लोग price देखते हैं। आपके पास वो रिश्ता देखते हैं।",
+      "text": "Marketplace par log *price* dekhte hain. Aapke paas woh *rishta* dekhte hain.",
+      "visual": {
+        "type": "versus",
+        "left": [
+          "Sabse sasta",
+          "Koi naam nahi"
+        ],
+        "right": [
+          "Gift jaisa",
+          "Aapka rishta"
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "say": "Bundle, personal touch, early access। Sale आपकी भी होगी।",
+      "text": "*Bundle,* personal *touch,* early *access.* Sale aapki bhi hogi.",
+      "visual": {
+        "type": "stack",
+        "items": [
+          {
+            "icon": "tag",
+            "title": "Bundle",
+            "sub": "Price nahi, value",
+            "on": 0
+          },
+          {
+            "icon": "heart",
+            "title": "Personal touch",
+            "sub": "Note aur wrap",
+            "on": 2
+          },
+          {
+            "icon": "send",
+            "title": "Early access",
+            "sub": "WhatsApp pe",
+            "on": 4
+          }
+        ]
+      }
+    },
+    {
+      "theme": "dark",
+      "say": "ये try करोगे? Comment करो बंडल, और D2C दोस्त को भेजो।",
+      "text": "Ye try karoge? Comment karo *BUNDLE,* aur D2C dost ko bhejo.",
+      "visual": {
+        "type": "cta",
+        "word": "BUNDLE",
+        "note": "Try karoge? D2C founder ko bhejo"
+      }
+    },
+    {
+      "theme": "dark",
+      "visual": {
+        "type": "end"
+      }
+    }
+  ]
+}

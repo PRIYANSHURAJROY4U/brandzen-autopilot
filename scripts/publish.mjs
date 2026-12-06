@@ -1,0 +1,106 @@
+// Publish a day's reviewed BrandZen post through the Instagram API (Instagram Login).
+// Usage: node scripts/publish.mjs [date] [--dry-run]
+// Env: IG_ACCESS_TOKEN (long-lived Instagram user token), optional IG_API_VERSION, PAGES_BASE.
+import fs from "node:fs";
+import path from "node:path";
+import { ROOT, pickDate, readPost, writePost, mediaUrls, updateLog, output } from "./lib.mjs";
+
+const args = process.argv.slice(2);
+const dry = args.includes("--dry-run");
+const date = pickDate(args.find((a) => !a.startsWith("--")));
+const token = process.env.IG_ACCESS_TOKEN;
+const API = `https://graph.instagram.com/${process.env.IG_API_VERSION || "v24.0"}`;
+const config = JSON.parse(fs.readFileSync(path.join(ROOT, "brand", "config.json"), "utf8"));
+const handle = config.handle.replace(/^@/, "").toLowerCase();
+
+const done = (result, message) => {
+  console.log(message);
+  output("result", result);
+  output("message", message);
+  process.exit(0);
+};
+const fail = (message) => {
+  console.error(message);
+  output("result", "failed");
+  output("message", message);
+  process.exit(1);
+};
+
+if (!token) done("skipped", "IG_ACCESS_TOKEN is not set: cloud publishing is off, nothing posted.");
+const post = readPost(date);
+if (!post) done("none", `No BrandZen post was made for ${date}, nothing posted.`);
+if (post.status === "posted") done("posted-already", `Already posted: ${post.link}`);
+if (post.status !== "ready") done("held", `BrandZen ${date} not posted: status is "${post.status}".`);
+if (post.review?.verdict !== "PASS") done("held", `BrandZen ${date} not posted: no reviewer PASS.`);
+
+async function api(method, p, params = {}) {
+  const body = new URLSearchParams({ ...params, access_token: token });
+  const res = method === "GET" ? await fetch(`${API}/${p}?${body}`) : await fetch(`${API}/${p}`, { method, body });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.error) throw new Error(`${method} ${p}: ${json.error?.message ?? res.status}`);
+  return json;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitReady(id, label) {
+  for (let i = 0; i < 90; i++) {
+    const { status_code, status } = await api("GET", id, { fields: "status_code,status" });
+    if (status_code === "FINISHED") return;
+    if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`${label} container ${status_code}: ${status ?? ""}`);
+    await sleep(10e3);
+  }
+  throw new Error(`${label} container not ready after 15 minutes`);
+}
+
+try {
+  // 1. Right account?
+  const me = await api("GET", "me", { fields: "user_id,username" });
+  if (me.username?.toLowerCase() !== handle) fail(`Token belongs to @${me.username}, not @${handle}. Nothing posted.`);
+  const uid = me.user_id ?? me.id;
+
+  // 2. Never post twice: is the hook already on the profile?
+  const firstLine = post.caption.split("\n")[0].trim();
+  const recent = await api("GET", `${uid}/media`, { fields: "caption,permalink,timestamp", limit: "8" });
+  const dupe = recent.data?.find((m) => (m.caption ?? "").split("\n")[0].trim() === firstLine);
+  if (dupe) {
+    Object.assign(post, { status: "posted", link: dupe.permalink, postedAt: dupe.timestamp });
+    writePost(date, post);
+    updateLog(date, "posted", dupe.permalink, post);
+    done("posted-already", `Already on Instagram, marked posted: ${dupe.permalink}`);
+  }
+
+  // 3. Media must be live on GitHub Pages.
+  const urls = mediaUrls(date, post);
+  for (const u of urls) {
+    const r = await fetch(u, { method: "HEAD" });
+    const type = r.headers.get("content-type") ?? "";
+    if (!r.ok || !/^(image\/jpeg|video\/mp4)/.test(type)) fail(`Media not reachable (${r.status} ${type}): ${u}`);
+  }
+  if (dry) done("dry-run", `Dry run OK for @${me.username}: ${post.type}, ${urls.length} file(s), all reachable. Nothing posted.`);
+
+  // 4. Containers.
+  let creation;
+  if (post.type === "reel") {
+    creation = (await api("POST", `${uid}/media`, { media_type: "REELS", video_url: urls[0], caption: post.caption, share_to_feed: "true" })).id;
+    await waitReady(creation, "Reel");
+  } else if (urls.length === 1) {
+    creation = (await api("POST", `${uid}/media`, { image_url: urls[0], caption: post.caption })).id;
+    await waitReady(creation, "Image");
+  } else {
+    const children = [];
+    for (const u of urls) children.push((await api("POST", `${uid}/media`, { image_url: u, is_carousel_item: "true" })).id);
+    for (const c of children) await waitReady(c, "Slide");
+    creation = (await api("POST", `${uid}/media`, { media_type: "CAROUSEL", children: children.join(","), caption: post.caption })).id;
+    await waitReady(creation, "Carousel");
+  }
+
+  // 5. Publish and record.
+  const { id } = await api("POST", `${uid}/media_publish`, { creation_id: creation });
+  const { permalink } = await api("GET", id, { fields: "permalink" });
+  Object.assign(post, { status: "posted", link: permalink, mediaId: id, postedAt: new Date().toISOString() });
+  writePost(date, post);
+  updateLog(date, "posted", permalink, post);
+  output("link", permalink);
+  done("posted", `BrandZen ${post.type} is live: "${post.hook}" ${permalink}`);
+} catch (e) {
+  fail(`BrandZen ${date} NOT published: ${e.message}`);
+}

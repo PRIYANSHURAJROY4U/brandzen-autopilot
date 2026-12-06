@@ -1,0 +1,25 @@
+name: refresh-token
+# Keep the 60-day Instagram token alive (1st and 15th of each month).
+on:
+  schedule:
+    - cron: "0 4 1,15 * *"
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: r
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: node scripts/refresh-token.mjs
+      - if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MSG: ${{ steps.r.outputs.message || 'Instagram token refresh failed, see GitHub Actions.' }}
+        run: node scripts/notify.mjs "$MSG"

@@ -1,0 +1,9 @@
+{
+  "name": "brandzen-autopilot",
+  "private": true,
+  "type": "module",
+  "description": "BrandZen (@brandzen4u) daily Instagram autopilot: make, review, publish.",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

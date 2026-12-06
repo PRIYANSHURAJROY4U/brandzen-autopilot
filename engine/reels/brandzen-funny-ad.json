@@ -1,0 +1,17 @@
+{
+  "brand": "brandzen",
+  "tint": "#f2c14e",
+  "topic": "Indian brands are building ads on humour and creators; a small owner can copy the method with a phone",
+  "scenes": [
+    {"theme":"dark","say":"Funny ad के लिए budget नहीं चाहिए","text":"*Funny* ad ke liye *budget* nahi chahiye","visual":{"type":"hook","kicker":"Sirf phone kaafi hai","icon":"play"}},
+    {"theme":"light","say":"तीन step में बनता है। सिर्फ़ phone चाहिए।","text":"*Teen* step mein banta hai. Sirf *phone* chahiye.","visual":{"type":"versus","left":["Bada budget","Studio aur crew"],"right":["Phone camera","Ek funny idea"]}},
+    {"theme":"dark","say":"पहला, customer की रोज़ की एक problem चुनो।","text":"*Pehla,* customer ki roz ki ek *problem* chuno.","visual":{"type":"stack","title":"Step 1","items":[{"icon":"user","title":"Customer ki problem","sub":"Roz wali, relatable","on":4},{"icon":"bulb","title":"Sirf ek idea","sub":"Ek reel, ek baat","on":6}]}},
+    {"theme":"light","say":"दूसरा, उस problem में अपना product डालो, हँसी वाले अंदाज़ में।","text":"*Doosra,* us problem mein apna *product* dalo, hansi wale andaaz mein.","visual":{"type":"phone","hook":"Relatable scene","marks":[{"label":"Problem","on":2},{"label":"Product","on":5},{"label":"Funny twist","on":7}]}},
+    {"theme":"dark","say":"तीसरा, पंद्रह सेकंड में खत्म करो। आख़िर में offer।","text":"*Teesra,* pandrah second mein khatam karo. Aakhir mein *offer.*","visual":{"type":"browser","url":"yourcafe.example","headline":"Chhota funny reel","rows":[{"title":"Pandrah second","sub":"Jaldi baat poori","on":1},{"title":"End mein offer","sub":"Ek simple line","on":7}],"toast":"Reel ready"}},
+    {"theme":"light","say":"Ad का मकसद हँसाना नहीं, याद रखवाना है।","text":"Ad ka maksad *hansana* nahi, *yaad* rakhwana hai.","visual":{"type":"search","query":"funny cafe reel","results":[{"title":"Aapka funny reel","sub":"Log yaad rakhte hain"},{"title":"Ek aur boring post","sub":"Scroll ho gaya"}]}},
+    {"theme":"dark","say":"बड़े brands भी creators और humour पर भरोसा कर रहे हैं।","text":"Bade *brands* bhi creators aur *humour* par bharosa kar rahe hain.","visual":{"type":"chat","title":"Your Brand","messages":[{"from":"them","text":"Ye ad kisne banaya? Mast hai!","on":1},{"from":"us","text":"Ek funny idea, bas","on":7}],"toast":"Humour yaad rehta hai"}},
+    {"theme":"dark","say":"Problem, funny scene, offer। बस।","text":"*Problem,* funny *scene,* offer. Bas.","visual":{"type":"stack","items":[{"icon":"user","title":"Problem","sub":"Customer wali","on":0},{"icon":"camera","title":"Funny scene","sub":"Phone par","on":1},{"icon":"tag","title":"Offer","sub":"Ek line","on":3}]}},
+    {"theme":"dark","say":"ट्राई करोगे? Comment करो फनी, और दोस्त को भेजो।","text":"Try karoge? Comment karo *FUNNY,* aur dost ko bhejo.","visual":{"type":"cta","word":"FUNNY","note":"Try karoge? Dost ko bhejo"}},
+    {"theme":"dark","visual":{"type":"end"}}
+  ]
+}

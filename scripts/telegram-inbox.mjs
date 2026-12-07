@@ -20,6 +20,8 @@ const reply = (text) => api("sendMessage", { chat_id: chat, text, disable_web_pa
 const dispatch = (wf, inputs) =>
   execFileSync("gh", ["workflow", "run", wf, ...Object.entries(inputs).flatMap(([k, v]) => ["-f", `${k}=${v}`])], { stdio: "inherit" });
 
+const me = await api("getMe", {});
+console.log(`Bot: @${me.result?.username}`);
 const got = await api("getUpdates", { timeout: 0, allowed_updates: ["message"] });
 if (!got.ok) {
   console.log(`Telegram getUpdates error: ${got.error_code} ${got.description}`);

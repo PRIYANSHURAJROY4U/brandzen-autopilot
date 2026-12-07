@@ -38,7 +38,12 @@ for (const u of result) {
   last = Math.max(last, u.update_id);
   const m = u.message;
   if (!m?.text || String(m.chat?.id) !== chat) continue; // only the owner's chat
-  if (Date.now() / 1000 - m.date > 30 * 60) continue; // ignore stale messages
+  if (Date.now() / 1000 - m.date > 30 * 60) {
+    // Too old to act on safely: say so instead of staying silent.
+    const at = new Date((m.date + 5.5 * 3600) * 1000).toISOString().slice(11, 16);
+    await reply(`I missed your "${m.text.slice(0, 40)}" from ${at} (it is too old to act on). Send it again if you still need it.`);
+    continue;
+  }
   const [w, d] = m.text.trim().toLowerCase().replace(/^\//, "").split(/\s+/);
   const cmd = ALIAS[w] ?? w;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : indiaDate();

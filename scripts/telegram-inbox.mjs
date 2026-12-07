@@ -20,7 +20,15 @@ const reply = (text) => api("sendMessage", { chat_id: chat, text, disable_web_pa
 const dispatch = (wf, inputs) =>
   execFileSync("gh", ["workflow", "run", wf, ...Object.entries(inputs).flatMap(([k, v]) => ["-f", `${k}=${v}`])], { stdio: "inherit" });
 
-const { result = [] } = await api("getUpdates", { timeout: 0, allowed_updates: ["message"] });
+const got = await api("getUpdates", { timeout: 0, allowed_updates: ["message"] });
+if (!got.ok) {
+  console.log(`Telegram getUpdates error: ${got.error_code} ${got.description}`);
+  process.exit(1);
+}
+const result = got.result ?? [];
+const owner = result.filter((u) => String(u.message?.chat?.id) === chat);
+const fresh = owner.filter((u) => Date.now() / 1000 - u.message.date <= 30 * 60);
+console.log(`Updates: ${result.length}, from owner chat: ${owner.length}, fresh: ${fresh.length}, other chat ids end in: ${[...new Set(result.filter((u) => !owner.includes(u)).map((u) => String(u.message?.chat?.id ?? "?").slice(-3)))].join(",") || "-"}`);
 const HELP = 'Reply with:\npost - publish today\'s post now\nhold - stop it\nrelease - undo hold (posts at 8 PM)\nstatus - what is queued\nAdd a date for another day, e.g. "post 2026-12-08".';
 const ALIAS = { yes: "post", approve: "post", publish: "post", stop: "hold", no: "hold" };
 let last = 0;

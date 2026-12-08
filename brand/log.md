@@ -7,4 +7,4 @@
 | 2026-12-07 | reel | Badi sale chal rahi hai. Aap kya karoge? (bundle, personal touch, early access) | BUNDLE | laptop |  |
 | 2026-12-08 | carousel | Your store has 24 days to fix this (e-commerce rules 1 Jan 2027) | STORE | ready |  |
 | 2026-12-09 | reel | Funny ad banane ke liye budget nahi chahiye | FUNNY | posted | https://www.instagram.com/reel/Dgn1-VNKVpl/ |
-| 2026-12-08 | carousel | Raising ad budget? Fix these 3 first. | ADS | ready | |
+| 2026-12-08 | carousel | Raising ad budget? Fix these 3 first. | ADS | posted | https://www.instagram.com/p/DgrEJwbGqPK/ |

@@ -1,0 +1,102 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Meta Ads for owners",
+   "title": "Raising ad budget? *Fix these 3 first.*",
+   "lead": "Year-end is when many owners spend more on ads. More money on a weak ad just loses money faster."
+  },
+  {
+   "type": "list",
+   "kicker": "Before you spend more",
+   "title": "Fix these *3 things*",
+   "items": [
+    {
+     "h": "The creative",
+     "p": "Does the first 2 seconds stop the scroll? Show the product in use, not just a logo."
+    },
+    {
+     "h": "The offer",
+     "p": "Can a stranger say what you are selling and why now in one line?"
+    },
+    {
+     "h": "The landing page",
+     "p": "Does it load fast on a phone and show price and buy button without scrolling far?"
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "kicker": "Weak vs ready",
+   "title": "Is your ad *ready*?",
+   "rows": [
+    [
+     "Logo and long text",
+     "Product in use, one line"
+    ],
+    [
+     "Many offers at once",
+     "One offer, one end date"
+    ],
+    [
+     "Opens to home page",
+     "Opens to the exact product"
+    ],
+    [
+     "Slow page",
+     "Fast, phone-first page"
+    ]
+   ],
+   "lead": "If your ad looks like the first column, fix it before raising spend."
+  },
+  {
+   "type": "steps",
+   "kicker": "How to test",
+   "title": "Raise budget *the safe way*",
+   "items": [
+    {
+     "h": "Test 2 or 3 creatives",
+     "p": "Same offer, different first 2 seconds. Keep the one people respond to."
+    },
+    {
+     "h": "Raise a little at a time",
+     "p": "Increase in small steps, not double overnight."
+    },
+    {
+     "h": "Check after 3 days",
+     "p": "Look at cost per message or order, not likes."
+    },
+    {
+     "h": "Pause what is not working",
+     "p": "Move that money to the ad that is."
+    }
+   ]
+  },
+  {
+   "type": "pills",
+   "kicker": "What to watch",
+   "title": "Judge by *these*, not likes",
+   "pills": [
+    "Cost per message",
+    "Cost per order",
+    "Add to cart",
+    "Click-through rate",
+    "Messages started",
+    "Cost per link click"
+   ],
+   "on": [
+    0,
+    1
+   ],
+   "lead": "Pick one number that matches your goal and check it daily for 3 days."
+  },
+  {
+   "type": "cta",
+   "kicker": "Need a second pair of eyes?",
+   "title": "Comment *ADS* and we will help",
+   "lead": "Tell us what you sell. We will share what to check in your ad before you spend more.",
+   "button": "Comment ADS",
+   "sub": "Save this. Share with a founder friend."
+  }
+ ]
+}

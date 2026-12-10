@@ -1,0 +1,94 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Christmas sales plan",
+   "title": "15 days to Christmas. *Plan your sales.*",
+   "lead": "Christmas is 15 days away and New Year follows. Here is a simple 14-day plan for local businesses, starting today."
+  },
+  {
+   "type": "steps",
+   "kicker": "Day 1 to 2",
+   "title": "Pick *one offer*",
+   "items": [
+    {
+     "h": "One offer, one end date",
+     "p": "A combo, a bonus add-on or a slot deal. Not five offers at once."
+    },
+    {
+     "h": "One-line promise",
+     "p": "Can a stranger repeat it after one read? If not, simplify it."
+    },
+    {
+     "h": "Check your margin",
+     "p": "Make sure the offer still leaves you profit. Sales that lose money are not growth."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "kicker": "Day 3 to 5",
+   "title": "Make *simple creatives*",
+   "items": [
+    {
+     "h": "Show the real thing",
+     "p": "Your food, your salon work, your room, your clinic. Real photos build more trust than stock."
+    },
+    {
+     "h": "Offer in the first line",
+     "p": "Put the deal and the end date where the eye lands first."
+    },
+    {
+     "h": "Set up WhatsApp booking",
+     "p": "One tap to book or order. Write a ready reply for common questions."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "kicker": "Day 6 to 10",
+   "title": "Get it *in front of people*",
+   "items": [
+    {
+     "h": "Post and Stories daily",
+     "p": "Reel or carousel, then daily Stories with a countdown sticker."
+    },
+    {
+     "h": "Message past customers",
+     "p": "A short WhatsApp note to people who bought before. They are the easiest to reach."
+    },
+    {
+     "h": "Small local ad",
+     "p": "Target your area only. Send people straight to WhatsApp."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "kicker": "Last 4 days",
+   "title": "Add *honest urgency*",
+   "items": [
+    {
+     "h": "Real deadline",
+     "p": "Say the true last day. Fake urgency loses trust."
+    },
+    {
+     "h": "Reminder Story",
+     "p": "Post a last-chance Story each day with the booking link."
+    },
+    {
+     "h": "Thank and collect",
+     "p": "After each sale, ask for a review and a phone number to follow up."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "kicker": "Want help with this plan?",
+   "title": "Comment *PLAN* below",
+   "lead": "We will help you set up your 14-day Christmas plan.",
+   "button": "Comment PLAN",
+   "sub": "Save this for later"
+  }
+ ]
+}

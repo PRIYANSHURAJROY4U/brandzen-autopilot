@@ -12,6 +12,10 @@ on:
         description: "Dry run: pick the media, post nothing"
         type: boolean
         default: false
+      container_test:
+        description: "Let Instagram check the story file, post nothing"
+        type: boolean
+        default: false
       force:
         description: "Share even if it is already on the story"
         type: boolean
@@ -41,7 +45,8 @@ jobs:
           T: ${{ inputs.target || 'latest' }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
           FORCE: ${{ inputs.force && '--force' || '' }}
-        run: node scripts/story.mjs "$T" $DRY $FORCE
+          CT: ${{ inputs.container_test && '--container-test --force' || '' }}
+        run: node scripts/story.mjs "$T" $DRY $FORCE $CT
       - name: Save
         if: always()
         run: |

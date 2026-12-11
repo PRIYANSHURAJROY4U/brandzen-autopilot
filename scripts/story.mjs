@@ -3,11 +3,11 @@
 //   node scripts/story.mjs <date>     story for that day's cloud post (run by publish.yml right after posting)
 //   node scripts/story.mjs latest     story for the newest post on the profile
 //   node scripts/story.mjs new        story for any 8 PM post (cloud or laptop) not yet on the story (run by telegram-inbox.yml)
-// Flags: --dry-run (pick the media, post nothing), --force (post even if a story already followed the post).
+// Flags: --dry-run (pick the media, post nothing), --container-test (let Instagram check the story file, post nothing), --force (post even if a story already followed the post).
 // Shared post ids are kept in brand/stories.txt, so nothing is shared twice.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, readPost, mediaUrls, output } from "./lib.mjs";
+import { ROOT, QUEUE, readPost, mediaUrls, output } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
@@ -104,6 +104,13 @@ try {
   const isVideo = media.media_type === "VIDEO";
   const first = media.media_type === "CAROUSEL_ALBUM" ? media.children?.data?.[0] : media;
   let source = null;
+  // A cloud post has its own copy on GitHub Pages; Instagram will not fetch a video from its own CDN link.
+  if (!post) {
+    for (const d of fs.existsSync(QUEUE) ? fs.readdirSync(QUEUE) : []) {
+      const p = readPost(d);
+      if (p && (p.mediaId === media.id || p.link === media.permalink)) [post, date] = [p, d];
+    }
+  }
   if (post && date) {
     const own = mediaUrls(date, post)[0];
     if (await reachable(own)) source = own;
@@ -112,6 +119,12 @@ try {
   const sourceIsVideo = /\.mp4($|\?)/.test(source ?? "") || (source === first?.media_url && first?.media_type === "VIDEO");
   if (!source) fail(`No media URL for ${media.permalink}, no story.`);
   const what = isVideo ? "reel" : media.media_type === "CAROUSEL_ALBUM" ? "carousel (slide 1)" : "image";
+  // --container-test: build the story container and wait for Instagram to accept it, but never publish it.
+  if (args.includes("--container-test")) {
+    const id = (await api("POST", `${uid}/media`, { media_type: "STORIES", [sourceIsVideo ? "video_url" : "image_url"]: source })).id;
+    await waitReady(id);
+    done("dry-run", `Container test OK: Instagram accepted the ${what} from ${source.split("?")[0]} as a story. Not published.`);
+  }
   if (dry) done("dry-run", `Dry run: would share the ${what} ${media.permalink} to the story from ${source.split("?")[0]}. Nothing posted.`);
 
   // 3. Story container, publish. A video that Instagram refuses (for example over 60 s) falls back to the cover image.

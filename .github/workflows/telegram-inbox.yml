@@ -5,7 +5,7 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: write
 concurrency:
   group: telegram-inbox
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   inbox:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,3 +24,25 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
         run: node scripts/telegram-inbox.mjs
+      - name: Story for the laptop's evening post
+        id: st
+        if: always()
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: |
+          h=$(TZ=Asia/Kolkata date +%-H)
+          if [ "$h" -ge 20 ]; then node scripts/story.mjs new; else echo "Before 8 PM, no story check."; fi
+      - name: Save and notify
+        if: always() && steps.st.outputs.result == 'posted'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MSG: ${{ steps.st.outputs.message }}
+        run: |
+          git config user.name "brandzen-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand
+          git diff --cached --quiet || git commit -m "story: ${{ steps.st.outputs.result }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          node scripts/notify.mjs "$MSG"

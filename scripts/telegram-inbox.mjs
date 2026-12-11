@@ -4,6 +4,7 @@
 //   hold [date]     do not post it                                               aliases: stop, no
 //   release [date]  undo hold, post at 8 PM
 //   status [date]   what is queued
+//   story           share the latest post to the Instagram story
 // Date defaults to today (India). Actions run through the publish / hold workflows, so they queue safely.
 import { execFileSync } from "node:child_process";
 import { indiaDate, readPost, pagesBase } from "./lib.mjs";
@@ -14,8 +15,18 @@ if (!bot || !chat) {
   console.log("Telegram not set up.");
   process.exit(0);
 }
-const api = (m, body) =>
-  fetch(`https://api.telegram.org/bot${bot}/${m}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+// Retries network drops (ECONNRESET) a couple of times before giving up.
+const api = async (m, body) => {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${bot}/${m}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      return await r.json();
+    } catch (e) {
+      if (i >= 2) throw e;
+      await new Promise((res) => setTimeout(res, 3000));
+    }
+  }
+};
 const reply = (text) => api("sendMessage", { chat_id: chat, text, disable_web_page_preview: true });
 const dispatch = (wf, inputs) =>
   execFileSync("gh", ["workflow", "run", wf, ...Object.entries(inputs).flatMap(([k, v]) => ["-f", `${k}=${v}`])], { stdio: "inherit" });
@@ -31,7 +42,7 @@ const result = got.result ?? [];
 const owner = result.filter((u) => String(u.message?.chat?.id) === chat);
 const fresh = owner.filter((u) => Date.now() / 1000 - u.message.date <= 30 * 60);
 console.log(`Updates: ${result.length}, from owner chat: ${owner.length}, fresh: ${fresh.length}, other chat ids end in: ${[...new Set(result.filter((u) => !owner.includes(u)).map((u) => String(u.message?.chat?.id ?? "?").slice(-3)))].join(",") || "-"}`);
-const HELP = 'Reply with:\npost - publish today\'s post now\nhold - stop it\nrelease - undo hold (posts at 8 PM)\nstatus - what is queued\nAdd a date for another day, e.g. "post 2026-12-08".';
+const HELP = 'Reply with:\npost - publish today\'s post now\nhold - stop it\nrelease - undo hold (posts at 8 PM)\nstatus - what is queued\nstory - put the latest post on the story\nAdd a date for another day, e.g. "post 2026-12-08".';
 const ALIAS = { yes: "post", approve: "post", publish: "post", stop: "hold", no: "hold" };
 let last = 0;
 for (const u of result) {
@@ -50,7 +61,10 @@ for (const u of result) {
   const post = readPost(date);
   const what = post ? `${post.type} "${post.hook}"` : null;
   console.log(`Command: ${cmd} ${date}`);
-  if (cmd === "status") {
+  if (cmd === "story") {
+    dispatch("story.yml", { target: "latest" });
+    await reply("OK, sharing the latest post to the story. I'll confirm in a minute or two.");
+  } else if (cmd === "status") {
     await reply(post ? `${date}: ${what}\nStatus: ${post.status}${post.link ? `\n${post.link}` : `\nPreview: ${pagesBase()}/q/${date}/`}` : `No cloud post for ${date}.`);
   } else if (!["post", "hold", "release"].includes(cmd)) {
     await reply(HELP);

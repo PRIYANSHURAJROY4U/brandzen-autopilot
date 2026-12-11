@@ -1,0 +1,56 @@
+name: story
+# Share a post to the Instagram story. Also runs after every cloud publish (publish.yml)
+# and, for the laptop's 8 PM post, from telegram-inbox.yml in the evening.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "latest, new, or a date YYYY-MM-DD"
+        required: false
+        default: latest
+      dry_run:
+        description: "Dry run: pick the media, post nothing"
+        type: boolean
+        default: false
+      force:
+        description: "Share even if it is already on the story"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: brandzen
+  cancel-in-progress: false
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Story
+        id: st
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          T: ${{ inputs.target || 'latest' }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: node scripts/story.mjs "$T" $DRY $FORCE
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "brandzen-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand
+          git diff --cached --quiet || git commit -m "story: ${{ steps.st.outputs.result }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Notify
+        if: always() && (steps.st.outputs.result == 'posted' || steps.st.outputs.result == 'failed' || steps.st.outputs.result == '')
+        env:
+          MSG: ${{ steps.st.outputs.message || 'BrandZen story run failed, see GitHub Actions.' }}
+        run: node scripts/notify.mjs "$MSG"

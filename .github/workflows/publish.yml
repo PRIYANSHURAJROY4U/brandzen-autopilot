@@ -47,6 +47,17 @@ jobs:
           CHECK: ${{ inputs.check_token && '--check' || '' }}
           FORCE: ${{ inputs.force && '--force' || '' }}
         run: node scripts/publish.mjs "$D" $DRY $CHECK $FORCE
+      - name: Story
+        id: story
+        if: steps.pub.outputs.result == 'posted'
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          D: ${{ inputs.date }}
+        run: |
+          [ -n "$D" ] || D=$(TZ=Asia/Kolkata date +%F)
+          node scripts/story.mjs "$D"
       - name: Save status
         if: always()
         run: |
@@ -58,4 +69,7 @@ jobs:
         if: always() && steps.pub.outputs.result != 'skipped'
         env:
           MSG: ${{ steps.pub.outputs.message || 'BrandZen publish run failed, see GitHub Actions.' }}
-        run: node scripts/notify.mjs "$MSG"
+          STORY: ${{ steps.story.outputs.message }}
+        run: |
+          [ -z "$STORY" ] || MSG="$MSG"$'\n\n'"$STORY"
+          node scripts/notify.mjs "$MSG"

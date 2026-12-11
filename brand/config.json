@@ -40,5 +40,7 @@
     "instagramgrowth"
   ],
   "language": "Hinglish for reels; simple English for carousels and questions",
-  "maxReelMB": 9.5
+  "maxReelMB": 9.5,
+  "storyAfterPost": true,
+  "storyNote": "true = every auto-post (cloud and the laptop's 8 PM post) is also shared to the story. false = no stories."
 }

@@ -1,0 +1,17 @@
+{
+  "brand": "brandzen",
+  "tint": "#FF7A2F",
+  "topic": "Ad costs are rising, so test three hooks on a small budget and keep the winner",
+  "scenes": [
+    {"theme":"dark","say":"Ads महंगे हैं? Hook बदलो","text":"Ads *mehnge* hain? *Hook* badlo","visual":{"type":"hook","kicker":"Budget nahi, creative","icon":"bolt"}},
+    {"theme":"light","say":"तीन चीज़ें टेस्ट करो, budget नहीं।","text":"*Teen* cheezein test karo, *budget* nahi.","visual":{"type":"versus","left":["Budget badhao","Wahi purana ad"],"right":["Teen hook test","Winner rakho"]}},
+    {"theme":"dark","say":"पहला, एक product के लिए तीन अलग hook बनाओ।","text":"*Pehla,* ek product ke liye teen alag *hook* banao.","visual":{"type":"stack","title":"Step 1","items":[{"icon":"bulb","title":"Hook A","sub":"Problem se shuru","on":5},{"icon":"bulb","title":"Hook B","sub":"Sawaal se shuru","on":6},{"icon":"bulb","title":"Hook C","sub":"Offer se shuru","on":7}]}},
+    {"theme":"light","say":"हर hook तीन सेकंड का हो, सीधी बात।","text":"Har *hook* teen second ka ho, *seedhi* baat.","visual":{"type":"phone","hook":"Pehle 3 second","marks":[{"label":"Owner ko bulao","on":1},{"label":"Ek baat","on":6},{"label":"Seedha","on":7}]}},
+    {"theme":"dark","say":"दूसरा, सबको छोटे budget पर चलाओ, बराबर।","text":"*Doosra,* sabko chhote *budget* par chalao, barabar.","visual":{"type":"browser","url":"your.brand","headline":"Teen ad, same budget","rows":[{"title":"Teen ad","sub":"Chhota budget","on":1},{"title":"Same budget","sub":"Barabar","on":4}],"toast":"Barabar test"}},
+    {"theme":"light","say":"तीसरा, जो जीते, वही रखो। बाकी बंद।","text":"*Teesra,* jo jeete, wahi *rakho.* Baaki band.","visual":{"type":"search","query":"winner hook","results":[{"title":"Jo ad jeeta","sub":"Isko chalne do"},{"title":"Baaki do ad","sub":"Band kar do"}]}},
+    {"theme":"dark","say":"Landing page भी देखो, वहीं sale अटकती है।","text":"Landing *page* bhi dekho, wahin *sale* atakti hai.","visual":{"type":"browser","url":"your.store","headline":"Clear offer, ek button","rows":[{"title":"Saaf offer","sub":"Pehli line mein","on":0},{"title":"Ek button","sub":"Buy ya WhatsApp","on":5}],"toast":"Page fix"}},
+    {"theme":"light","say":"तीन hook, छोटा budget, एक winner। बस।","text":"*Teen* hook, chhota *budget,* ek winner. Bas.","visual":{"type":"stack","items":[{"icon":"bulb","title":"Teen hook","sub":"Alag alag","on":0},{"icon":"rupee","title":"Chhota budget","sub":"Barabar","on":2},{"icon":"star","title":"Ek winner","sub":"Wahi chalao","on":4}]}},
+    {"theme":"dark","say":"टेस्ट करोगे? Comment करो टेस्ट, और दोस्त को भेजो।","text":"Test karoge? Comment karo *TEST,* aur dost ko bhejo.","visual":{"type":"cta","word":"TEST","note":"Try karoge? Dost ko bhejo"}},
+    {"theme":"dark","visual":{"type":"end"}}
+  ]
+}

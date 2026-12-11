@@ -9,3 +9,4 @@
 | 2026-12-09 | reel | Funny ad banane ke liye budget nahi chahiye | FUNNY | posted | https://www.instagram.com/reel/Dgn1-VNKVpl/ |
 | 2026-12-08 | carousel | Raising ad budget? Fix these 3 first. | ADS | posted | https://www.instagram.com/p/DgrEJwbGqPK/ |
 | 2026-12-10 | carousel | 15 days to Christmas. Plan your sales. | PLAN | posted | https://www.instagram.com/p/DgwXydUloqB/ |
+| 2026-12-11 | reel | Ads mehnge hain? Hook badlo | TEST | ready | |

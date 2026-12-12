@@ -1,0 +1,96 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Year-end marketing audit",
+   "title": "Audit your *2026* marketing in 10 minutes",
+   "lead": "No tools. No agency. Just 6 questions and your own numbers."
+  },
+  {
+   "type": "list",
+   "kicker": "Look back: what worked",
+   "title": "Find your *winners*",
+   "items": [
+    {
+     "h": "Best channel",
+     "p": "Where did most of your enquiries or orders come from? Ask customers too."
+    },
+    {
+     "h": "Best offer",
+     "p": "Which offer or product sold fastest this year? Do more of that."
+    },
+    {
+     "h": "Repeat customers",
+     "p": "How many came back to buy again? Cheaper than finding new ones."
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "Look back: what did not",
+   "title": "Find your *leaks*",
+   "start": 4,
+   "items": [
+    {
+     "h": "Wasted spend",
+     "p": "Which ad, tool or boost brought nothing you can point to? Cut it."
+    },
+    {
+     "h": "Silent posts",
+     "p": "Which posts got no saves, shares or DMs? Stop making that kind."
+    },
+    {
+     "h": "Discount dependence",
+     "p": "Which products only sold when you cut the price? Rethink them."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "kicker": "Plan January",
+   "title": "Turn answers into *action*",
+   "items": [
+    {
+     "h": "Keep",
+     "p": "Put your budget behind the best channel and best offer."
+    },
+    {
+     "h": "Cut",
+     "p": "Drop the leak you found. Frees up budget for January."
+    },
+    {
+     "h": "Start one thing",
+     "p": "Pick one new test. One, not five."
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "kicker": "Why bother",
+   "title": "Gut feel vs *your numbers*",
+   "rows": [
+    [
+     "Reels feel like they work",
+     "Reels brought most orders"
+    ],
+    [
+     "Everyone loves this offer",
+     "This offer sold out first"
+    ],
+    [
+     "Ads feel expensive",
+     "I know my cost per order"
+    ]
+   ],
+   "lead": "Example lines. Use your own real figures. A notebook works."
+  },
+  {
+   "type": "cta",
+   "kicker": "Want a hand?",
+   "title": "Comment *AUDIT*",
+   "lead": "Tell us your business type and we will share what to check first.",
+   "button": "Comment AUDIT",
+   "sub": "Save this for 31 December"
+  }
+ ]
+}

@@ -11,4 +11,4 @@
 | 2026-12-10 | carousel | 15 days to Christmas. Plan your sales. | PLAN | posted | https://www.instagram.com/p/DgwXydUloqB/ |
 | 2026-12-11 | reel | Ads mehnge hain? Hook badlo | TEST | posted | https://www.instagram.com/reel/DgzKyjpvBJg/ |
 | 2026-12-12 | carousel | Audit your 2026 marketing in 10 minutes | AUDIT | posted | https://www.instagram.com/p/Dg1vG4kl2GG/ |
-| 2026-12-13 | question | Marketplace or your own channel? | MARKETPLACE | ready | |
+| 2026-12-13 | question | Marketplace or your own channel? | MARKETPLACE | posted | https://www.instagram.com/p/Dg4Jtk6l3rw/ |

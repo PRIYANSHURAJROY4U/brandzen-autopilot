@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15-x1",
+  "type": "reel",
+  "style": "glitch",
+  "extra": true,
+  "topic": "Meta outage on Mon 14 Dec 2026: Ads Manager, Marketing API and WhatsApp Business in high disruption; lesson: don't panic-edit campaigns, don't depend on one app",
+  "hook": "Somvaar subah, aapke ads ka control chala gaya.",
+  "commentWord": "BACKUP",
+  "pillar": "Ads and platform news",
+  "why_now": "Meta business tools outage on 14 Dec 2026, a day ago.",
+  "sources": [
+    "https://stockanalysis.com/news/meta-outage-instagram-facebook-whatsapp/",
+    "https://startupfortune.com/metas-whatsapp-business-api-and-ads-manager-hit-by-monday-outage/",
+    "https://beinsure.com/news/meta-outage-instagram-facebook-whatsapp/"
+  ],
+  "files": [
+    "upload.mp4"
+  ],
+  "caption": "Somvaar subah, aapke ads ka control chala gaya.\n\n14 December ko Instagram, Facebook aur WhatsApp atke. Meta ke business status page par Ads Manager, Marketing API aur WhatsApp Business \"high disruption\" mein the. Ad banana, edit karna, results dekhna, sab atka.\nAds chalne band hue ya nahi, Meta ne nahi bataya. Usi din business tools theek ho gaye.\n\nOutage mein ghabra kar campaign mat chhedo. Pehle status page dekho.\nAsli sabak: poora business ek hi app par mat tikao.\n\nBackup plan chahiye? Comment karo BACKUP.\nSave this, aur kisi business owner dost ko bhejo.\n\nMeta outage, Meta ads down, Ads Manager issue, Instagram down, digital marketing India\n\n#BrandZen #MetaAds #MetaOutage #DigitalMarketingIndia #SmallBusinessIndia #BrandSellGrow",
+  "voice": "Viraj",
+  "status": "ready",
+  "note": "Extra manual post approved by the owner in chat on 2026-12-15.",
+  "upload": "upload.mp4",
+  "facts": [
+    "Meta business status notice at 3:50 AM UK = 9:20 AM IST, Mon 14 Dec 2026.",
+    "StockAnalysis: 'Instagram, Facebook and WhatsApp ... were disrupted for many users early on Monday.'",
+    "Beinsure: 'The incident affected social media feeds, account access, messaging functions and multimedia transfers.'",
+    "Meta business status: Ads Manager, Marketing API, WhatsApp Business Platform high disruption; creation, editing, reporting affected; delivery not confirmed; restored same day."
+  ],
+  "checks": "upload.mp4 1080x1920, 39.15 s, 4.6 MB (ffmpeg). Restore beat: all rows green 'Resolved' by 28.6 s while the line plays. Status beat: rows readable from 8.2 s; glitch on a row lasts a few frames.",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Second review passed after sourcing the consumer-app outage and confirming file length, size and restore/status frames."
+  }
+}

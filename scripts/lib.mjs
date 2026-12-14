@@ -8,7 +8,7 @@ export const QUEUE = path.join(ROOT, "brand", "queue");
 
 // Today's date in India (the posting schedule runs on IST).
 export const indiaDate = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
-export const pickDate = (arg) => (arg && /^(\d{4}-\d{2}-\d{2}|test)$/.test(arg) ? arg : indiaDate());
+export const pickDate = (arg) => (arg && /^(\d{4}-\d{2}-\d{2}(-x\d+)?|test)$/.test(arg) ? arg : indiaDate());
 
 export const postPath = (date) => path.join(QUEUE, date, "post.json");
 export const readPost = (date) => (fs.existsSync(postPath(date)) ? JSON.parse(fs.readFileSync(postPath(date), "utf8")) : null);

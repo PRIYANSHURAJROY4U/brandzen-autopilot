@@ -13,3 +13,4 @@
 | 2026-12-12 | carousel | Audit your 2026 marketing in 10 minutes | AUDIT | posted | https://www.instagram.com/p/Dg1vG4kl2GG/ |
 | 2026-12-13 | question | Marketplace or your own channel? | MARKETPLACE | posted | https://www.instagram.com/p/Dg4Jtk6l3rw/ |
 | 2026-12-14 | reel | 31 December ke liye abhi booking kholo | BOOK | posted | https://www.instagram.com/reel/Dg8CleDpcYM/ |
+| 2026-12-15-x1 | reel | Somvaar subah, aapke ads ka control chala gaya. | BACKUP | ready |  |

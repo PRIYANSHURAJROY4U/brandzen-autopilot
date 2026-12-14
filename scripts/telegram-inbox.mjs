@@ -57,7 +57,7 @@ for (const u of result) {
   }
   const [w, d] = m.text.trim().toLowerCase().replace(/^\//, "").split(/\s+/);
   const cmd = ALIAS[w] ?? w;
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : indiaDate();
+  const date = /^\d{4}-\d{2}-\d{2}(-x\d+)?$/.test(d ?? "") ? d : indiaDate();
   const post = readPost(date);
   const what = post ? `${post.type} "${post.hook}"` : null;
   console.log(`Command: ${cmd} ${date}`);

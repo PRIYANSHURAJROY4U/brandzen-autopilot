@@ -83,7 +83,7 @@ try {
 
   // 1. Which post?
   let media, post, date;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(target)) {
+  if (/^\d{4}-\d{2}-\d{2}(-x\d+)?$/.test(target)) {
     date = target;
     post = readPost(date);
     if (post?.status !== "posted") done("none", `BrandZen ${date} is not posted yet, no story.`);

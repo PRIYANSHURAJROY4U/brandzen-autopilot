@@ -1,0 +1,67 @@
+name: extra
+# Publish an extra post the owner approved (queue id like 2026-12-15-x1, media committed with it):
+# serve its media on Pages, post it through the Instagram API, share it to the story, notify.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Queue id, e.g. 2026-12-15-x1"
+        required: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: brandzen
+  cancel-in-progress: false
+jobs:
+  extra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+    env:
+      D: ${{ inputs.id }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stage media for Pages
+        run: node scripts/stage-media.mjs "$D"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+      - name: Wait for Pages
+        run: |
+          for i in $(seq 1 30); do
+            curl -sfI "https://priyanshurajroy4u.github.io/brandzen-autopilot/q/$D/upload.mp4" > /dev/null && exit 0; sleep 10
+          done; echo "media not live"; exit 1
+      - name: Publish
+        id: pub
+        run: node scripts/publish.mjs "$D"
+      - name: Story
+        id: story
+        if: steps.pub.outputs.result == 'posted'
+        continue-on-error: true
+        run: node scripts/story.mjs "$D"
+      - name: Save status
+        if: always()
+        run: |
+          git config user.name "brandzen-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand
+          git diff --cached --quiet || git commit -m "extra: $D ${{ steps.pub.outputs.result }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Notify
+        if: always()
+        env:
+          MSG: ${{ steps.pub.outputs.message || 'BrandZen extra post run failed, see GitHub Actions.' }}
+          STORY: ${{ steps.story.outputs.message }}
+        run: |
+          [ -z "$STORY" ] || MSG="$MSG"$'\n\n'"$STORY"
+          node scripts/notify.mjs "$MSG"

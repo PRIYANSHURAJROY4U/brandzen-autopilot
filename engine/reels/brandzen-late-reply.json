@@ -1,0 +1,254 @@
+{
+  "brand": "brandzen",
+  "format": "chatstory",
+  "contacts": {
+    "cafe": {
+      "name": "Aapka Cafe",
+      "sub": "last seen today at 7:03 PM",
+      "color": "#5b4b8a"
+    },
+    "other": {
+      "name": "Dusra Cafe",
+      "sub": "online",
+      "color": "#1f8a5b"
+    }
+  },
+  "start": "cafe",
+  "clock": "7:02 PM",
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "एक late reply ने, आपका customer छीन लिया।",
+      "text": "Ek *late* *reply* ne, aapka customer chheen liya.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Hi! 31st ko 4 logon ka table milega?",
+          "time": "7:02 PM",
+          "delay": 0.05
+        }
+      ]
+    },
+    {
+      "say": "Customer ने शाम सात बजे पूछा, table मिलेगा?",
+      "text": "Customer ne shaam 7 baje poocha, table milega?",
+      "events": [
+        {
+          "type": "pulse",
+          "index": 0,
+          "on": 0
+        }
+      ]
+    },
+    {
+      "say": "Message seen हुआ, पर reply नहीं आया।",
+      "text": "Message seen hua, par reply nahi aaya.",
+      "events": [
+        {
+          "type": "read",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "तो उसने दूसरे cafe को message किया।",
+      "text": "Toh usne dusre cafe ko message kiya.",
+      "events": [
+        {
+          "type": "switch",
+          "to": "other",
+          "on": 0
+        },
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Hi! 31st ko 4 logon ka table milega?",
+          "time": "7:04 PM",
+          "on": 4
+        }
+      ]
+    },
+    {
+      "say": "वहाँ से तुरंत जवाब आया, साथ में booking link.",
+      "text": "Wahan se turant jawab aaya, saath mein booking link.",
+      "events": [
+        {
+          "type": "read",
+          "on": 0
+        },
+        {
+          "type": "msg",
+          "from": "them",
+          "auto": true,
+          "text": "Namaste! Haan, 31st ke slots open hain. Menu aur booking neeche.",
+          "time": "7:04 PM",
+          "on": 2
+        },
+        {
+          "type": "msg",
+          "from": "them",
+          "card": {
+            "title": "31st ka table book karo",
+            "sub": "Chhota advance, seat pakki",
+            "button": "Book now"
+          },
+          "time": "7:04 PM",
+          "on": 7
+        }
+      ]
+    },
+    {
+      "say": "दो minute में, booking done.",
+      "text": "2 minute mein, booking done.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Booked! See you on the 31st",
+          "time": "7:06 PM",
+          "on": 2
+        },
+        {
+          "type": "stamp",
+          "text": "BOOKED",
+          "tone": "good",
+          "on": 3
+        }
+      ]
+    },
+    {
+      "say": "और आपका reply आया, रात ग्यारह बजे।",
+      "text": "Aur aapka reply aaya, raat 11 baje.",
+      "hold": 0.5,
+      "events": [
+        {
+          "type": "jump",
+          "from": "7:06 PM",
+          "to": "11:40 PM",
+          "label": "4 ghante baad",
+          "delay": 0
+        },
+        {
+          "type": "switch",
+          "to": "cafe",
+          "delay": 0.5
+        },
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "Haan ji, milega",
+          "time": "11:40 PM",
+          "on": 4
+        }
+      ]
+    },
+    {
+      "say": "तब तक customer जा चुका था।",
+      "text": "Tab tak customer ja chuka tha.",
+      "hold": 0.6,
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Sorry, kahin aur book ho gaya",
+          "time": "11:41 PM",
+          "on": 1
+        },
+        {
+          "type": "stamp",
+          "text": "CUSTOMER GAYA",
+          "tone": "bad",
+          "on": 4
+        }
+      ]
+    },
+    {
+      "say": "दूसरा cafe smart नहीं था, उसका setup smart था।",
+      "text": "Dusra cafe smart nahi tha, uska *setup* smart tha.",
+      "events": [
+        {
+          "type": "switch",
+          "to": "other",
+          "on": 0
+        },
+        {
+          "type": "view",
+          "align": "top",
+          "on": 0
+        }
+      ]
+    },
+    {
+      "say": "एक, greeting message, जो तुरंत reply करे।",
+      "text": "1, greeting message, jo turant reply kare.",
+      "events": [
+        {
+          "type": "tip",
+          "label": "1",
+          "title": "Greeting message",
+          "on": 0
+        },
+        {
+          "type": "pulse",
+          "index": 1,
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "दो, quick replies में menu और slots ready.",
+      "text": "2, quick replies mein menu aur slots ready.",
+      "events": [
+        {
+          "type": "tip",
+          "label": "2",
+          "title": "Quick replies",
+          "on": 0
+        },
+        {
+          "type": "compose",
+          "text": "/menu",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "तीन, booking link और छोटा advance.",
+      "text": "3, booking link aur chhota advance.",
+      "events": [
+        {
+          "type": "tip",
+          "label": "3",
+          "title": "Booking link + advance",
+          "on": 0
+        },
+        {
+          "type": "view",
+          "align": "bottom",
+          "on": 0
+        },
+        {
+          "type": "compose",
+          "text": "",
+          "on": 0
+        },
+        {
+          "type": "pulse",
+          "index": 2,
+          "on": 1
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "say": "ये setup चाहिए? Comment करो रिप्लाई।",
+      "text": "Ye setup chahiye? Comment karo REPLY.",
+      "word": "REPLY",
+      "note": "Hum aapke business ke liye set kar denge"
+    },
+    {
+      "kind": "end"
+    }
+  ]
+}

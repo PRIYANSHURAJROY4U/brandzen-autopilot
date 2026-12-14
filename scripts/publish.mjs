@@ -31,12 +31,28 @@ const fail = (message) => {
 
 if (!token) done("skipped", "IG_ACCESS_TOKEN is not set: cloud publishing is off, nothing posted.");
 
+// Instagram sometimes answers "An unknown error has occurred" (code 1/2, is_transient). Reads and container
+// creation are safe to repeat, so they retry up to 4 times; media_publish never repeats (the dedupe step
+// on the next run catches a publish that went through).
 async function api(method, p, params = {}) {
   const body = new URLSearchParams({ ...params, access_token: token });
-  const res = method === "GET" ? await fetch(`${API}/${p}?${body}`) : await fetch(`${API}/${p}`, { method, body });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json.error) throw new Error(`${method} ${p}: ${json.error?.message ?? res.status}`);
-  return json;
+  const safe = method === "GET" || /\/media$/.test(p);
+  for (let i = 1; ; i++) {
+    let json = {}, res = null, netErr = null;
+    try {
+      res = method === "GET" ? await fetch(`${API}/${p}?${body}`) : await fetch(`${API}/${p}`, { method, body });
+      json = await res.json().catch(() => ({}));
+    } catch (e) {
+      netErr = e;
+    }
+    if (!netErr && res.ok && !json.error) return json;
+    const e = json.error;
+    const transient = netErr || e?.is_transient || [1, 2, 4, 17, 341].includes(e?.code) || (res && res.status >= 500);
+    const msg = `${method} ${p}: ${netErr?.message ?? e?.message ?? res.status}${e?.code ? ` (code ${e.code})` : ""}`;
+    if (!safe || !transient || i >= 4) throw new Error(msg);
+    console.log(`${msg}, retrying in ${20 * i} s (try ${i + 1} of 4)`);
+    await new Promise((r) => setTimeout(r, 20e3 * i));
+  }
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitReady(id, label) {

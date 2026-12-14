@@ -1,8 +1,7 @@
 name: make
 # 6 PM India time: scout, make, review and queue today's post. Media goes to GitHub Pages.
+# Started by the clock (scripts/clock.mjs in telegram-inbox) and cron-job.org; GitHub's own schedule ran hours late.
 on:
-  schedule:
-    - cron: "30 12 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -32,8 +31,6 @@ jobs:
         run: if [ -n "$T" ]; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "::notice::CLAUDE_CODE_OAUTH_TOKEN not set, skipping"; fi
       - uses: actions/checkout@v4
         if: steps.gate.outputs.on
-      - uses: ./.github/actions/setup
-        if: steps.gate.outputs.on
       - name: Date
         if: steps.gate.outputs.on
         env:
@@ -41,8 +38,17 @@ jobs:
         run: |
           D="$IN_DATE"; [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || D=""; [ -z "$D" ] && D=$(TZ=Asia/Kolkata date +%F)
           echo "DATE=$D" >> "$GITHUB_ENV"; echo "WEEKDAY=$(date -d "$D" +%A)" >> "$GITHUB_ENV"
-      - name: Make, review, queue (Claude Code)
+      - name: Already made?
+        id: todo
         if: steps.gate.outputs.on
+        run: |
+          S=$(node -e 'try{console.log(require("./brand/queue/"+process.argv[1]+"/post.json").status)}catch{console.log("none")}' "$DATE")
+          echo "Post for $DATE: $S"
+          case "$S" in none|rebuild) echo "on=true" >> "$GITHUB_OUTPUT";; *) echo "::notice::$DATE already has a post ($S), nothing to make";; esac
+      - uses: ./.github/actions/setup
+        if: steps.todo.outputs.on
+      - name: Make, review, queue (Claude Code)
+        if: steps.todo.outputs.on
         timeout-minutes: 75
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -52,28 +58,28 @@ jobs:
           PROMPT=$(sed "s/DATE/$DATE/g; s/WEEKDAY/$WEEKDAY/g" .github/prompts/make.md)
           claude -p "$PROMPT" --dangerously-skip-permissions --max-turns 250
       - name: Stage media for Pages
-        if: steps.gate.outputs.on
+        if: steps.todo.outputs.on
         run: node scripts/stage-media.mjs "$DATE"
       - uses: actions/upload-pages-artifact@v3
-        if: steps.gate.outputs.on
+        if: steps.todo.outputs.on
         with:
           path: site
       - uses: actions/deploy-pages@v4
-        if: steps.gate.outputs.on
+        if: steps.todo.outputs.on
       - name: Save queue (text only) to the repo
-        if: steps.gate.outputs.on && always()
+        if: steps.todo.outputs.on && always()
         run: |
           git config user.name "brandzen-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add brand engine/reels
           git diff --cached --quiet || git commit -m "make: $DATE"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - uses: actions/upload-artifact@v4
-        if: steps.gate.outputs.on && always()
+        if: steps.todo.outputs.on && always()
         with:
           name: post-${{ env.DATE }}
           path: brand/queue/${{ env.DATE }}
           retention-days: 30
           if-no-files-found: ignore
       - name: Notify
-        if: steps.gate.outputs.on && always()
+        if: steps.todo.outputs.on && always()
         run: node scripts/notify.mjs --made "$DATE"

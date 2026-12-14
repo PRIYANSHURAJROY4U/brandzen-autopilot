@@ -1,8 +1,7 @@
 name: publish
 # 8 PM India time: post today's reviewed post through the Instagram API.
+# Started by the clock (scripts/clock.mjs in telegram-inbox) from 8 PM; GitHub's own schedule ran hours late.
 on:
-  schedule:
-    - cron: "30 14 * * *"
   workflow_dispatch:
     inputs:
       date:

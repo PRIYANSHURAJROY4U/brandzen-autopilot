@@ -24,6 +24,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
         run: node scripts/telegram-inbox.mjs
+      - name: Clock (start make at 6 PM, publish at 8 PM)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/clock.mjs
       - name: Story for the laptop's evening post
         id: st
         if: always()

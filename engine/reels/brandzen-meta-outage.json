@@ -1,0 +1,103 @@
+{
+  "brand": "brandzen",
+  "format": "glitch",
+  "tag": "INCIDENT LOG · MON 14 DEC",
+  "topic": "Meta outage on Monday 14 December 2026 disrupted Ads Manager, Marketing API and WhatsApp Business; what owners should do in an outage and the one-app risk",
+  "sources": [
+    "https://stockanalysis.com/news/meta-outage-instagram-facebook-whatsapp/",
+    "https://startupfortune.com/metas-whatsapp-business-api-and-ads-manager-hit-by-monday-outage/",
+    "https://beinsure.com/news/meta-outage-instagram-facebook-whatsapp/"
+  ],
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "सोमवार सुबह, आपके ads का control चला गया।",
+      "text": "Somvaar subah, aapke *ads* ka *control* chala gaya.",
+      "scene": { "type": "error", "label": "Something went wrong" }
+    },
+    {
+      "say": "सुबह करीब नौ-बीस पर, Instagram, Facebook, WhatsApp अटकने लगे।",
+      "text": "Subah kareeb 9:20 par, Instagram, Facebook, WhatsApp atakne lage.",
+      "scene": {
+        "type": "clock",
+        "time": "9:20 AM",
+        "note": "MON 14 DEC · IST",
+        "apps": [
+          { "name": "Instagram", "on": 4 },
+          { "name": "Facebook", "on": 5 },
+          { "name": "WhatsApp", "on": 6 }
+        ]
+      }
+    },
+    {
+      "say": "Meta के business status page पर, Ads Manager लाल हो गया।",
+      "text": "Meta ke business status page par, Ads Manager *laal* ho gaya.",
+      "scene": {
+        "type": "status",
+        "title": "META BUSINESS STATUS",
+        "rows": [
+          { "name": "Ads Manager", "on": 6 },
+          { "name": "Marketing API", "on": 8 },
+          { "name": "WhatsApp Business", "on": 9 }
+        ]
+      }
+    },
+    {
+      "say": "Ad बनाना, edit करना, results देखना, सब अटक गया।",
+      "text": "Ad banana, edit karna, results dekhna, sab atak gaya.",
+      "scene": {
+        "type": "dashboard",
+        "title": "ADS DASHBOARD",
+        "tiles": [
+          { "label": "Create ad", "on": 1 },
+          { "label": "Edit campaign", "on": 3 },
+          { "label": "Reports", "on": 5 }
+        ]
+      }
+    },
+    {
+      "say": "पर क्या ads चलने बंद हुए? Meta ने ये नहीं बताया।",
+      "text": "Par kya ads chalne band hue? Meta ne ye *nahi* bataya.",
+      "scene": { "type": "question", "label": "Ad delivery", "note": "Meta ne confirm nahi kiya" }
+    },
+    {
+      "say": "यानी गाड़ी शायद चल रही थी, बस dashboard अंधा था।",
+      "text": "Yaani gaadi shayad chal rahi thi, bas dashboard *andha* tha.",
+      "scene": { "type": "blackout", "label": "DASHBOARD BLIND" }
+    },
+    {
+      "say": "ऐसे में सबसे बड़ी गलती, घबरा कर campaign छेड़ना।",
+      "text": "Aise mein sabse badi *galti,* ghabra kar campaign chhedna."
+    },
+    {
+      "say": "पहले status page देखो, system ठीक होने दो।",
+      "text": "Pehle *status* *page* dekho, system theek hone do."
+    },
+    {
+      "say": "उसी दिन, Meta ने business tools ठीक कर दिए।",
+      "text": "Usi din, Meta ne business tools theek kar diye.",
+      "scene": {
+        "type": "restore",
+        "title": "META BUSINESS STATUS",
+        "rows": [
+          { "name": "Ads Manager", "state": "Resolved", "on": 6 },
+          { "name": "Marketing API", "state": "Resolved", "on": 7 },
+          { "name": "WhatsApp Business", "state": "Resolved", "on": 8 }
+        ]
+      }
+    },
+    {
+      "say": "असली सबक? पूरा business एक ही app पर मत टिकाओ।",
+      "text": "Asli *sabak?* Poora business ek hi *app* par mat tikao.",
+      "hold": 0.5
+    },
+    {
+      "kind": "cta",
+      "say": "Backup plan चाहिए? Comment करो बैकअप।",
+      "text": "Backup plan chahiye? Comment karo BACKUP.",
+      "word": "BACKUP",
+      "note": "Apne customers tak pahunchne ka doosra raasta"
+    },
+    { "kind": "end" }
+  ]
+}

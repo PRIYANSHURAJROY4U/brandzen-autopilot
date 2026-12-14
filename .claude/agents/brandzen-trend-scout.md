@@ -28,6 +28,8 @@ Return only this JSON (no prose before or after):
       "why_now": "the trend or news it rides, with the source",
       "pillar": "one of config.json pillars",
       "format_fit": "why it works as today's format",
+      "hooks": ["3 reel hooks, max 10 words each: loss, outcome or curiosity gap first"],
+      "style": "chatstory if it can be told as a customer and business chat, else explainer",
       "sources": ["url", "..."]
     }
   ],

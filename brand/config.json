@@ -6,12 +6,12 @@
   "modeNote": "auto = post at 8 PM if the reviewer passes it. manual = make and review, then wait for the owner to say 'post it'.",
   "rotation": {
     "Mon": "reel",
-    "Tue": "carousel",
+    "Tue": "reel",
     "Wed": "reel",
     "Thu": "carousel",
     "Fri": "reel",
-    "Sat": "carousel",
-    "Sun": "question"
+    "Sat": "reel",
+    "Sun": "reel"
   },
   "pillars": [
     "Marketing fundamentals and psychology (positioning, pricing, offers, consumer behaviour)",
@@ -42,5 +42,11 @@
   "language": "Hinglish for reels; simple English for carousels and questions",
   "maxReelMB": 9.5,
   "storyAfterPost": true,
-  "storyNote": "true = every auto-post (cloud and the laptop's 8 PM post) is also shared to the story. false = no stories."
+  "storyNote": "true = every auto-post (cloud and the laptop's 8 PM post) is also shared to the story. false = no stories.",
+  "rotationNote": "Mostly reels (owner's request, 2026-12-14): 6 reels and 1 carousel a week.",
+  "reelStyles": [
+    "chatstory",
+    "explainer"
+  ],
+  "reelStylesNote": "chatstory = POV phone-chat story (engine/scripts/make-chatstory.mjs); explainer = branded motion-graphics cards (make-explainer.mjs). Pick per topic; never the same style 3 reels in a row. Specs: docs/reel-formats.md."
 }

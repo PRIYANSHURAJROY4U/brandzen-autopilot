@@ -4,50 +4,147 @@
   "site": "https://brandzen.in/",
   "url": "brandzen.in",
   "night": true,
-  "endLine": "Website jo kabhi nahi soti",
-  "topic": "Website launch: a 2 AM POV of a worried business owner who finds brandzen.in, taps their problem, sees the fix and asks for a free audit. Lesson: your business sleeps, your website doesn't.",
+  "endLine": "Aap so jao. Baaki hum sambhaal lenge.",
+  "topic": "BrandZen intro through its new website: a 2 AM POV of a worried business owner who lands on brandzen.in and finds one team that handles everything (brand, ads, social, SEO, reels, reports). Lesson: you sleep, BrandZen takes care of the rest.",
   "beats": [
-    { "kind": "hook", "clock": "2:07 AM",
+    {
+      "kind": "hook",
+      "clock": "2:07 AM",
       "say": "रात के दो बजे, आपको नींद नहीं आ रही।",
       "text": "Raat ke *do baje,* aapko neend nahi aa rahi.",
-      "ui": { "type": "lock", "time": "2:07", "date": "Tuesday, 15 December",
-        "notes": [{ "app": "Ad campaign", "text": "Aaj ka budget khatam", "on": 4 }] } },
-    { "clock": "2:07 AM",
+      "ui": {
+        "type": "lock",
+        "time": "2:07",
+        "date": "Tuesday, 15 December",
+        "notes": [
+          {
+            "app": "Ad campaign",
+            "text": "Aaj ka budget khatam",
+            "on": 4
+          }
+        ]
+      }
+    },
+    {
+      "clock": "2:07 AM",
       "say": "ऐड्स चल रहे हैं, पर orders आ ही नहीं रहे।",
       "text": "*Ads* chal rahe hain, par *orders* aa hi nahi rahe.",
-      "ui": { "type": "lock", "time": "2:07", "date": "Tuesday, 15 December",
-        "notes": [{ "app": "Ad campaign", "text": "Aaj ka budget khatam", "on": 0 }, { "app": "Store", "text": "Koi naya order nahi", "on": 5 }] } },
-    { "clock": "2:09 AM",
+      "ui": {
+        "type": "lock",
+        "time": "2:07",
+        "date": "Tuesday, 15 December",
+        "notes": [
+          {
+            "app": "Ad campaign",
+            "text": "Aaj ka budget khatam",
+            "on": 0
+          },
+          {
+            "app": "Store",
+            "text": "Koi naya order nahi",
+            "on": 5
+          }
+        ]
+      }
+    },
+    {
+      "clock": "2:09 AM",
       "say": "आप search करते हो, ऐड्स पे पैसा क्यों डूब रहा है।",
       "text": "Aap *search* karte ho, ads pe paisa kyun doob raha hai.",
-      "ui": { "type": "search", "query": "ads pe paisa kyun doob raha hai", "tapOn": 10,
-        "result": { "url": "brandzen.in", "title": "BrandZen · Marketing agency", "desc": "Brand identity, ads, social media, local SEO, websites and AI reels." } } },
-    { "clock": "2:10 AM",
+      "ui": {
+        "type": "search",
+        "query": "ads pe paisa kyun doob raha hai",
+        "tapOn": 10,
+        "result": {
+          "url": "brandzen.in",
+          "title": "BrandZen · Marketing agency",
+          "desc": "Brand identity, ads, social media, local SEO, websites and AI reels."
+        }
+      }
+    },
+    {
+      "clock": "2:10 AM",
       "say": "और पहुँचते हो brandzen dot in पर।",
       "text": "Aur pahunchte ho *brandzen dot in* par.",
-      "shot": { "at": 0, "scroll": 60 } },
-    { "clock": "2:11 AM",
-      "say": "वहाँ लिखा है, pick your headache. आप tap करते हो।",
-      "text": "Wahan likha hai, *pick your headache.* Aap tap karte ho.",
-      "shot": { "at": 5180, "scroll": 120, "clicks": [{ "target": "text=Our ads burn money.", "on": 8 }] } },
-    { "clock": "2:12 AM",
-      "say": "जवाब सीधा है: जो ऐड काम नहीं करता, उसे बंद करो।",
-      "text": "Jawab seedha hai: jo ad kaam nahi karta, use *band karo.*",
-      "shot": { "at": 5300, "scroll": 420 } },
-    { "clock": "2:14 AM",
+      "shot": {
+        "at": 0,
+        "scroll": 60
+      }
+    },
+    {
+      "clock": "2:11 AM",
+      "say": "Brand से लेकर ऐड्स और reels तक, सब एक छत के नीचे।",
+      "text": "*Brand* se lekar ads aur reels tak, sab *ek chhat* ke neeche.",
+      "shot": {
+        "at": "#services",
+        "offset": -20,
+        "scroll": 2050
+      }
+    },
+    {
+      "clock": "2:12 AM",
+      "say": "अपनी problem पर tap करो, और plan वहीं दिखता है।",
+      "text": "Apni *problem* par tap karo, aur *plan* wahin dikhta hai.",
+      "shot": {
+        "at": 5180,
+        "scroll": 420,
+        "clicks": [
+          {
+            "target": "text=Our ads burn money.",
+            "on": 3
+          }
+        ]
+      }
+    },
+    {
+      "clock": "2:13 AM",
+      "say": "Strategy, design, ऐड्स, reports, सब हम संभालते हैं।",
+      "text": "Strategy, design, ads, reports, *sab hum sambhaalte hain.*",
+      "shot": {
+        "at": "#method",
+        "offset": -20,
+        "scroll": 750
+      }
+    },
+    {
+      "clock": "2:14 AM",
       "say": "Lock-in का डर? FAQ में लिखा है, कोई lock-in नहीं।",
       "text": "*Lock-in* ka darr? FAQ mein likha hai, koi *lock-in nahi.*",
-      "shot": { "at": 13860, "scroll": 260, "clicks": [{ "target": "text=Is there a lock-in?", "on": 5 }] } },
-    { "clock": "2:16 AM",
+      "shot": {
+        "at": 13860,
+        "scroll": 260,
+        "clicks": [
+          {
+            "target": "text=Is there a lock-in?",
+            "on": 5
+          }
+        ]
+      }
+    },
+    {
+      "clock": "2:16 AM",
       "say": "आप free audit का form भरते हो, और सो जाते हो।",
       "text": "Aap *free audit* ka form bharte ho, aur *so jaate ho.*",
-      "shot": { "at": "#contact", "offset": 80, "scroll": 650 } },
-    { "kind": "statement",
-      "say": "आपका business रात को सो जाता है। Website नहीं सोती।",
-      "text": "Aapka business raat ko so jaata hai. *Website nahi soti.*" },
-    { "kind": "cta", "word": "AUDIT", "note": "brandzen.in · link bio mein",
-      "say": "ऐसी website चाहिए? brandzen dot in देखो, या comment करो ऑडिट।",
-      "text": "Aisi website chahiye? brandzen dot in dekho, ya comment karo *AUDIT.*" },
-    { "kind": "end" }
+      "shot": {
+        "at": "#contact",
+        "offset": 80,
+        "scroll": 650
+      }
+    },
+    {
+      "kind": "statement",
+      "say": "आप सो जाओ। बाकी सब, हम संभाल लेंगे।",
+      "text": "Aap so jao. *Baaki sab,* hum *sambhaal lenge.*"
+    },
+    {
+      "kind": "cta",
+      "word": "AUDIT",
+      "note": "Free brand audit · link in bio",
+      "say": "Brand से growth तक सब चाहिए? Comment करो ऑडिट।",
+      "text": "Brand se *growth* tak sab chahiye? Comment karo *AUDIT.*"
+    },
+    {
+      "kind": "end"
+    }
   ]
 }

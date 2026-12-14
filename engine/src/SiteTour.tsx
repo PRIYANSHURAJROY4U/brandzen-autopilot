@@ -176,7 +176,7 @@ const Captions: React.FC<{ b: Beat; t: number; tint: string; size?: number; all?
   if (!g) return null;
   const cur = [...g].reverse().find((w) => t >= w.at - 0.05);
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 20px", padding: "0 70px" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: `4px ${Math.round(size * 0.3)}px`, padding: "0 150px" }}>
       {g.map((w, i) => {
         const on = t >= w.at - 0.05;
         const k = ease(t, w.at - 0.05, 0.15);
@@ -195,15 +195,15 @@ const Cta: React.FC<{ p: Props; b: Beat; t: number }> = ({ p, b, t }) => {
   const n = Math.max(0, Math.min(word.length, Math.floor((t - 0.6) * 9)));
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 40 }}>
-      <div style={{ opacity: ease(t, 0, 0.4), transform: `translateY(${(1 - ease(t, 0, 0.4)) * 30}px)`, padding: "22px 44px", borderRadius: 60, border: `3px solid ${p.tint}`, fontFamily: mono, fontWeight: 800, fontSize: 52, color: cream }}>
+      <div style={{ opacity: ease(t, 0, 0.4), transform: `translateY(${(1 - ease(t, 0, 0.4)) * 30}px)`, padding: "22px 44px", borderRadius: 60, border: `3px solid ${p.tint}`, fontFamily: mono, fontWeight: 800, fontSize: 40, color: cream }}>
         {p.url} <span style={{ color: p.tint }}>· link in bio</span>
       </div>
       <div style={{ fontFamily: mono, fontWeight: 800, fontSize: 44, color: mute, letterSpacing: 3, marginTop: 30 }}>{"> comment karo"}</div>
-      <div style={{ minHeight: 230, fontFamily: head, fontWeight: 900, fontSize: Math.min(220, 1150 / word.length), letterSpacing: "-0.02em", color: p.tint }}>
+      <div style={{ minHeight: 230, fontFamily: head, fontWeight: 900, fontSize: Math.min(200, 760 / word.length), letterSpacing: "-0.02em", color: p.tint }}>
         {word.slice(0, n)}
         <span style={{ opacity: Math.floor(t * 3) % 2 ? 1 : 0 }}>_</span>
       </div>
-      {b.note ? <div style={{ fontFamily: body, fontWeight: 700, fontSize: 46, color: cream, textAlign: "center", padding: "0 110px" }}>{b.note}</div> : null}
+      {b.note ? <div style={{ fontFamily: body, fontWeight: 700, fontSize: 42, color: cream, textAlign: "center", padding: "0 150px" }}>{b.note}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -229,32 +229,32 @@ const Reel: React.FC<Props> = (p) => {
       <AbsoluteFill style={{ backgroundImage: "linear-gradient(#ffffff08 2px, transparent 2px), linear-gradient(90deg, #ffffff08 2px, transparent 2px)", backgroundSize: "90px 90px", backgroundPosition: `0 ${-T * 30}px`, opacity: 0.5 }} />
       {device ? (
         <>
-          <div style={{ position: "absolute", left: 0, right: 0, top: device === "phone" ? 215 : 480, display: "flex", justifyContent: "center", opacity: fresh ? k : 1, transform: `translateY(${lift}px) scale(${fresh ? 0.94 + 0.06 * k : 1})` }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: device === "phone" ? 350 : 480, display: "flex", justifyContent: "center", opacity: fresh ? k : 1, transformOrigin: "50% 0", transform: `translateY(${lift}px) scale(${(device === "phone" ? 0.72 : 0.9) * (fresh ? 0.94 + 0.06 * k : 1)})` }}>
             {device === "phone" ? <Phone b={b} t={t} tint={p.tint} /> : <Desktop s={b.shot!} t={t} tint={p.tint} url={p.url} />}
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: device === "phone" ? 1665 : 1230 }}>
-            <Captions b={b} t={t} tint={p.tint} size={device === "phone" ? 66 : 92} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: device === "phone" ? 1375 : 1230 }}>
+            <Captions b={b} t={t} tint={p.tint} size={device === "phone" ? 62 : 84} />
           </div>
         </>
       ) : null}
       {b.kind === "statement" ? (
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-          <Captions b={b} t={t} tint={p.tint} size={118} all />
+          <Captions b={b} t={t} tint={p.tint} size={100} all />
         </AbsoluteFill>
       ) : null}
       {b.kind === "cta" ? <Cta p={p} b={b} t={t} /> : null}
       {b.kind === "end" ? (
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 46 }}>
           <div style={{ opacity: ease(t, 0.05, 0.45) }}>
-            <Logo p={p} size={190} />
+            <Logo p={p} size={150} />
           </div>
-          <div style={{ opacity: ease(t, 0.35, 0.45), fontFamily: head, fontWeight: 900, fontSize: 60, color: cream }}>{p.endLine ?? p.brand.endLine}</div>
+          <div style={{ opacity: ease(t, 0.35, 0.45), fontFamily: head, fontWeight: 900, fontSize: 52, color: cream, maxWidth: 760, textAlign: "center", lineHeight: 1.2 }}>{p.endLine ?? p.brand.endLine}</div>
           <div style={{ opacity: ease(t, 0.6, 0.45), fontFamily: body, fontWeight: 800, fontSize: 64, color: p.tint }}>{p.url}</div>
         </AbsoluteFill>
       ) : null}
       {b.kind !== "end" ? (
-        <div style={{ position: "absolute", top: 70, left: 0, right: 0, display: "grid", justifyItems: "center", gap: 18 }}>
-          <Logo p={p} size={56} />
+        <div style={{ position: "absolute", top: 222, left: 0, right: 0, display: "grid", justifyItems: "center", gap: 14 }}>
+          <Logo p={p} size={48} />
           {b.clock ? (
             <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 26px", borderRadius: 40, backgroundColor: "#ffffff10", border: "2px solid #ffffff1c", fontFamily: mono, fontWeight: 800, fontSize: 32, letterSpacing: 2, color: "#cfd3ff" }}>
               <span style={{ width: 24, height: 24, borderRadius: 24, boxShadow: "inset -8px -3px 0 0 #cfd3ff", transform: "rotate(-20deg)" }} />

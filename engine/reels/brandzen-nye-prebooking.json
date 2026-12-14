@@ -1,0 +1,17 @@
+{
+  "brand": "brandzen",
+  "tint": "#ff9a4d",
+  "topic": "Open year-end and 31 December pre-bookings now with a story, a WhatsApp link and a small advance",
+  "scenes": [
+    {"theme":"dark","say":"इकतीस दिसंबर के लिए अभी booking खोलो","text":"*31* December ke liye abhi *booking* kholo","visual":{"type":"hook","kicker":"Walk-in ka wait mat karo","icon":"calendar"}},
+    {"theme":"light","say":"तीन काम करो, वरना walk-in के भरोसे रहोगे।","text":"*Teen* kaam karo, warna walk-in ke *bharose* rahoge.","visual":{"type":"versus","left":["Walk-in ka wait","Last minute rush"],"right":["Pehle se booking","Seats pehle bharo"]}},
+    {"theme":"dark","say":"पहला, story पर तारीख़ और seats डालो।","text":"*Pehla,* story par *tareekh* aur seats dalo.","visual":{"type":"stack","title":"Step 1","items":[{"icon":"calendar","title":"Date likho","sub":"31 December","on":3},{"icon":"user","title":"Seats batao","sub":"Limited seats","on":5}]}},
+    {"theme":"light","say":"दूसरा, bio में WhatsApp booking link लगाओ।","text":"*Doosra,* bio mein *WhatsApp* booking link lagao.","visual":{"type":"chat","title":"your.brand","messages":[{"from":"them","text":"31 ko table milega?","on":1},{"from":"us","text":"Haan, link se book karo","on":4}],"toast":"Booking aayi"}},
+    {"theme":"dark","say":"तीसरा, छोटा advance लो ताकि no-show कम हो सकते हैं।","text":"*Teesra,* chhota advance lo taaki no-show kam ho sakte hain.","visual":{"type":"browser","url":"yourcafe.example","headline":"Table booking","rows":[{"title":"Date aur seats","sub":"Ek form","on":1},{"title":"Chhota advance","sub":"Seat confirm","on":3}]}},
+    {"theme":"light","say":"लोग near me search करते हैं। Booking link तैयार रखो।","text":"Log *near* me search karte hain. Booking *link* taiyaar rakho.","visual":{"type":"search","query":"cafe near me","results":[{"title":"Aapka cafe","sub":"Booking link ready"},{"title":"Ek aur cafe","sub":"Sirf walk-in"}]}},
+    {"theme":"dark","say":"Seats ख़त्म होने से पहले story update करते रहो।","text":"Seats *khatam* hone se pehle story *update* karte raho.","visual":{"type":"highlights","handle":"your.brand","items":[{"icon":"calendar","label":"31 Dec","on":0},{"icon":"food","label":"Menu","on":5},{"icon":"phone","label":"Book","on":7}]}},
+    {"theme":"dark","say":"सब कुछ पहले से तय हो, तो rush आपका फ़ायदा है।","text":"Sab kuch pehle se *tay* ho, toh *rush* aapka fayda hai.","visual":{"type":"stack","items":[{"icon":"calendar","title":"Date","sub":"Story par","on":2},{"icon":"send","title":"Link","sub":"Bio mein","on":5},{"icon":"rupee","title":"Advance","sub":"Chhota sa","on":7}]}},
+    {"theme":"dark","say":"प्लान चाहिए? Comment करो बुक, और दोस्त को भेजो।","text":"Plan chahiye? Comment karo *BOOK,* aur dost ko bhejo.","visual":{"type":"cta","word":"BOOK","note":"Dost ko bhejo"}},
+    {"theme":"dark","visual":{"type":"end"}}
+  ]
+}

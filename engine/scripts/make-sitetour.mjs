@@ -35,7 +35,14 @@ if (!/^https:\/\//.test(reel.site ?? "")) bad.push("site: the https:// address o
     if (!(b.word?.length <= 8)) bad.push(`${w}: cta needs a word of up to 8 letters`);
     return;
   }
-  if (!b.shot) return bad.push(`${w}: needs a shot`);
+  if (b.kind === "statement") return;
+  if (b.ui) {
+    if (!["lock", "search"].includes(b.ui.type)) bad.push(`${w}: ui.type is lock or search`);
+    for (const n of b.ui.notes ?? []) if (!(n.on >= 0 && n.on < toks(b.text).length) || (n.text ?? "").length > 40) bad.push(`${w}: each note needs text (max 40) and an "on" word index`);
+    if (b.ui.type === "search" && (!b.ui.query || !b.ui.result)) bad.push(`${w}: search needs query and result`);
+    return;
+  }
+  if (!b.shot) return bad.push(`${w}: needs a shot, a ui screen, or kind statement`);
   if (!["phone", "desktop", undefined].includes(b.shot.device)) bad.push(`${w}: shot.device is phone or desktop`);
   if ((b.label ?? "").length > 24) bad.push(`${w}: label over 24 characters`);
   for (const c of b.shot.clicks ?? []) if (!(c.on >= 0 && c.on < toks(b.text).length) || !c.target) bad.push(`${w}: each click needs a target and an "on" word index inside the line`);
@@ -115,7 +122,10 @@ const beats = reel.beats.map((b) => {
   seconds = Math.ceil(seconds * 30) / 30;
   const shot = b.shot ? { ...b.shot, seconds, clicks: (b.shot.clicks ?? []).map((c) => ({ target: c.target, at: words[c.on].at })) } : null;
   for (const c of shot?.clicks ?? []) ticks.push(clock + c.at);
-  const beat = { kind: b.kind ?? "scene", label: b.label, shotSpec: shot, word: b.word, note: b.note, words, seconds, start: clock };
+  const ui = b.ui ? { ...b.ui, notes: (b.ui.notes ?? []).map((n) => ({ app: n.app, text: n.text, at: words[n.on].at })), tapAt: b.ui.tapOn !== undefined ? words[b.ui.tapOn].at : undefined } : undefined;
+  if (ui?.tapAt !== undefined) ticks.push(clock + ui.tapAt);
+  for (const n of ui?.notes ?? []) ticks.push(clock + n.at);
+  const beat = { kind: b.kind ?? "scene", label: b.label, clock: b.clock, ui, shotSpec: shot, word: b.word, note: b.note, words, seconds, start: clock };
   clock = Math.round((clock + seconds) * 30) / 30;
   return beat;
 });
@@ -147,7 +157,7 @@ for (const b of beats) delete b.shotSpec;
 
 // ---- render ----
 const props = path.join(tmp, "props.json");
-fs.writeFileSync(props, JSON.stringify({ brand, beats, url: reel.url ?? new URL(reel.site).host, audio, tint: reel.tint ?? brand.colors?.accent ?? "#FF7A2F", total }));
+fs.writeFileSync(props, JSON.stringify({ brand, beats, url: reel.url ?? new URL(reel.site).host, endLine: reel.endLine, night: !!reel.night, audio, tint: reel.tint ?? brand.colors?.accent ?? "#FF7A2F", total }));
 const outDir = process.env.REEL_OUT_DIR ? path.resolve(process.env.REEL_OUT_DIR) : path.resolve(root, "..", "reels");
 fs.mkdirSync(outDir, { recursive: true });
 const video = path.join(outDir, `${name}.mp4`);

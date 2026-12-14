@@ -30,8 +30,10 @@ const mute = "#9a94a8";
 type Word = { t: string; at: number; em: boolean };
 type Tap = { at: number; x: number; y: number };
 type Shot = { device: "phone" | "desktop"; dir: string; count: number; taps: Tap[] };
-type Beat = { kind: "hook" | "scene" | "cta" | "end"; label?: string; shot?: Shot; word?: string; note?: string; words: Word[]; seconds: number; start: number };
-type Props = { brand: { slug: string; name?: string; handle: string; logo: string; endLine?: string }; url: string; beats: Beat[]; audio: string; tint: string; total: number };
+type Note = { app: string; text: string; at: number };
+type UI = { type: "lock" | "search"; time?: string; date?: string; notes?: Note[]; query?: string; result?: { title: string; url: string; desc: string }; tapAt?: number };
+type Beat = { kind: "hook" | "scene" | "statement" | "cta" | "end"; label?: string; clock?: string; shot?: Shot; ui?: UI; word?: string; note?: string; words: Word[]; seconds: number; start: number };
+type Props = { brand: { slug: string; name?: string; handle: string; logo: string; endLine?: string }; url: string; endLine?: string; night?: boolean; beats: Beat[]; audio: string; tint: string; total: number };
 
 const ease = (t: number, a: number, d = 0.3) => interpolate(t - a, [0, d], [0, 1], { ...clamp, easing: out });
 
@@ -70,12 +72,70 @@ const Screen: React.FC<{ s: Shot; t: number; tint: string; w: number; h: number 
   );
 };
 
-const PW = 640;
-const PH = 1280;
-const Phone: React.FC<{ s: Shot; t: number; T: number; tint: string }> = ({ s, t, T, tint }) => (
-  <div style={{ padding: 16, borderRadius: 86, background: "linear-gradient(145deg, #3a3646, #15131c 45%, #2b2835)", boxShadow: `0 60px 140px #000d, 0 0 0 2px #4a4558, 0 0 120px ${tint}22`, transform: `perspective(2400px) rotateY(${Math.sin(T * 0.9) * 4}deg) rotateX(${2 + Math.sin(T * 0.6) * 1.5}deg)` }}>
+const PW = 680;
+const PH = 1360;
+// Built-in phone screens (no capture): a lock screen with notifications, and a plain search page.
+const Lock: React.FC<{ u: UI; t: number }> = ({ u, t }) => (
+  <div style={{ width: PW, height: PH, background: "radial-gradient(700px 900px at 50% 20%, #1d2240, #07080f 70%)", display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 150 }}>
+    <div style={{ fontFamily: body, fontWeight: 600, fontSize: 30, color: "#c9cbe0" }}>{u.date}</div>
+    <div style={{ fontFamily: head, fontWeight: 700, fontSize: 190, lineHeight: 1, color: "#eef0ff", letterSpacing: "-0.03em" }}>{u.time}</div>
+    <div style={{ marginTop: 120, display: "grid", gap: 18, width: PW - 60 }}>
+      {(u.notes ?? []).map((n, i) => {
+        const k = ease(t, n.at - 0.1, 0.4);
+        return (
+          <div key={i} style={{ opacity: k, transform: `translateY(${(1 - k) * -40}px) scale(${0.96 + 0.04 * k})`, padding: "22px 26px", borderRadius: 34, backgroundColor: "#ffffff1f", backdropFilter: "blur(20px)", border: "1px solid #ffffff22" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontFamily: body, fontWeight: 700, fontSize: 24, color: "#c9cbe0", textTransform: "uppercase", letterSpacing: 1 }}>
+              <span>{n.app}</span>
+              <span>now</span>
+            </div>
+            <div style={{ marginTop: 8, fontFamily: body, fontWeight: 700, fontSize: 32, color: "#fff" }}>{n.text}</div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
+const Search: React.FC<{ u: UI; t: number; tint: string }> = ({ u, t, tint }) => {
+  const q = u.query ?? "";
+  const typed = q.slice(0, Math.max(0, Math.floor((t - 0.15) * 30)));
+  const doneAt = 0.15 + q.length / 30;
+  const k = ease(t, doneAt + 0.15, 0.35);
+  const tap = u.tapAt ?? 99;
+  const d = t - tap;
+  return (
+    <div style={{ width: PW, height: PH, backgroundColor: "#0f0f14", padding: "110px 34px 0" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "22px 28px", borderRadius: 50, backgroundColor: "#1f1f28", border: "2px solid #34343f", fontFamily: body, fontWeight: 600, fontSize: 31, color: "#f2f2f7", minHeight: 88 }}>
+        <span style={{ fontSize: 30, opacity: 0.7 }}>⌕</span>
+        <span>
+          {typed}
+          <span style={{ opacity: t < doneAt + 0.2 && Math.floor(t * 3) % 2 ? 1 : 0, color: tint }}>|</span>
+        </span>
+      </div>
+      <div style={{ marginTop: 50, opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
+        <div style={{ position: "relative", padding: "26px 26px", borderRadius: 28, backgroundColor: d > 0 && d < 0.5 ? "#2a2018" : "#17171e", border: `2px solid ${d > 0 ? tint : "#26262f"}` }}>
+          <div style={{ fontFamily: body, fontWeight: 600, fontSize: 24, color: "#9ea0b4" }}>{u.result?.url}</div>
+          <div style={{ marginTop: 8, fontFamily: head, fontWeight: 800, fontSize: 38, color: "#ffb48a" }}>{u.result?.title}</div>
+          <div style={{ marginTop: 10, fontFamily: body, fontWeight: 500, fontSize: 26, lineHeight: 1.35, color: "#c4c5d4" }}>{u.result?.desc}</div>
+          {d > -0.25 && d < 0.7 ? (
+            <div style={{ position: "absolute", left: 160 - 46, top: 90 - 46, width: 92, height: 92, borderRadius: 92, border: `5px solid ${tint}`, opacity: d < 0 ? 0.6 : 1 - ease(d, 0, 0.6), transform: `scale(${d < 0 ? 0.9 : 1 + ease(d, 0, 0.6) * 1.6})`, backgroundColor: d < 0.15 ? "#ffffff55" : "transparent" }} />
+          ) : null}
+        </div>
+        {[0, 1].map((i) => (
+          <div key={i} style={{ marginTop: 26, padding: 26, borderRadius: 28, backgroundColor: "#15151b", opacity: 0.5 }}>
+            <div style={{ width: 220, height: 20, borderRadius: 10, backgroundColor: "#2a2a34" }} />
+            <div style={{ marginTop: 16, width: 470, height: 30, borderRadius: 12, backgroundColor: "#2a2a34" }} />
+            <div style={{ marginTop: 14, width: 540, height: 20, borderRadius: 10, backgroundColor: "#22222b" }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Phone: React.FC<{ b: Beat; t: number; tint: string }> = ({ b, t, tint }) => (
+  <div style={{ padding: 16, borderRadius: 86, background: "linear-gradient(145deg, #3a3646, #15131c 45%, #2b2835)", boxShadow: `0 60px 140px #000d, 0 0 0 2px #4a4558, 0 0 120px ${tint}22` }}>
     <div style={{ position: "relative", borderRadius: 70, overflow: "hidden" }}>
-      <Screen s={s} t={t} tint={tint} w={PW} h={PH} />
+      {b.shot ? <Screen s={b.shot} t={t} tint={tint} w={PW} h={PH} /> : b.ui?.type === "lock" ? <Lock u={b.ui} t={t} /> : b.ui ? <Search u={b.ui} t={t} tint={tint} /> : null}
       <div style={{ position: "absolute", top: 16, left: PW / 2 - 70, width: 140, height: 38, borderRadius: 38, backgroundColor: "#000" }} />
     </div>
   </div>
@@ -83,8 +143,8 @@ const Phone: React.FC<{ s: Shot; t: number; T: number; tint: string }> = ({ s, t
 
 const DW = 960;
 const DH = 600;
-const Desktop: React.FC<{ s: Shot; t: number; T: number; tint: string; url: string }> = ({ s, t, T, tint, url }) => (
-  <div style={{ borderRadius: 26, overflow: "hidden", border: "2px solid #3a3646", backgroundColor: "#16141d", boxShadow: `0 60px 140px #000d, 0 0 120px ${tint}22`, transform: `perspective(2400px) rotateX(${4 + Math.sin(T * 0.7) * 1.5}deg)` }}>
+const Desktop: React.FC<{ s: Shot; t: number; tint: string; url: string }> = ({ s, t, tint, url }) => (
+  <div style={{ borderRadius: 26, overflow: "hidden", border: "2px solid #3a3646", backgroundColor: "#16141d", boxShadow: `0 60px 140px #000d, 0 0 120px ${tint}22` }}>
     <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "16px 22px", borderBottom: "2px solid #2a2634" }}>
       <span style={{ display: "flex", gap: 10 }}>
         {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
@@ -110,8 +170,8 @@ const chunks = (words: Word[]) => {
   }
   return res.filter((c) => c.length);
 };
-const Captions: React.FC<{ b: Beat; t: number; tint: string; size?: number }> = ({ b, t, tint, size = 72 }) => {
-  const groups = chunks(b.words);
+const Captions: React.FC<{ b: Beat; t: number; tint: string; size?: number; all?: boolean }> = ({ b, t, tint, size = 72, all }) => {
+  const groups = all ? [b.words] : chunks(b.words);
   const g = [...groups].reverse().find((c) => t >= c[0].at - 0.05) ?? groups[0];
   if (!g) return null;
   const cur = [...g].reverse().find((w) => t >= w.at - 0.05);
@@ -121,7 +181,7 @@ const Captions: React.FC<{ b: Beat; t: number; tint: string; size?: number }> = 
         const on = t >= w.at - 0.05;
         const k = ease(t, w.at - 0.05, 0.15);
         return (
-          <span key={i} style={{ display: "inline-block", opacity: on ? 1 : 0, transform: `translateY(${(1 - k) * 18}px) scale(${w === cur ? 1.07 : 1})`, fontFamily: head, fontWeight: 900, fontSize: size, lineHeight: 1.08, letterSpacing: "-0.02em", color: w === cur || w.em ? tint : cream, textShadow: "0 6px 0 #000, 0 0 30px #000c", WebkitTextStroke: "2px #000" }}>
+          <span key={i} style={{ display: "inline-block", opacity: on ? 1 : all ? 0.13 : 0, transform: `translateY(${(1 - k) * 18}px) scale(${w === cur ? 1.07 : 1})`, fontFamily: head, fontWeight: 900, fontSize: size, lineHeight: 1.08, letterSpacing: "-0.02em", color: w === cur || w.em ? tint : cream, textShadow: "0 6px 0 #000, 0 0 30px #000c", WebkitTextStroke: "2px #000" }}>
             {w.t.replace(/\*/g, "")}
           </span>
         );
@@ -155,24 +215,32 @@ const Reel: React.FC<Props> = (p) => {
   const b = p.beats[bi] ?? p.beats[p.beats.length - 1];
   const t = T - b.start;
   const prev = p.beats[bi - 1];
-  // Device enters with a lift when it changes (or on the first beat); same device just swipes to the new section.
-  const fresh = !prev?.shot || prev.shot.device !== b.shot?.device;
-  const k = ease(t, 0, fresh ? 0.6 : 0.3);
-  const lift = fresh ? (1 - k) * 260 : (1 - k) * 40;
+  const dev = (x?: Beat) => (x?.shot ? x.shot.device : x?.ui ? "phone" : null);
+  const device = dev(b);
+  // The device rises in when it first appears; after that it stays put and only the screen changes.
+  const fresh = !device || dev(prev) !== device;
+  const k = ease(t, 0, fresh ? 0.6 : 0.25);
+  const lift = fresh ? (1 - k) * 260 : 0;
   const label = b.label ? b.label.toUpperCase() : "";
+  const bg = p.night ? "#0a0d1c" : b.kind === "end" ? "#2a1d3a" : "#2a160e";
   return (
-    <AbsoluteFill style={{ backgroundColor: ink, overflow: "hidden" }}>
-      <AbsoluteFill style={{ background: `radial-gradient(900px 900px at 50% 48%, ${b.kind === "end" ? "#2a1d3a" : "#2a160e"}, transparent 70%)` }} />
-      <AbsoluteFill style={{ backgroundImage: "linear-gradient(#ffffff08 2px, transparent 2px), linear-gradient(90deg, #ffffff08 2px, transparent 2px)", backgroundSize: "90px 90px", backgroundPosition: `0 ${-T * 30}px`, opacity: 0.6 }} />
-      {b.shot ? (
+    <AbsoluteFill style={{ backgroundColor: p.night ? "#06070e" : ink, overflow: "hidden" }}>
+      <AbsoluteFill style={{ background: `radial-gradient(900px 900px at 50% 48%, ${bg}, transparent 70%)` }} />
+      <AbsoluteFill style={{ backgroundImage: "linear-gradient(#ffffff08 2px, transparent 2px), linear-gradient(90deg, #ffffff08 2px, transparent 2px)", backgroundSize: "90px 90px", backgroundPosition: `0 ${-T * 30}px`, opacity: 0.5 }} />
+      {device ? (
         <>
-          <div style={{ position: "absolute", left: 0, right: 0, top: b.shot.device === "phone" ? 250 : 480, display: "flex", justifyContent: "center", opacity: fresh ? k : 0.4 + 0.6 * k, transform: `translateY(${lift}px) scale(${fresh ? 0.92 + 0.08 * k : 1})` }}>
-            {b.shot.device === "phone" ? <Phone s={b.shot} t={t} T={T} tint={p.tint} /> : <Desktop s={b.shot} t={t} T={T} tint={p.tint} url={p.url} />}
+          <div style={{ position: "absolute", left: 0, right: 0, top: device === "phone" ? 215 : 480, display: "flex", justifyContent: "center", opacity: fresh ? k : 1, transform: `translateY(${lift}px) scale(${fresh ? 0.94 + 0.06 * k : 1})` }}>
+            {device === "phone" ? <Phone b={b} t={t} tint={p.tint} /> : <Desktop s={b.shot!} t={t} tint={p.tint} url={p.url} />}
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: b.shot.device === "phone" ? 1610 : b.kind === "hook" ? 1220 : 1230 }}>
-            <Captions b={b} t={t} tint={p.tint} size={b.shot.device === "phone" ? 70 : 92} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: device === "phone" ? 1665 : 1230 }}>
+            <Captions b={b} t={t} tint={p.tint} size={device === "phone" ? 66 : 92} />
           </div>
         </>
+      ) : null}
+      {b.kind === "statement" ? (
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <Captions b={b} t={t} tint={p.tint} size={118} all />
+        </AbsoluteFill>
       ) : null}
       {b.kind === "cta" ? <Cta p={p} b={b} t={t} /> : null}
       {b.kind === "end" ? (
@@ -180,14 +248,19 @@ const Reel: React.FC<Props> = (p) => {
           <div style={{ opacity: ease(t, 0.05, 0.45) }}>
             <Logo p={p} size={190} />
           </div>
-          <div style={{ opacity: ease(t, 0.35, 0.45), fontFamily: head, fontWeight: 900, fontSize: 60, color: cream }}>{p.brand.endLine}</div>
+          <div style={{ opacity: ease(t, 0.35, 0.45), fontFamily: head, fontWeight: 900, fontSize: 60, color: cream }}>{p.endLine ?? p.brand.endLine}</div>
           <div style={{ opacity: ease(t, 0.6, 0.45), fontFamily: body, fontWeight: 800, fontSize: 64, color: p.tint }}>{p.url}</div>
         </AbsoluteFill>
       ) : null}
       {b.kind !== "end" ? (
         <div style={{ position: "absolute", top: 70, left: 0, right: 0, display: "grid", justifyItems: "center", gap: 18 }}>
           <Logo p={p} size={56} />
-          {label ? (
+          {b.clock ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 26px", borderRadius: 40, backgroundColor: "#ffffff10", border: "2px solid #ffffff1c", fontFamily: mono, fontWeight: 800, fontSize: 32, letterSpacing: 2, color: "#cfd3ff" }}>
+              <span style={{ width: 24, height: 24, borderRadius: 24, boxShadow: "inset -8px -3px 0 0 #cfd3ff", transform: "rotate(-20deg)" }} />
+              {b.clock}
+            </div>
+          ) : label ? (
             <div key={bi} style={{ opacity: ease(t, 0.05, 0.3), transform: `translateY(${(1 - ease(t, 0.05, 0.3)) * 16}px)`, display: "flex", alignItems: "center", gap: 14, fontFamily: mono, fontWeight: 800, fontSize: 28, letterSpacing: 4, color: p.tint }}>
               <span style={{ width: 12, height: 12, borderRadius: 12, backgroundColor: p.tint }} />
               {label}

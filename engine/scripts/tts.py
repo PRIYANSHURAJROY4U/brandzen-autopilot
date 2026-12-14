@@ -35,8 +35,11 @@ def eleven(job):
     body = json.dumps({
         "text": job["say"],
         "model_id": job.get("model", "eleven_multilingual_v2"),
+        # A job may carry its own "settings" (e.g. livelier settings for one brand); defaults stay calm.
         "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.1, "use_speaker_boost": True,
-                           "speed": max(0.7, min(1.2, speed))},
+                           **job.get("settings", {}), "speed": max(0.7, min(1.2, speed))},
+        **({"previous_text": job["previous_text"]} if job.get("previous_text") else {}),
+        **({"next_text": job["next_text"]} if job.get("next_text") else {}),
     }).encode()
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128",

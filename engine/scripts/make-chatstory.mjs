@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { oneTake } from "./one-take.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [file, flag] = process.argv.slice(2);
@@ -82,7 +83,10 @@ const speak = (voice, rate) => {
 };
 const voice = reel.voice ?? brand.voiceover?.voice ?? "hi-IN-SwaraNeural";
 try {
-  speak(voice, reel.rate ?? brand.voiceover?.rate ?? "+18%");
+  const rate = reel.rate ?? brand.voiceover?.rate ?? "+18%";
+  if (reel.oneTake !== false && voice.startsWith("eleven:"))
+    oneTake({ lines: reel.beats, spoken, voice, rate, settings: reel.voiceSettings ?? brand.voiceover?.settings, tmp, python, ttsScript: process.env.TTS_SCRIPT ?? path.join(root, "scripts", "tts.py"), ff });
+  else speak(voice, rate);
   console.log(`Voice: ${reel.voice ? voice : brand.voiceover?.voiceName ?? voice}`);
 } catch (e) {
   if (!voice.startsWith("eleven:")) throw e;
@@ -115,7 +119,7 @@ const beats = reel.beats.map((b) => {
     const bounds = JSON.parse(fs.readFileSync(b.vo + ".json", "utf8"));
     const at = alignWords(b.say, bounds);
     words = toks(b.text).map((t, k) => ({ t, at: at[k], em: b.text.split(/\s+/).filter(Boolean)[k].includes("*") }));
-    seconds = bounds.at(-1)[2] + (b.kind === "cta" ? 1.2 : b.hold ?? 0.35);
+    seconds = b.segLen ? b.segLen + (b.kind === "cta" ? 1.0 : b.hold ?? 0) : bounds.at(-1)[2] + (b.kind === "cta" ? 1.2 : b.hold ?? 0.35);
   }
   seconds = Math.ceil(seconds * 30) / 30;
   const events = (b.events ?? []).map((e) => {

@@ -11,7 +11,7 @@
   "beats": [
     {
       "kind": "hook",
-      "say": "सोमवार सुबह, आपके ads का control चला गया।",
+      "say": "सोमवार सुबह, आपके ऐड्स का control चला गया।",
       "text": "Somvaar subah, aapke *ads* ka *control* chala gaya.",
       "scene": { "type": "error", "label": "Something went wrong" }
     },
@@ -30,7 +30,7 @@
       }
     },
     {
-      "say": "Meta के business status page पर, Ads Manager लाल हो गया।",
+      "say": "Meta के business status page पर, ऐड्स मैनेजर लाल हो गया।",
       "text": "Meta ke business status page par, Ads Manager *laal* ho gaya.",
       "scene": {
         "type": "status",
@@ -43,7 +43,7 @@
       }
     },
     {
-      "say": "Ad बनाना, edit करना, results देखना, सब अटक गया।",
+      "say": "ऐड बनाना, edit करना, results देखना, सब अटक गया।",
       "text": "Ad banana, edit karna, results dekhna, sab atak gaya.",
       "scene": {
         "type": "dashboard",
@@ -56,7 +56,7 @@
       }
     },
     {
-      "say": "पर क्या ads चलने बंद हुए? Meta ने ये नहीं बताया।",
+      "say": "पर क्या ऐड्स चलने बंद हुए? Meta ने ये नहीं बताया।",
       "text": "Par kya ads chalne band hue? Meta ne ye *nahi* bataya.",
       "scene": { "type": "question", "label": "Ad delivery", "note": "Meta ne confirm nahi kiya" }
     },

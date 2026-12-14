@@ -85,6 +85,13 @@
   "voiceover": {
     "voice": "eleven:pHG3exaXQt8bmTWbaVOs",
     "voiceName": "Viraj (ElevenLabs)",
-    "rate": "+6%"
+    "rate": "+6%",
+    "settings": {
+      "stability": 0.35,
+      "similarity_boost": 0.8,
+      "style": 0.4
+    },
+    "settingsNote": "Livelier than the default (0.55 / 0.1) so the voice sounds less like AI; used with one-take recording.",
+    "oneTake": true
   }
 }

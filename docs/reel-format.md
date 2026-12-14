@@ -6,6 +6,8 @@
 - Second scene opens a loop ("6 cheezein", "3 galtiyan") so people stay; number the points; best point near the end.
 - Simple Hinglish as people speak. Specific and usable without hiring anyone. One idea per scene, 5 to 12 words.
 - End: a one-line truth, then `cta` with one short comment word that fits the topic. Do not repeat a word used in the last 5 reels.
+- In `say`, write English words the voice misreads in Devanagari as they sound: ads → ऐड्स, ad → ऐड, Ads Manager → ऐड्स मैनेजर, reels → रील्स. Keep English spelling in `text`.
+- The voice is recorded in one take (engine/scripts/one-take.mjs), so write `say` lines that flow into each other like one person talking; commas and question marks shape the delivery.
 - In `say`, write the comment word in Devanagari as it should sound (FIT → फ़िट), or the voice may misread it ("fight"). Keep it in English capitals in `text` and the `cta` visual.
 - No invented numbers, results, prices, reviews or statistics. Mock-ups use made-up placeholder names ("your.project"), never a real business. No fake follower counts. Health topics: no medical claims.
 - Do not copy wording from other creators.

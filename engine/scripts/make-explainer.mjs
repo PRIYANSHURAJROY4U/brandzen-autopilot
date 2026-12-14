@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { oneTake } from "./one-take.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [file, flag] = process.argv.slice(2);
@@ -108,7 +109,10 @@ const speak = (voice, rate) => {
 };
 const voice = reel.voice ?? brand.voiceover?.voice ?? "hi-IN-SwaraNeural";
 try {
-  speak(voice, reel.rate ?? brand.voiceover?.rate ?? "+18%");
+  const rate = reel.rate ?? brand.voiceover?.rate ?? "+18%";
+  if (reel.oneTake !== false && voice.startsWith("eleven:"))
+    oneTake({ lines: reel.scenes, spoken, voice, rate, settings: reel.voiceSettings ?? brand.voiceover?.settings, tmp, python, ttsScript: process.env.TTS_SCRIPT ?? path.join(root, "scripts", "tts.py"), ff });
+  else speak(voice, rate);
   console.log(`Voice: ${reel.voice ? voice : brand.voiceover?.voiceName ?? voice}`);
 } catch (e) {
   // ElevenLabs out of credits or unreachable: keep the daily reel going with a free male voice.
@@ -145,7 +149,7 @@ const scenes = reel.scenes.map((s, i) => {
     const bounds = JSON.parse(fs.readFileSync(s.vo + ".json", "utf8"));
     const at = alignWords(s.say, bounds, `scene ${i + 1}`);
     words = s.text.split(/\s+/).filter(Boolean).map((t, k) => ({ t: plain(t), at: at[k], em: t.includes("*") }));
-    seconds = bounds.at(-1)[2] + (v.type === "cta" ? 1.1 : 0.42);
+    seconds = s.segLen ? s.segLen + (v.type === "cta" ? 0.9 : 0) : bounds.at(-1)[2] + (v.type === "cta" ? 1.1 : 0.42);
   }
   seconds = Math.ceil(seconds * 30) / 30;
   const reveal = {};

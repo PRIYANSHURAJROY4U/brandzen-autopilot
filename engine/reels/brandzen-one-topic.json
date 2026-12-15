@@ -1,0 +1,97 @@
+{
+  "brand": "brandzen",
+  "format": "chatstory",
+  "contacts": {
+    "dost": { "name": "Dost", "sub": "online", "color": "#1f8a5b" }
+  },
+  "start": "dost",
+  "clock": "9:15 PM",
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "Instagram को आपका page समझ ही नहीं आता।",
+      "text": "Instagram ko aapka *page* samajh hi nahi aata.",
+      "events": [
+        { "type": "msg", "from": "them", "text": "Bhai, tera bakery page kis baare mein hai?", "time": "9:15 PM", "delay": 0.05 }
+      ]
+    },
+    {
+      "say": "दोस्त ने पूछा, तेरा page किस बारे में है?",
+      "text": "Dost ne poocha, tera page kis baare mein hai?",
+      "events": [ { "type": "pulse", "index": 0, "on": 0 } ]
+    },
+    {
+      "say": "मैंने कहा, cakes, memes, offers, सब कुछ।",
+      "text": "Maine kaha, cakes, memes, offers, sab kuch.",
+      "events": [
+        { "type": "typing", "on": 0 },
+        { "type": "msg", "from": "me", "text": "Cakes, memes, offers, festival, sab kuch", "time": "9:16 PM", "on": 3 }
+      ]
+    },
+    {
+      "say": "दोस्त बोला, एक line में बता।",
+      "text": "Dost bola, ek line mein bata.",
+      "events": [
+        { "type": "read", "on": 0 },
+        { "type": "msg", "from": "them", "text": "Ek line mein bata", "time": "9:16 PM", "on": 2 }
+      ]
+    },
+    {
+      "say": "और मैं चुप हो गया।",
+      "text": "Aur main chup ho gaya.",
+      "hold": 0.4,
+      "events": [
+        { "type": "typing", "on": 0 },
+        { "type": "stamp", "text": "KOI JAWAB NAHI", "tone": "bad", "on": 2 }
+      ]
+    },
+    {
+      "say": "जो आप एक line में नहीं बता सकते, Instagram भी नहीं समझेगा।",
+      "text": "Jo aap ek line mein nahi bata sakte, *Instagram* bhi nahi samjhega.",
+      "hold": 0.3,
+      "events": []
+    },
+    {
+      "say": "अब Instagram users को अपने Reels के topics चुनने देता है।",
+      "text": "Ab Instagram users ko apne Reels ke *topics* chunne deta hai.",
+      "events": []
+    },
+    {
+      "say": "एक topic वाला page, सही लोगों तक पहुँचता है।",
+      "text": "Ek *topic* wala page, sahi logon tak pahunchta hai.",
+      "events": []
+    },
+    {
+      "say": "इसलिए अपना जवाब एक line में लिखो।",
+      "text": "Isliye apna jawab *ek line* mein likho.",
+      "events": [
+        { "type": "tip", "label": "1", "title": "Ek line, ek topic", "on": 0 },
+        { "type": "compose", "text": "Fresh cakes, Pune", "on": 3 }
+      ]
+    },
+    {
+      "say": "फिर अगले दस post उसी के बारे में बनाओ।",
+      "text": "Phir agle das post usi ke baare mein banao.",
+      "events": [
+        { "type": "compose", "text": "", "on": 0 },
+        { "type": "msg", "from": "me", "text": "Mera page: ghar ke bane fresh cakes", "time": "9:20 PM", "on": 3 }
+      ]
+    },
+    {
+      "say": "अब दोस्त ने पूछा तो जवाब तैयार है।",
+      "text": "Ab dost ne poocha toh jawab taiyaar hai.",
+      "events": [
+        { "type": "msg", "from": "them", "text": "Ab samajh aaya!", "time": "9:21 PM", "on": 5 },
+        { "type": "stamp", "text": "SAAF TOPIC", "tone": "good", "on": 6 }
+      ]
+    },
+    {
+      "kind": "cta",
+      "say": "अपनी एक line चाहिए? Comment करो फोकस।",
+      "text": "Apni ek line chahiye? Comment karo FOCUS.",
+      "word": "FOCUS",
+      "note": "Hum aapke page ka topic set karne mein madad karenge"
+    },
+    { "kind": "end" }
+  ]
+}

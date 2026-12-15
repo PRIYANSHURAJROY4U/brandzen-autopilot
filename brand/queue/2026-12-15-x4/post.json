@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-15-x4",
+  "type": "reel",
+  "style": "duo",
+  "extra": true,
+  "topic": "Seth ji ki Dukaan #02: a shop with Instagram can still be missing from near-me map results; claim the free Google Business Profile, fill it fully, reply to reviews",
+  "hook": "Instagram hai, par Google Map pe gayab?",
+  "commentWord": "MAP",
+  "pillar": "Local business growth",
+  "why_now": "Owner asked for this two-character dialogue format on 2026-12-15.",
+  "sources": [
+    "https://support.google.com/business/answer/7091?hl=en",
+    "https://www.searchenginejournal.com/local-seo/optimize-Google-my-business"
+  ],
+  "files": [
+    "upload.mp4"
+  ],
+  "upload": "upload.mp4",
+  "caption": "Instagram hai, par \"near me\" search mein dukaan gayab? 🗺️\n\nGoogle Business Profile banana free hai. Naam, category, timing aur asli photos sahi bharo, aur har review ka jawab do. Ranking ki guarantee koi nahi de sakta, par adhoore profile ke saath map par aage aana mushkil hai.\n\nAap dukaan sambhaalo, profile hum sambhaal lenge.\nGoogle Maps pe dukaan dikhani hai? Comment karo MAP.\n\nSeth ji ki Dukaan, episode 2. Google Business Profile Hindi, Google Maps listing, local SEO for shops, near me search, BrandZen marketing agency India\n\n#GoogleMyBusiness #LocalSEO #DigitalMarketing #SmallBusinessIndia #BrandZen",
+  "voice": "Seth ji: ElevenLabs Bhola; Kabir: Viraj",
+  "status": "ready",
+  "checks": "upload.mp4 1080x1920, ~46 s, under 10 MB. Safe zones checked with overlay frames. 5 hashtags (Instagram's newer cap).",
+  "note": "Extra post approved by the owner in chat on 2026-12-15 ('post 1 now with trending tags nd all, and post 2nd one 2 hr later'). Format modelled on other creators' dialogue reels; characters and scripts are original. No triads.",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Passed on re-review after softening claims (big edits restart learning; claim the profile) and fixing hooks, a label overlap and caption triads."
+  }
+}

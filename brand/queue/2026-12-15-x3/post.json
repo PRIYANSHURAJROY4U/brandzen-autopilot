@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15-x3",
+  "type": "reel",
+  "style": "duo",
+  "extra": true,
+  "topic": "Seth ji ki Dukaan #01: editing an ad every day restarts Meta's learning phase; let it reach about 50 results in a week, then change one thing",
+  "hook": "Kal ad lagaya, aaj zero order. Badal doon?",
+  "commentWord": "SETUP",
+  "pillar": "Ads education",
+  "why_now": "Owner asked for this two-character dialogue format on 2026-12-15.",
+  "sources": [
+    "https://www.jonloomer.com/learning-phase/",
+    "https://smartlyiosupport.zendesk.com/hc/en-us/articles/360003603833-Meta-learning-phase-and-Smartly-optimization-features",
+    "https://wordstream.com/blog/facebook-learning-phase"
+  ],
+  "files": [
+    "upload.mp4"
+  ],
+  "upload": "upload.mp4",
+  "caption": "Order nahi aaya, toh photo badal di? 😅\n\nHar bada badlaav, jaise photo ya budget, ad ko phir se \"learning\" mein bhej deta hai. Meta ki guideline: ad set ko kareeb 50 results ek hafte mein chahiye, tab woh settle hota hai.\n\nToh: ek baar sahi setup, phir kam se kam ek hafta haath mat lagao. Results dekho, aur ek waqt par sirf ek cheez badlo.\n\nApna ad setup check karwana hai? Comment karo SETUP.\n\nSeth ji ki Dukaan, episode 1. Meta ads learning phase, Facebook ads tips Hindi, Instagram ads for small business, ad budget waste, BrandZen marketing agency India\n\n#MetaAds #InstagramMarketing #DigitalMarketing #SmallBusinessIndia #BrandZen",
+  "voice": "Seth ji: ElevenLabs Bhola; Kabir: Viraj",
+  "status": "ready",
+  "checks": "upload.mp4 1080x1920, ~46 s, under 10 MB. Safe zones checked with overlay frames. 5 hashtags (Instagram's newer cap).",
+  "note": "Extra post approved by the owner in chat on 2026-12-15 ('post 1 now with trending tags nd all, and post 2nd one 2 hr later'). Format modelled on other creators' dialogue reels; characters and scripts are original. No triads.",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Passed on re-review after softening claims (big edits restart learning; claim the profile) and fixing hooks, a label overlap and caption triads."
+  }
+}

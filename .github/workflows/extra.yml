@@ -7,15 +7,26 @@ on:
       id:
         description: "Queue id, e.g. 2026-12-15-x1"
         required: true
+      wait_minutes:
+        description: "Minutes to wait before posting (e.g. 120 to space two extra posts)"
+        required: false
+        default: "0"
 permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: brandzen
-  cancel-in-progress: false
 jobs:
+  wait:
+    # Waits outside the brandzen lock, so a delayed post never blocks the daily runs.
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - run: sleep $(( ${{ inputs.wait_minutes || 0 }} * 60 ))
   extra:
+    needs: wait
+    concurrency:
+      group: brandzen
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:

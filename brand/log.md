@@ -14,4 +14,4 @@
 | 2026-12-13 | question | Marketplace or your own channel? | MARKETPLACE | posted | https://www.instagram.com/p/Dg4Jtk6l3rw/ |
 | 2026-12-14 | reel | 31 December ke liye abhi booking kholo | BOOK | posted | https://www.instagram.com/reel/Dg8CleDpcYM/ |
 | 2026-12-15-x1 | reel | Somvaar subah, aapke ads ka control chala gaya. | BACKUP | posted | https://www.instagram.com/reel/Dg8LPiUug8t/ |
-| 2026-12-15-x2 | reel | Raat ke do baje, aapko neend nahi aa rahi. | AUDIT | ready |  |
+| 2026-12-15-x2 | reel | Raat ke do baje, aapko neend nahi aa rahi. | AUDIT | posted | https://www.instagram.com/reel/Dg9M0_rwgMS/ |

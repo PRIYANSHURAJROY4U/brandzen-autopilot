@@ -17,4 +17,4 @@
 | 2026-12-15-x2 | reel | Raat ke do baje, aapko neend nahi aa rahi. | AUDIT | posted | https://www.instagram.com/reel/Dg9M0_rwgMS/ |
 | 2026-12-15 | reel | Instagram ko aapka page samajh hi nahi aata | FOCUS | posted | https://www.instagram.com/reel/Dg-P8P1tzTI/ |
 | 2026-12-15-x3 | reel | Kal ad lagaya, aaj zero order. Badal doon? | SETUP | posted | https://www.instagram.com/reel/Dg-gADRPHB9/ |
-| 2026-12-15-x4 | reel | Instagram hai, par Google Map pe gayab? | MAP | ready |  |
+| 2026-12-15-x4 | reel | Instagram hai, par Google Map pe gayab? | MAP | posted | https://www.instagram.com/reel/Dg-teGqhA9K/ |

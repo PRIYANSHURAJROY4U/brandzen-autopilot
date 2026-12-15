@@ -35,5 +35,5 @@ Finish with one line: type, hook, review score, and anything that went wrong (vo
 
 - No invented numbers, results, prices, reviews or statistics; a number needs a source in `sources`. Mock-ups use placeholder names (your.brand, yourstore.example).
 - Take ideas from trends, never another creator's words, visuals or audio.
-- No SCALAE or SellandGrow client names or results.
+- No SCALAE or SellandGrow client names or results, and never the SCALAE name. SellandGrow (Sell and Grow) may be named as BrandZen's own e-commerce arm.
 - Do not install anything, do not change the rendering code unless a render is broken, never read `.env` files or print environment variables.

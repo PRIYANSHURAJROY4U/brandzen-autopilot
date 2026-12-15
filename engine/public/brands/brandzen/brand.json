@@ -68,11 +68,11 @@
   ],
   "cta": "Comment or DM GROW",
   "neverSay": [
-    "Client names, logos or results from SCALAE or SellandGrow",
+    "Client names, logos or results from SCALAE or SellandGrow (SellandGrow itself may be named as BrandZen's own e-commerce arm, owner 2026-12-15); never the SCALAE name",
     "Guaranteed results, leads, sales, followers or rankings",
     "Invented follower counts, reviews, testimonials, prices or statistics",
-    "A phone number, email or website until the owner gives one",
-    "'Free' audit or any offer price, unless the owner says so"
+    "A phone number or email until the owner gives one (the website brandzen.in is fine)",
+    "Any offer or price except those listed in offers"
   ],
   "hashtags": [
     "#BrandZen",
@@ -93,5 +93,9 @@
     },
     "settingsNote": "Livelier than the default (0.55 / 0.1) so the voice sounds less like AI; used with one-take recording.",
     "oneTake": true
-  }
+  },
+  "website": "brandzen.in",
+  "offers": [
+    "Free brand audit: the owner's live site brandzen.in offers it ('Free, no strings'); approved for posts on 2026-12-15"
+  ]
 }

@@ -13,7 +13,7 @@ Look at every image yourself (Read shows PNGs).
 ## Checklist (each is pass/fail)
 
 1. Hook: first slide or first frame states the point in at most 10 words, readable at a glance, and leads with a loss, outcome or curiosity gap (not a greeting or the brand name). For a reel, the reel pays the hook off.
-2. Brand: BrandZen ink, saffron and cream look; logo/handle present; no SCALAE or SellandGrow name, client, logo or result anywhere.
+2. Brand: BrandZen ink, saffron and cream look; logo/handle present; no SCALAE name, and no SCALAE or SellandGrow client names, logos or results anywhere. SellandGrow (also written Sell and Grow) may appear as BrandZen's own e-commerce arm (owner, 2026-12-15).
 3. Truth: no invented numbers, stats, results, prices, reviews, testimonials or guarantees. Anything that sounds like a fact must be common knowledge or carry a source in post.json `sources`.
 4. Text: no spelling or grammar mistakes, nothing cut off, overlapping or too small; slide count matches what the caption promises.
 5. Value: an owner learns something specific they can use today. Not generic filler.

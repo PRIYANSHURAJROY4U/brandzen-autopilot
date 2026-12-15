@@ -111,12 +111,12 @@
       "say": "Lock-in का डर? FAQ में लिखा है, कोई lock-in नहीं।",
       "text": "*Lock-in* ka darr? FAQ mein likha hai, koi *lock-in nahi.*",
       "shot": {
-        "at": 13860,
-        "scroll": 260,
+        "at": 14120,
+        "scroll": 200,
         "clicks": [
           {
             "target": "text=Is there a lock-in?",
-            "on": 5
+            "on": 2
           }
         ]
       }

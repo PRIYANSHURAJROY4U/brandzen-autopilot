@@ -2,6 +2,7 @@ import { ChatStory } from "./ChatStory";
 import { ExplainerReel } from "./ExplainerReel";
 import { GlitchNews } from "./GlitchNews";
 import { SiteTour } from "./SiteTour";
+import { Duo } from "./Duo";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -9,5 +10,6 @@ export const RemotionRoot: React.FC = () => (
     <ChatStory />
     <GlitchNews />
     <SiteTour />
+    <Duo />
   </>
 );

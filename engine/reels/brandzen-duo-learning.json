@@ -1,0 +1,200 @@
+{
+  "brand": "brandzen",
+  "format": "duo",
+  "series": "SETH JI KI DUKAAN · #01",
+  "cast": {
+    "seth": {
+      "voice": "eleven:KJoVndFL5L6d6P19lOUk",
+      "rate": "+4%",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      }
+    },
+    "kabir": {
+      "voice": "eleven:pHG3exaXQt8bmTWbaVOs",
+      "rate": "+6%",
+      "settings": {
+        "stability": 0.38,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      }
+    }
+  },
+  "topic": "Meta learning phase: editing an ad every day restarts learning; let it reach about 50 results in a week, then change one thing.",
+  "sources": [
+    "https://www.jonloomer.com/learning-phase/",
+    "https://smartlyiosupport.zendesk.com/hc/en-us/articles/360003603833-Meta-learning-phase-and-Smartly-optimization-features",
+    "https://wordstream.com/blog/facebook-learning-phase"
+  ],
+  "beats": [
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "कल ऐड लगाया, आज zero order। बदल दूँ?",
+      "text": "Kal *ad* lagaya, aaj *zero order.* Badal doon?",
+      "scene": {
+        "type": "stats",
+        "title": "Seth ji ka ad",
+        "right": "Din 2",
+        "items": [
+          {
+            "label": "Ad",
+            "value": "LIVE",
+            "tone": "good",
+            "on": 0
+          },
+          {
+            "label": "Orders",
+            "value": "0",
+            "tone": "bad",
+            "on": 0
+          }
+        ]
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "रुको Seth जी! हर बड़े बदलाव पे ऐड फिर से सीखना शुरू करता है।",
+      "text": "Ruko Seth ji! Har *bade badlaav* pe ad phir se *seekhna* shuru karta hai.",
+      "scene": {
+        "type": "learning",
+        "title": "Ad ki padhai",
+        "right": "Learning",
+        "speed": 0.5,
+        "resets": [
+          {
+            "label": "Photo badli",
+            "on": 5
+          },
+          {
+            "label": "Budget badla",
+            "on": 10
+          }
+        ]
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "shock",
+      "say": "सीखना? ऐड कोई school जाता बच्चा है क्या?",
+      "text": "*Seekhna?* Ad koi school jaata *baccha* hai kya?"
+    },
+    {
+      "who": "kabir",
+      "mood": "calm",
+      "say": "बिल्कुल। Meta इसे learning phase कहता है। ऐड ढूँढता है कि कौन खरीदेगा।",
+      "text": "Bilkul. Meta ise *learning phase* kehta hai. Ad dhoondhta hai ki *kaun khareedega.*",
+      "scene": {
+        "type": "big",
+        "big": "Learning",
+        "text": "Ad seekh raha hai: kaun khareedega?"
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "हफ्ते में करीब पचास results मिल जाएँ, तब ऐड settle होता है।",
+      "text": "Hafte mein kareeb *pachaas results* mil jaayein, tab ad *settle* hota hai.",
+      "scene": {
+        "type": "counter",
+        "title": "Settle hone ka target",
+        "right": "7 din",
+        "to": 50,
+        "dur": 2.4,
+        "unit": "results (jaise orders)",
+        "note": "Meta ki guideline: kareeb 50, ek hafte mein"
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "और मैं रोज़ photo बदल रहा था...",
+      "text": "Aur main *roz* photo badal raha tha..."
+    },
+    {
+      "who": "kabir",
+      "mood": "serious",
+      "say": "तो हर रोज़ counter zero। ऐड कभी सीख ही नहीं पाया।",
+      "text": "Toh har roz *counter zero.* Ad kabhi seekh hi *nahi paaya.*",
+      "scene": {
+        "type": "counter",
+        "title": "Roz badlaav",
+        "right": "Reset!",
+        "to": 50,
+        "dur": 0.7,
+        "reach": 0.3,
+        "unit": "results",
+        "resets": [
+          {
+            "on": 2
+          },
+          {
+            "on": 4
+          },
+          {
+            "on": 8
+          }
+        ],
+        "note": "Har bada edit = phir se zero"
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "तो करूँ क्या? हाथ बाँध के बैठ जाऊँ?",
+      "text": "Toh karun kya? *Haath baandh* ke baith jaaun?"
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "एक बार सही setup, फिर कम से कम एक हफ्ता हाथ मत लगाओ।",
+      "text": "Ek baar *sahi setup,* phir kam se kam *ek hafta* haath mat lagao.",
+      "scene": {
+        "type": "week",
+        "title": "Hafte ka plan",
+        "right": "No edits",
+        "days": [
+          "Din 1",
+          "Din 2",
+          "Din 3",
+          "Din 4",
+          "Din 5",
+          "Din 6",
+          "Din 7",
+          "Din 8"
+        ],
+        "note": "Din 8: results dekho, ek cheez badlo"
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "smile",
+      "say": "Results देखो, और हफ्ते बाद सिर्फ़ एक चीज़ बदलो।",
+      "text": "Results dekho, aur hafte baad sirf *ek cheez* badlo."
+    },
+    {
+      "who": "seth",
+      "mood": "happy",
+      "say": "मतलब ऐड को पढ़ने दो, रोज़ exam मत लो!",
+      "text": "Matlab ad ko *padhne do,* roz *exam* mat lo!",
+      "scene": {
+        "type": "big",
+        "big": "Padhne do",
+        "text": "Roz exam mat lo",
+        "tone": "good"
+      }
+    },
+    {
+      "kind": "cta",
+      "word": "SETUP",
+      "note": "Apna ad setup check karwana hai?"
+    },
+    {
+      "kind": "end"
+    }
+  ],
+  "facts": "About 50 optimization events within 7 days of the last significant edit is Meta's published learning-phase guidance, as quoted by all three sources; significant edits (creative, targeting, optimization event, big budget changes) restart learning."
+}

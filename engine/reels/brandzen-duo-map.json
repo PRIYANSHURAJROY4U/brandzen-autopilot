@@ -1,0 +1,248 @@
+{
+  "brand": "brandzen",
+  "format": "duo",
+  "series": "SETH JI KI DUKAAN · #02",
+  "cast": {
+    "seth": {
+      "voice": "eleven:KJoVndFL5L6d6P19lOUk",
+      "rate": "+4%",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      }
+    },
+    "kabir": {
+      "voice": "eleven:pHG3exaXQt8bmTWbaVOs",
+      "rate": "+6%",
+      "settings": {
+        "stability": 0.38,
+        "similarity_boost": 0.8,
+        "style": 0.35
+      }
+    }
+  },
+  "topic": "Google Business Profile: a shop with Instagram and a website can still be missing from the map; the profile is free, fill it fully and reply to every review.",
+  "sources": [
+    "https://support.google.com/business/answer/7091?hl=en",
+    "https://www.searchenginejournal.com/local-seo/optimize-Google-my-business"
+  ],
+  "beats": [
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "Instagram है, पर Google Map पे गायब?",
+      "text": "*Instagram* hai, par *Google Map* pe gayab?",
+      "scene": {
+        "type": "stats",
+        "title": "Seth ji ki dukaan",
+        "right": "Online",
+        "items": [
+          {
+            "label": "Instagram",
+            "value": "✓",
+            "tone": "good",
+            "on": 0
+          },
+          {
+            "label": "Google Map",
+            "value": "?",
+            "tone": "bad",
+            "on": 3
+          }
+        ]
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "कोई आपके area में kirana near me search करे, तो क्या दिखेगा?",
+      "text": "Koi aapke area mein *kirana near me* search kare, toh kya *dikhega?*",
+      "scene": {
+        "type": "map",
+        "query": "kirana near me",
+        "pins": [
+          {
+            "label": "Gupta Kirana",
+            "x": 150,
+            "y": 130
+          },
+          {
+            "label": "Daily Mart",
+            "x": 230,
+            "y": 290
+          },
+          {
+            "label": "Om Provisions",
+            "x": 700,
+            "y": 120
+          },
+          {
+            "label": "Sharma Stores",
+            "x": 740,
+            "y": 215
+          }
+        ],
+        "mine": {
+          "label": "Seth ji ki dukaan?",
+          "on": 11
+        }
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "shock",
+      "say": "अरे, मेरी दुकान तो दिखनी चाहिए ना?",
+      "text": "Arre, *meri dukaan* toh dikhni chahiye na?"
+    },
+    {
+      "who": "kabir",
+      "mood": "serious",
+      "say": "Map पर दिखती ही नहीं। आपने Google Business Profile claim ही नहीं किया।",
+      "text": "Map par *dikhti hi nahi.* Aapne *Google Business Profile* claim hi nahi kiya."
+    },
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "वो क्या होता है? पैसे लगते हैं?",
+      "text": "Woh kya hota hai? *Paise* lagte hain?"
+    },
+    {
+      "who": "kabir",
+      "mood": "smile",
+      "say": "बिल्कुल free। ये Google पर आपकी दुकान का पता है।",
+      "text": "Bilkul *free.* Yeh Google par aapki dukaan ka *pata* hai.",
+      "scene": {
+        "type": "big",
+        "big": "₹0",
+        "text": "Google Business Profile banana free hai",
+        "tone": "good"
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "नाम, category, timing और असली photos, सब सही भरो।",
+      "text": "Naam, category, timing aur *asli photos,* sab *sahi bharo.*",
+      "scene": {
+        "type": "profile",
+        "title": "Business Profile",
+        "right": "Free",
+        "fields": [
+          {
+            "label": "Naam",
+            "value": "Seth ji General Store",
+            "on": 0
+          },
+          {
+            "label": "Category",
+            "value": "Kirana store",
+            "on": 1
+          },
+          {
+            "label": "Timing",
+            "value": "9 AM – 10 PM",
+            "on": 2
+          },
+          {
+            "label": "Photos",
+            "value": "Dukaan ki asli photos",
+            "on": 5
+          }
+        ]
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "और कोई बुरा review लिख दे तो?",
+      "text": "Aur koi *bura review* likh de toh?"
+    },
+    {
+      "who": "kabir",
+      "mood": "calm",
+      "say": "हर review का जवाब दो। लोग देखते हैं कि आप सुनते हो।",
+      "text": "Har review ka *jawab do.* Log dekhte hain ki aap *sunte ho.*",
+      "scene": {
+        "type": "reviews",
+        "title": "Reviews",
+        "right": "Har ek ka jawab",
+        "items": [
+          {
+            "stars": 5,
+            "text": "Saman fresh, Seth ji friendly!",
+            "reply": "Shukriya, phir aaiye!",
+            "on": 4
+          },
+          {
+            "stars": 2,
+            "text": "Delivery late hui",
+            "reply": "Maafi! Kal se time pe.",
+            "on": 10
+          }
+        ]
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "happy",
+      "say": "तो map पे मेरी दुकान भी चमकेगी!",
+      "text": "Toh map pe meri dukaan bhi *chamkegi!*",
+      "scene": {
+        "type": "map",
+        "query": "kirana near me",
+        "pins": [
+          {
+            "label": "Gupta Kirana",
+            "x": 150,
+            "y": 130,
+            "on": 0
+          },
+          {
+            "label": "Daily Mart",
+            "x": 230,
+            "y": 290,
+            "on": 0
+          },
+          {
+            "label": "Om Provisions",
+            "x": 700,
+            "y": 120,
+            "on": 0
+          },
+          {
+            "label": "Sharma Stores",
+            "x": 740,
+            "y": 215,
+            "on": 0
+          }
+        ],
+        "mine": {
+          "label": "Seth ji General Store",
+          "on": 4,
+          "found": true
+        }
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "serious",
+      "say": "Guarantee कोई नहीं। पर अधूरे profile से map पे आगे आना मुश्किल।",
+      "text": "*Guarantee* koi nahi. Par *adhoore profile* se map pe aage aana *mushkil.*"
+    },
+    {
+      "who": "kabir",
+      "mood": "smile",
+      "say": "आप दुकान संभालो, profile हम संभाल लेंगे।",
+      "text": "Aap *dukaan* sambhaalo, profile *hum sambhaal lenge.*"
+    },
+    {
+      "kind": "cta",
+      "word": "MAP",
+      "note": "Google Maps pe dukaan dikhani hai?"
+    },
+    {
+      "kind": "end"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+ "brand": "brandzen",
+ "tint": "#ff9a4d",
+ "topic": "A biscuit brand gave out a rangoli stencil shaped like its biscuit at Diwali; people keep useful things and skip ads. A small shop can hand out one useful thing with its name on it.",
+ "scenes": [
+  {
+   "theme": "dark",
+   "say": "बिस्कुट का ऐड नहीं, रंगोली का stencil बनाओ।",
+   "text": "Biscuit ka *ad* nahi, rangoli ka *stencil* banao.",
+   "visual": {
+    "type": "hook",
+    "kicker": "Ek idea, Diwali se",
+    "icon": "bulb"
+   }
+  },
+  {
+   "theme": "light",
+   "say": "मान लो, दिवाली पर biscuit brand रंगोली का stencil बाँटे।",
+   "text": "Maan lo, Diwali par biscuit *brand* rangoli ka *stencil* baante.",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Seedha ad",
+     "Skip ho gaya"
+    ],
+    "right": [
+     "Kaam ki cheez",
+     "Ghar le gaye"
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "Stencil उसी बिस्कुट के shape का हो।",
+   "text": "Stencil usi *biscuit* ke *shape* ka ho.",
+   "visual": {
+    "type": "stack",
+    "title": "Stencil",
+    "items": [
+     {
+      "icon": "star",
+      "title": "Biscuit ka shape",
+      "sub": "Brand ki pehchaan",
+      "on": 2
+     },
+     {
+      "icon": "home",
+      "title": "Ghar ke angan mein",
+      "sub": "Rangoli ban gayi",
+      "on": 4
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "ऐड स्किप होता है, पर काम की चीज़ घर में रहती है।",
+   "text": "Ad skip hota hai, par *kaam ki cheez* ghar mein *rehti* hai.",
+   "visual": {
+    "type": "search",
+    "query": "rangoli stencil",
+    "results": [
+     {
+      "title": "Biscuit shape stencil",
+      "sub": "Ghar le gaye"
+     },
+     {
+      "title": "Ek aur ad",
+      "sub": "Skip ho gaya"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "अब सोचो, आपकी bakery है।",
+   "text": "Ab socho, aapki *bakery* hai.",
+   "visual": {
+    "type": "browser",
+    "url": "yourbakery.example",
+    "headline": "Cake ke saath ek card",
+    "rows": [
+     {
+      "title": "Fridge mein kaise rakhe",
+      "sub": "Chhota aur kaam ka",
+      "on": 3
+     }
+    ],
+    "toast": "Card ready"
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "हर cake के साथ एक छोटा card दो, cake संभालने का तरीका।",
+   "text": "Har cake ke saath ek chhota *card* do, cake *sambhalne* ka tarika.",
+   "visual": {
+    "type": "phone",
+    "hook": "Cake ke saath card",
+    "marks": [
+     {
+      "label": "Aapka naam",
+      "on": 5
+     },
+     {
+      "label": "Kaam ki tip",
+      "on": 8
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "वो card फेंका नहीं जाएगा, और आपका नाम याद रहेगा।",
+   "text": "Wo card *phenka* nahi jayega, aur aapka *naam* yaad rahega.",
+   "visual": {
+    "type": "search",
+    "query": "cake order",
+    "results": [
+     {
+      "title": "Jiska card hai wo",
+      "sub": "Naam yaad tha"
+     },
+     {
+      "title": "Koi aur bakery",
+      "sub": "Naam bhool gaye"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "आपका customer आपके यहाँ से क्या घर ले जाता है?",
+   "text": "Aapka customer aapke yahan se *kya* ghar le jaata hai?",
+   "visual": {
+    "type": "stack",
+    "items": [
+     {
+      "icon": "user",
+      "title": "Customer",
+      "sub": "Aapke yahan se",
+      "on": 1
+     },
+     {
+      "icon": "home",
+      "title": "Ghar ke andar",
+      "sub": "Kya jaata hai?",
+      "on": 7
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "आइडिया चाहिए? Comment करो आइडिया।",
+   "text": "Idea chahiye? Comment karo *IDEA.*",
+   "visual": {
+    "type": "cta",
+    "word": "IDEA",
+    "note": "Dukaan ke liye kaam ki cheez"
+   }
+  },
+  {
+   "theme": "dark",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

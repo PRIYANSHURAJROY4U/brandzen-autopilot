@@ -1,5 +1,6 @@
 name: refresh-token
-# Keep the 60-day Instagram token alive (1st and 15th of each month).
+# Check the Instagram token (1st and 15th of each month): Instagram-login tokens are refreshed,
+# Facebook-login tokens are checked and a reminder goes out 10 days before a 60-day token ends.
 on:
   schedule:
     - cron: "0 4 1,15 * *"
@@ -17,6 +18,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_TOKEN_SET: ${{ vars.IG_TOKEN_SET }}
         run: node scripts/refresh-token.mjs
       - if: always()
         env:

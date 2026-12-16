@@ -24,6 +24,16 @@ if (!token.startsWith("IG")) {
     console.error(m);
     process.exit(1);
   }
+  // Meta won't show this token its own expiry; assume a 60-day token counted from IG_TOKEN_SET (repo variable).
+  if (d.type === "unknown") {
+    const set = Date.parse(process.env.IG_TOKEN_SET || "");
+    const left = set ? Math.floor((set + 60 * 86400000 - Date.now()) / 86400000) : null;
+    const due = left !== null && left <= 10;
+    const m = `Instagram token works (posting as @${me.username}).` + (left === null ? " Expiry unknown: set the IG_TOKEN_SET variable to the date the token was made." : due ? ` ACTION NEEDED: if it is a 60-day token it ends in about ${left} days. Make a new long-lived token, update IG_ACCESS_TOKEN and IG_TOKEN_SET.` : ` If it is a 60-day token it ends in about ${left} days; you'll get a reminder 10 days before.`);
+    console.log(m);
+    output("message", m);
+    process.exit(due ? 1 : 0);
+  }
   const exp = d.data_access_expires_at, end = d.expires_at;
   const left = (t) => Math.floor((t * 1000 - Date.now()) / 86400000);
   const parts = [`Instagram token OK (${d.type ?? "facebook"} token).`];

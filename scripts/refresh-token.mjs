@@ -13,8 +13,12 @@ if (!token) {
 if (!token.startsWith("IG")) {
   const v = process.env.IG_API_VERSION || "v24.0";
   const r = await fetch(`https://graph.facebook.com/${v}/debug_token?${new URLSearchParams({ input_token: token, access_token: token })}`);
-  const d = (await r.json()).data;
-  if (!r.ok || !d?.is_valid) {
+  const raw = await r.json();
+  console.log("debug_token:", JSON.stringify(raw.error ?? { type: raw.data?.type, is_valid: raw.data?.is_valid, expires_at: raw.data?.expires_at, data_access_expires_at: raw.data?.data_access_expires_at, scopes: raw.data?.scopes }));
+  const me = await fetch(`https://graph.facebook.com/${v}/${process.env.IG_USER_ID}?${new URLSearchParams({ fields: "username", access_token: token })}`).then((x) => x.json());
+  console.log("account check:", JSON.stringify(me.error ? { error: me.error.message } : { username: me.username }));
+  const d = raw.data ?? (me.username ? { is_valid: true, type: "unknown" } : null);
+  if (!d?.is_valid) {
     const m = `Instagram token check FAILED: ${d?.error?.message ?? "token is not valid"}. Make a new token and update the IG_ACCESS_TOKEN secret.`;
     output("message", m);
     console.error(m);

@@ -8,6 +8,29 @@ if (!token) {
   output("message", "IG_ACCESS_TOKEN is not set, nothing to refresh.");
   process.exit(0);
 }
+// Facebook-login tokens (EAA...) cannot be refreshed by the Instagram endpoint. Check how long they last instead:
+// page and system-user tokens never expire; a user token warns 10 days before it does.
+if (!token.startsWith("IG")) {
+  const v = process.env.IG_API_VERSION || "v24.0";
+  const r = await fetch(`https://graph.facebook.com/${v}/debug_token?${new URLSearchParams({ input_token: token, access_token: token })}`);
+  const d = (await r.json()).data;
+  if (!r.ok || !d?.is_valid) {
+    const m = `Instagram token check FAILED: ${d?.error?.message ?? "token is not valid"}. Make a new token and update the IG_ACCESS_TOKEN secret.`;
+    output("message", m);
+    console.error(m);
+    process.exit(1);
+  }
+  const exp = d.data_access_expires_at, end = d.expires_at;
+  const left = (t) => Math.floor((t * 1000 - Date.now()) / 86400000);
+  const parts = [`Instagram token OK (${d.type ?? "facebook"} token).`];
+  parts.push(end ? `Expires in ${left(end)} days.` : "It does not expire.");
+  if (exp) parts.push(`Data access renews by use; current window ends in ${left(exp)} days.`);
+  const warn = (end && left(end) <= 10) || (exp && left(exp) <= 10);
+  const m = (warn ? "ACTION NEEDED soon: " : "") + parts.join(" ") + (warn ? " Make a new long-lived token and update IG_ACCESS_TOKEN." : "");
+  console.log(m);
+  output("message", m);
+  process.exit(warn ? 1 : 0);
+}
 const res = await fetch(`https://graph.instagram.com/refresh_access_token?${new URLSearchParams({ grant_type: "ig_refresh_token", access_token: token })}`);
 const json = await res.json();
 if (!res.ok || !json.access_token) {

@@ -1,0 +1,62 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Brand story",
+   "title": "Your fussiest customer is your best *ad idea*",
+   "lead": "Licious built a campaign around choosy customers. Here is the lesson."
+  },
+  {
+   "type": "statement",
+   "kicker": "What Licious did",
+   "title": "It said *Choosy Logon Ki Choice*",
+   "lead": "Its new campaign celebrates people who are particular about meat and seafood. Fussy became a badge, not a problem."
+  },
+  {
+   "type": "statement",
+   "kicker": "What most owners do",
+   "title": "Most owners try to please *everyone*",
+   "lead": "Owners say it is for everyone. The message fits nobody, so nobody feels it was made for them."
+  },
+  {
+   "type": "versus",
+   "kicker": "The shift",
+   "title": "Everyone vs *one kind of person*",
+   "rows": [
+    [
+     "Fresh and tasty",
+     "Cut exactly how you like it"
+    ],
+    [
+     "Great service",
+     "No long waits"
+    ],
+    [
+     "Good for all",
+     "Made for the particular one"
+    ]
+   ],
+   "lead": "Examples only. Use the words your own customers use."
+  },
+  {
+   "type": "statement",
+   "kicker": "Your turn",
+   "title": "Name your *choosy* customer",
+   "lead": "A bakery: the one who wants less sugar. A salon: the one who hates waiting. Who is yours?"
+  },
+  {
+   "type": "statement",
+   "kicker": "The lesson",
+   "title": "Then speak *only* to them",
+   "lead": "One line, for one person. Example for a bakery: Less sugar, same sweet. Use it in your caption and menu."
+  },
+  {
+   "type": "cta",
+   "kicker": "Want a hand?",
+   "title": "Comment *CHOOSY*",
+   "lead": "Tell us your business type and who your fussiest customer is. We will share how to turn it into one line.",
+   "button": "Comment CHOOSY",
+   "sub": "Reply with your business type"
+  }
+ ]
+}

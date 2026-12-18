@@ -1,0 +1,89 @@
+{
+  "brand": "brandzen",
+  "format": "chatstory",
+  "contacts": {
+    "a": { "name": "Gift Corner", "sub": "online", "color": "#5b4b8a" },
+    "b": { "name": "Dusra Gift Store", "sub": "online", "color": "#1f8a5b" }
+  },
+  "start": "a",
+  "clock": "6:10 PM",
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "दस परसेंट discount दिया, फिर भी order नहीं आया।",
+      "text": "Das percent *discount* diya, phir bhi order nahi aaya.",
+      "events": [
+        { "type": "msg", "from": "me", "text": "Christmas hamper ka price kya hai?", "time": "6:10 PM", "delay": 0.05 }
+      ]
+    },
+    {
+      "say": "Customer ने hamper का price पूछा।",
+      "text": "Customer ne hamper ka price poocha.",
+      "events": [ { "type": "pulse", "index": 0, "on": 0 } ]
+    },
+    {
+      "say": "दुकान ने बोला, दस परसेंट off, सिर्फ आज।",
+      "text": "Dukaan ne bola, das percent off, sirf aaj.",
+      "events": [
+        { "type": "read", "on": 0 },
+        { "type": "msg", "from": "them", "text": "Sir, 10% off hai aaj sirf!", "time": "6:11 PM", "on": 3 }
+      ]
+    },
+    {
+      "say": "Customer बोला, सोचकर बताता हूँ।",
+      "text": "Customer bola, sochkar batata hoon.",
+      "events": [
+        { "type": "msg", "from": "me", "text": "Ok, soch ke batata hoon", "time": "6:12 PM", "on": 2 },
+        { "type": "stamp", "text": "ORDER NAHI", "tone": "bad", "on": 4 }
+      ]
+    },
+    {
+      "say": "क्योंकि discount तो हर दुकान देती है।",
+      "text": "Kyunki discount toh har dukaan deti hai.",
+      "hold": 0.3,
+      "events": []
+    },
+    {
+      "say": "दूसरी दुकान ने कुछ अलग किया।",
+      "text": "Doosri dukaan ne kuch alag kiya.",
+      "events": [
+        { "type": "switch", "to": "b", "on": 0 },
+        { "type": "msg", "from": "me", "text": "Christmas hamper ka price kya hai?", "time": "6:14 PM", "on": 3 }
+      ]
+    },
+    {
+      "say": "उसने हर hamper के साथ, एक छोटा सा surprise जोड़ा।",
+      "text": "Usne har hamper ke saath, ek chhota sa *surprise* joda.",
+      "events": [
+        { "type": "read", "on": 0 },
+        { "type": "msg", "from": "them", "text": "Har hamper ke saath ek handwritten note aur chhota surprise free!", "time": "6:14 PM", "on": 4 }
+      ]
+    },
+    {
+      "say": "Customer ने तुरंत बोला, book कर दो।",
+      "text": "Customer ne turant bola, book kar do.",
+      "events": [
+        { "type": "msg", "from": "me", "text": "Wah! Mere liye 2 book karo", "time": "6:15 PM", "on": 4 },
+        { "type": "stamp", "text": "ORDER MILA", "tone": "good", "on": 5 }
+      ]
+    },
+    {
+      "say": "Discount दाम घटाता है, surprise यादें बनाता है।",
+      "text": "Discount daam ghatata hai, *surprise* yaadein banata hai.",
+      "events": []
+    },
+    {
+      "say": "इसलिए अगली बार, price नहीं, अनुभव बढ़ाइए।",
+      "text": "Isliye agli baar, price nahi, *anubhav* badhaiye.",
+      "events": []
+    },
+    {
+      "say": "छोटा surprise सोचना है? Comment करो गिफ्ट।",
+      "text": "Chhota surprise sochna hai? Comment karo GIFT.",
+      "kind": "cta",
+      "word": "GIFT",
+      "note": "Hum aapke liye idea bana denge"
+    },
+    { "kind": "end" }
+  ]
+}

@@ -21,4 +21,4 @@
 | 2026-12-16 | reel | Biscuit ka ad nahi, rangoli ka stencil banao. | IDEA | posted | https://www.instagram.com/reel/DhA0vw6zHfF/ |
 | 2026-12-17 | carousel | Your fussiest customer is your best ad idea | CHOOSY | posted | https://www.instagram.com/p/DhDZljQjr7-/ |
 | 2026-12-18 | reel | Das percent discount diya, phir bhi order nahi aaya. | GIFT | posted | https://www.instagram.com/reel/DhF-UcUhJ89/ |
-| 2026-12-19 | reel | Aapki reel ki reach chupchaap band ho sakti hai. | LABEL | ready | |
+| 2026-12-19 | reel | Aapki reel ki reach chupchaap band ho sakti hai. | LABEL | posted | https://www.instagram.com/reel/DhIjKLSh7Mi/ |

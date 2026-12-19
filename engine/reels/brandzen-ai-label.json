@@ -1,0 +1,94 @@
+{
+  "brand": "brandzen",
+  "format": "glitch",
+  "tag": "INCIDENT LOG · SAT 19 DEC",
+  "topic": "Instagram rule from 2 December 2026: realistic AI content without an AI label cannot be recommended to new people; what a small owner should do",
+  "sources": [
+    "https://blog.chatplace.io/en/instagram-update-what-changed/"
+  ],
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "आपकी reach चुपचाप बंद हो सकती है।",
+      "text": "Aapki *reach* chupchaap *band* ho sakti hai.",
+      "scene": { "type": "error", "label": "Reach limited" }
+    },
+    {
+      "say": "दो दिसंबर से, Instagram पर एक नया नियम चल रहा है।",
+      "text": "Do December se, Instagram par ek naya niyam chal raha hai.",
+      "scene": {
+        "type": "clock",
+        "time": "2 DEC",
+        "note": "NEW RULE · INSTAGRAM",
+        "apps": [
+          { "name": "Reels", "on": 6 },
+          { "name": "Posts", "on": 7 }
+        ]
+      }
+    },
+    {
+      "say": "असली जैसी AI photo बिना label के, नए लोगों को नहीं दिखेगी।",
+      "text": "Asli jaisi AI photo bina *label* ke, naye logon ko nahi dikhegi.",
+      "scene": {
+        "type": "status",
+        "title": "RECOMMENDATION STATUS",
+        "rows": [
+          { "name": "Real photo", "on": 1 },
+          { "name": "AI photo, no label", "on": 3 },
+          { "name": "New audience", "on": 8 }
+        ]
+      }
+    },
+    {
+      "say": "यानी followers को दिखेगी, पर नए customers तक नहीं पहुँचेगी।",
+      "text": "Yaani followers ko dikhegi, par naye customers tak nahi pahunchegi.",
+      "scene": {
+        "type": "dashboard",
+        "title": "REACH DASHBOARD",
+        "tiles": [
+          { "label": "Explore", "on": 4 },
+          { "label": "Reels feed", "on": 6 },
+          { "label": "New viewers", "on": 8 }
+        ]
+      }
+    },
+    {
+      "say": "बार बार हुआ, तो पूरी profile की recommendation रुक सकती है।",
+      "text": "Baar baar hua, to poori *profile* ki recommendation ruk sakti hai.",
+      "scene": { "type": "blackout", "label": "PROFILE LIMITED" }
+    },
+    {
+      "say": "सबसे बड़ी गलती, ये सोचना कि photo तो बस थोड़ी edit है।",
+      "text": "Sabse badi *galti,* ye sochna ki photo to bas thodi edit hai."
+    },
+    {
+      "say": "टेस्ट आसान है। कोई असली photo समझ सकता है? तो label लगाओ।",
+      "text": "Test aasan hai. Koi *asli* photo samajh sakta hai? To *label* lagao."
+    },
+    {
+      "say": "label लगाते ही, post फिर से recommend होने लायक हो जाती है।",
+      "text": "Label lagate hi, post phir se recommend hone layak ho jaati hai.",
+      "scene": {
+        "type": "restore",
+        "title": "RECOMMENDATION STATUS",
+        "rows": [
+          { "name": "AI label", "state": "Added", "on": 1 },
+          { "name": "New audience", "state": "Eligible", "on": 5 }
+        ]
+      }
+    },
+    {
+      "say": "असली सबक? AI से बनाओ, पर छुपाओ मत।",
+      "text": "Asli *sabak?* AI se banao, par *chhupao* mat.",
+      "hold": 0.5
+    },
+    {
+      "kind": "cta",
+      "say": "AI से ads बनाने हैं? Comment करो लेबल।",
+      "text": "AI se ads banane hain? Comment karo LABEL.",
+      "word": "LABEL",
+      "note": "AI photo ka sahi tarika"
+    },
+    { "kind": "end" }
+  ]
+}

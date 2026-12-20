@@ -3,6 +3,7 @@ import { ExplainerReel } from "./ExplainerReel";
 import { GlitchNews } from "./GlitchNews";
 import { SiteTour } from "./SiteTour";
 import { Duo } from "./Duo";
+import { AgentPov } from "./AgentPov";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -11,5 +12,6 @@ export const RemotionRoot: React.FC = () => (
     <GlitchNews />
     <SiteTour />
     <Duo />
+    <AgentPov />
   </>
 );

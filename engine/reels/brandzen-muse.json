@@ -1,0 +1,187 @@
+{
+  "brand": "brandzen",
+  "format": "agent",
+  "series": "AI NEWS · META MUSE",
+  "topic": "Meta's Muse personal AI agent launched in India (15 Dec 2026) and can shop through apps like Zomato, Swiggy, Blinkit and Urban Company; when an AI shops for the customer, a complete, clear listing is what gets picked.",
+  "sources": [
+    "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "https://www.pymnts.com/news/artificial-intelligence/2026/meta-launches-muse-and-local-connectors-in-eu/"
+  ],
+  "facts": "TechCrunch 15 Dec 2026: Muse launched in India, iOS first and Android later; integrations include Zomato, Swiggy, Blinkit and Urban Company; UPI supported for purchases; it can do shopping. The Riya order and the shop names are a labelled example, not a claim about how Muse ranks shops.",
+  "beats": [
+    {
+      "say": "आपका अगला customer, एक AI हो सकता है।",
+      "text": "Aapka agla *customer,* ek *AI* ho sakta hai.",
+      "scene": {
+        "type": "hook",
+        "big": "Agla customer: *AI?*"
+      }
+    },
+    {
+      "say": "Meta का म्यूज़, एक personal AI agent, पंद्रह December को India आ गया।",
+      "text": "Meta ka *Muse,* ek personal *AI agent,* pandrah December ko India aa gaya.",
+      "scene": {
+        "type": "news",
+        "tag": "META · NEW LAUNCH",
+        "right": "INDIA",
+        "title": "Muse",
+        "lines": [
+          {
+            "text": "Personal AI agent · 15 Dec 2026",
+            "on": 5
+          },
+          {
+            "text": "iOS pehle, Android baad mein",
+            "on": 10
+          }
+        ]
+      }
+    },
+    {
+      "say": "यह आपके लिए shopping कर सकता है, Zomato, Swiggy, Blinkit, Urban Company जैसे apps से जुड़कर।",
+      "text": "Yeh aapke liye *shopping* kar sakta hai, Zomato, Swiggy, Blinkit, Urban Company jaise apps se judkar.",
+      "scene": {
+        "type": "chips",
+        "title": "JUDE HUE APPS (KUCH)",
+        "right": "INDIA",
+        "items": [
+          {
+            "label": "Zomato",
+            "on": 7
+          },
+          {
+            "label": "Swiggy",
+            "on": 8
+          },
+          {
+            "label": "Blinkit",
+            "on": 9
+          },
+          {
+            "label": "Urban Company",
+            "on": 10
+          }
+        ],
+        "note": "Payment UPI se bhi"
+      }
+    },
+    {
+      "say": "सोचो, Riya बोलती है, आज रात veg dinner मँगवा दो, चार सौ के अंदर।",
+      "text": "Socho, Riya bolti hai, aaj raat *veg dinner* mangwa do, chaar sau ke andar.",
+      "scene": {
+        "type": "task",
+        "who": "Riya ka AI agent",
+        "prompt": "Aaj raat veg dinner mangwa do, ₹400 ke andar",
+        "status": "Listings padh raha hoon..."
+      }
+    },
+    {
+      "say": "अब AI listings पढ़कर चुनता है, इंसान की तरह scroll नहीं करता।",
+      "text": "Ab AI *listings* padhkar chunta hai, insaan ki tarah scroll nahi karta.",
+      "scene": {
+        "type": "scan",
+        "items": [
+          {
+            "name": "Kitchen A",
+            "note": "Menu mein daam nahi",
+            "ok": false,
+            "on": 3
+          },
+          {
+            "name": "Kitchen B",
+            "note": "Timing purani",
+            "ok": false,
+            "on": 5
+          },
+          {
+            "name": "Kitchen C",
+            "note": "Ek bhi photo nahi",
+            "ok": false,
+            "on": 8
+          },
+          {
+            "name": "Kitchen D",
+            "note": "Sab details poori",
+            "ok": true,
+            "on": 11
+          }
+        ]
+      }
+    },
+    {
+      "say": "जहाँ जानकारी अधूरी है, वहाँ AI के पास आपको चुनने की वजह ही नहीं।",
+      "text": "Jahan jaankari *adhoori* hai, wahan AI ke paas aapko chunne ki *wajah hi nahi.*"
+    },
+    {
+      "say": "और order उसी को जाता है, जिसकी listing पूरी और साफ़ थी।",
+      "text": "Aur *order* usi ko jaata hai, jiski listing *poori aur saaf* thi.",
+      "scene": {
+        "type": "pick",
+        "name": "Kitchen D",
+        "sub": "Veg dinner · budget ke andar",
+        "lines": [
+          {
+            "text": "Menu aur daam likhe the",
+            "on": 8
+          },
+          {
+            "text": "Asli photos, updated timing",
+            "on": 10
+          }
+        ]
+      }
+    },
+    {
+      "say": "पहले आप इंसान के लिए लिखते थे। अब AI भी पढ़ेगा।",
+      "text": "Pehle aap *insaan* ke liye likhte the. Ab *AI bhi* padhega.",
+      "scene": {
+        "type": "big",
+        "big": "Ab aapka *reader* AI bhi hai"
+      }
+    },
+    {
+      "say": "Menu और दाम, सही timing, असली photos, और हर review का जवाब, सब update रखो।",
+      "text": "Menu aur daam, sahi timing, asli photos, aur har review ka jawab, sab update rakho.",
+      "scene": {
+        "type": "check",
+        "title": "AI-READY LISTING",
+        "right": "CHECKLIST",
+        "items": [
+          {
+            "label": "Menu aur daam",
+            "on": 0
+          },
+          {
+            "label": "Sahi timing",
+            "on": 4
+          },
+          {
+            "label": "Asli photos",
+            "on": 6
+          },
+          {
+            "label": "Reviews ke jawab",
+            "on": 11
+          }
+        ]
+      }
+    },
+    {
+      "say": "क्योंकि अब आपकी listing ही आपका salesman है।",
+      "text": "Kyunki ab aapki *listing* hi aapka *salesman* hai.",
+      "scene": {
+        "type": "big",
+        "big": "Listing = aapka *salesman*",
+        "text": "Customer ke liye, aur uske AI ke liye"
+      }
+    },
+    {
+      "kind": "cta",
+      "word": "LISTING",
+      "note": "Apni listing AI-ready karwani hai?"
+    },
+    {
+      "kind": "end"
+    }
+  ]
+}

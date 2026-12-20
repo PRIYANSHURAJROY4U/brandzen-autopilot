@@ -49,7 +49,8 @@
     "glitch",
     "explainer",
     "sitetour",
-    "duo"
+    "duo",
+    "agent"
   ],
-  "reelStylesNote": "chatstory = POV phone-chat story (make-chatstory.mjs); glitch = incident-log news story for platform news and outages (make-glitch.mjs); sitetour = real scroll footage of a website in a phone frame (make-sitetour.mjs), for website launches and showcases; explainer = branded motion-graphics cards (make-explainer.mjs); duo = Seth ji ki Dukaan, a two-character cartoon dialogue with an animated board (make-duo.mjs, docs/reel-duo.md), for ad and local-business lessons, asked for by the owner 2026-12-15, keep the episode numbers going. Pick per topic; never the same style 3 reels in a row. Not every reel is a numbered list: prefer one story and one lesson (owner's feedback, 2026-12-15)."
+  "reelStylesNote": "chatstory = POV phone-chat story (make-chatstory.mjs); glitch = incident-log news story for platform news and outages (make-glitch.mjs); sitetour = real scroll footage of a website in a phone frame (make-sitetour.mjs), for website launches and showcases; explainer = branded motion-graphics cards (make-explainer.mjs); duo = Seth ji ki Dukaan, a two-character cartoon dialogue with an animated board (make-duo.mjs, docs/reel-duo.md), for ad and local-business lessons, asked for by the owner 2026-12-15, keep the episode numbers going; agent = AI agent POV, an agent doing a task on screen (make-agent.mjs, docs/reel-agent.md), for AI and platform news. Pick per topic; never the same style 3 reels in a row. Not every reel is a numbered list: prefer one story and one lesson (owner's feedback, 2026-12-15)."
 }

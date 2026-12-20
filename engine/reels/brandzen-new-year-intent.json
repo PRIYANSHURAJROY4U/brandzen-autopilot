@@ -1,0 +1,99 @@
+{
+  "brand": "brandzen",
+  "format": "chatstory",
+  "contacts": {
+    "gym": { "name": "Aapka Gym", "sub": "last seen today at 9:10 AM", "color": "#5b4b8a" },
+    "other": { "name": "Dusra Gym", "sub": "online", "color": "#1f8a5b" }
+  },
+  "start": "gym",
+  "clock": "9:02 AM",
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "एक January का customer, आपसे छूट गया।",
+      "text": "Ek *January* ka customer, aapse chhoot gaya.",
+      "events": [
+        { "type": "msg", "from": "me", "text": "Hi! Is saal pakka gym shuru karna hai", "time": "9:02 AM", "delay": 0.05 }
+      ]
+    },
+    {
+      "say": "एक January की सुबह, उसने message किया।",
+      "text": "1 January ki subah, usne message kiya.",
+      "events": [ { "type": "pulse", "index": 0, "on": 0 } ]
+    },
+    {
+      "say": "जोश पूरा था, पर कोई reply नहीं आया।",
+      "text": "Josh poora tha, par koi reply nahi aaya.",
+      "events": [ { "type": "read", "on": 2 } ]
+    },
+    {
+      "say": "तो उसने दूसरे gym को message किया।",
+      "text": "Toh usne dusre gym ko message kiya.",
+      "events": [
+        { "type": "switch", "to": "other", "on": 0 },
+        { "type": "msg", "from": "me", "text": "Hi! Is saal pakka gym shuru karna hai", "time": "9:05 AM", "on": 4 }
+      ]
+    },
+    {
+      "say": "वहाँ से जवाब आया, पहला कदम छोटा सा।",
+      "text": "Wahan se jawab aaya, pehla kadam chhota sa.",
+      "events": [
+        { "type": "read", "on": 0 },
+        { "type": "msg", "from": "them", "auto": true, "text": "Naya saal mubarak! Shuru karna easy hai.", "time": "9:05 AM", "on": 1 },
+        { "type": "msg", "from": "them", "card": { "title": "Free trial session", "sub": "Kal subah aa jao, bas aana hai", "button": "Slot book karo" }, "time": "9:05 AM", "on": 5 }
+      ]
+    },
+    {
+      "say": "एक tap में, उसका पहला दिन तय हो गया।",
+      "text": "Ek tap mein, uska pehla din tay ho gaya.",
+      "events": [
+        { "type": "msg", "from": "me", "text": "Booked! Kal milte hain", "time": "9:06 AM", "on": 2 },
+        { "type": "stamp", "text": "JOIN HO GAYA", "tone": "good", "on": 5 }
+      ]
+    },
+    {
+      "say": "और आपका reply आया, तीन दिन बाद।",
+      "text": "Aur aapka reply aaya, teen din baad.",
+      "hold": 0.5,
+      "events": [
+        { "type": "jump", "from": "9:06 AM", "to": "9:30 AM", "label": "3 din baad", "delay": 0 },
+        { "type": "switch", "to": "gym", "delay": 0.5 },
+        { "type": "msg", "from": "them", "text": "Haan ji, batao kab aana hai", "time": "9:30 AM", "on": 4 }
+      ]
+    },
+    {
+      "say": "तब तक उसका जोश ठंडा हो चुका था।",
+      "text": "Tab tak uska josh thanda ho chuka tha.",
+      "hold": 0.6,
+      "events": [
+        { "type": "msg", "from": "me", "text": "Rehne do, abhi mood nahi hai", "time": "9:31 AM", "on": 3 },
+        { "type": "stamp", "text": "CUSTOMER GAYA", "tone": "bad", "on": 5 }
+      ]
+    },
+    {
+      "say": "नए साल पर लोग offer नहीं ढूँढते, आसान शुरुआत ढूँढते हैं।",
+      "text": "Naye saal par log offer nahi dhoondhte, *aasan* *shuruaat* dhoondhte hain.",
+      "events": [
+        { "type": "switch", "to": "other", "on": 0 },
+        { "type": "view", "align": "top", "on": 0 },
+        { "type": "pulse", "index": 2, "on": 6 }
+      ]
+    },
+    {
+      "say": "तो पहला कदम इतना छोटा रखिए, कि ना कहना मुश्किल हो।",
+      "text": "Toh pehla kadam itna chhota rakhiye, ki *na* kehna mushkil ho.",
+      "events": [
+        { "type": "tip", "label": "1", "title": "Pehla kadam chhota rakho", "on": 0 },
+        { "type": "view", "align": "bottom", "on": 4 }
+      ]
+    },
+    {
+      "kind": "cta",
+      "say": "ये setup चाहिए? Comment करो NEWYEAR.",
+      "text": "Ye setup chahiye? Comment karo NEWYEAR.",
+      "word": "NEWYEAR",
+      "note": "Hum aapke business ke liye set kar denge"
+    },
+    { "kind": "end" }
+  ]
+}

@@ -339,7 +339,7 @@ const Cta: React.FC<{ b: Beat; T: number; tint: string }> = ({ b, T, tint }) => 
         <span style={{ opacity: Math.floor(t * 3) % 2 ? 1 : 0 }}>|</span>
       </div>
       <div style={{ transform: `scale(${0.9 + 0.1 * press})`, opacity: 0.4 + 0.6 * press, padding: "30px 80px", borderRadius: 80, backgroundColor: tint, fontFamily: head, fontWeight: 900, fontSize: 54, color: ink }}>Post</div>
-      {b.note ? <div style={{ fontFamily: body, fontWeight: 700, fontSize: 46, color: cream, textAlign: "center", padding: "0 100px" }}>{b.note}</div> : null}
+      {b.note ? <div style={{ fontFamily: body, fontWeight: 700, fontSize: 60, color: cream, textAlign: "center", padding: "0 100px" }}>{b.note}</div> : null}
     </AbsoluteFill>
   );
 };

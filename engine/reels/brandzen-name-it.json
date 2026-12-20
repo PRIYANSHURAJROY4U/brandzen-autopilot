@@ -1,0 +1,172 @@
+{
+  "brand": "brandzen",
+  "format": "chatstory",
+  "contacts": {
+    "regs": {
+      "name": "Aapke Regulars",
+      "sub": "group",
+      "color": "#5b4b8a"
+    }
+  },
+  "start": "regs",
+  "clock": "6:40 PM",
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "Britannia ने croissant का नाम, जनता से माँगा।",
+      "text": "Britannia ne croissant ka *naam*, janta se manga.",
+      "events": []
+    },
+    {
+      "say": "Comments में लोग अपने सुझाए नाम भेज सकते हैं।",
+      "text": "Comments mein log apne sujhaye *naam* bhej sakte hain.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Nayi cold coffee aayi hai. Naam aap rakho!",
+          "time": "6:41 PM",
+          "on": 0
+        }
+      ]
+    },
+    {
+      "say": "यही चीज़ आपका छोटा cafe भी कर सकता है।",
+      "text": "Yehi cheez aapka chhota cafe bhi kar sakta hai.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Jeetne wale ko ek free coffee.",
+          "time": "6:41 PM",
+          "on": 0
+        },
+        {
+          "type": "pulse",
+          "index": 0,
+          "on": 3
+        }
+      ]
+    },
+    {
+      "say": "ग्रुप में बस एक message डालिए।",
+      "text": "Group mein bas ek message daaliye.",
+      "events": [
+        {
+          "type": "typing",
+          "on": 0
+        },
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "Monsoon Mocha!",
+          "time": "6:43 PM",
+          "on": 5
+        }
+      ]
+    },
+    {
+      "say": "लोग नाम भेजेंगे, और दोस्तों को tag भी करेंगे।",
+      "text": "Log naam bhejenge, aur doston ko tag bhi karenge.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "Chai-ccino bhi accha hai",
+          "time": "6:44 PM",
+          "on": 0
+        },
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "@Riya dekh, naam daal!",
+          "time": "6:45 PM",
+          "on": 6
+        }
+      ]
+    },
+    {
+      "say": "हर comment, आपके post को और लोगों तक पहुँचा सकता है।",
+      "text": "Har comment, aapke post ko aur logon tak *pahuncha* sakta hai.",
+      "events": [
+        {
+          "type": "stamp",
+          "text": "NAAM AAYE",
+          "tone": "good",
+          "on": 5
+        }
+      ]
+    },
+    {
+      "say": "दो दिन बाद, नाम चुन लिया गया।",
+      "text": "Do din baad, naam chun liya gaya.",
+      "events": [
+        {
+          "type": "jump",
+          "from": "Mon 6:45 PM",
+          "to": "Wed 6:45 PM",
+          "label": "2 din baad",
+          "on": 0
+        },
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Winner: Monsoon Mocha! Aaj se menu mein.",
+          "time": "6:50 PM",
+          "on": 4
+        }
+      ]
+    },
+    {
+      "say": "जिसने नाम दिया, वो पूरे शहर को बताएगा।",
+      "text": "Jisne naam diya, wo poore shehar ko batayega.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "Meri coffee menu mein?! Sabko bhej raha hoon",
+          "time": "6:51 PM",
+          "on": 0
+        }
+      ]
+    },
+    {
+      "say": "Customer का दिया नाम, customer की अपनी कहानी बन जाता है।",
+      "text": "Customer ka diya naam, customer ki apni *kahani* ban jata hai.",
+      "events": []
+    },
+    {
+      "say": "अगली नई item का नाम, खुद मत रखिए।",
+      "text": "Agli nayi item ka naam, khud mat rakhiye.",
+      "events": [
+        {
+          "type": "tip",
+          "label": "1",
+          "title": "Naam customer se rakhwao",
+          "on": 0
+        }
+      ]
+    },
+    {
+      "say": "छोटा prize रखिए, और winner को post में tag कीजिए।",
+      "text": "Chhota prize rakhiye, aur winner ko post mein tag kijiye.",
+      "events": [
+        {
+          "type": "pulse",
+          "index": 1,
+          "on": 1
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "say": "ये idea चाहिए? Comment करो नाम।",
+      "text": "Ye idea chahiye? Comment karo NAAM.",
+      "word": "NAAM",
+      "note": "Hum aapke business ke liye set kar denge"
+    },
+    {
+      "kind": "end"
+    }
+  ]
+}

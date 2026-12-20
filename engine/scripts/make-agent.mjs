@@ -77,7 +77,8 @@ const tmp = path.join(root, "out", name);
 fs.mkdirSync(tmp, { recursive: true });
 
 // ---- voice (cached by text) ----
-const spoken = (t) => t.trim().replace(/[।.](?=\s)/g, ",");
+// Keep real sentence ends so the voice pauses like a person (commas made it one run-on line).
+const spoken = (t) => t.trim().replace(/।/g, ".");
 const speak = (voice, rate) => {
   const jobs = [];
   for (const b of reel.beats) {
@@ -121,7 +122,7 @@ const beats = reel.beats.map((b) => {
     const ends = toks(b.say).map((_, k) => (k + 1 < at.length ? at[k + 1] - 0.03 : bounds.at(-1)[2]));
     words = toks(b.text).map((t, k) => ({ t, at: at[k], end: ends[k], em: b.text.split(/\s+/).filter(Boolean)[k].includes("*") }));
     // Dialogue: a short beat of silence after each line, a little longer when the speaker changes.
-    seconds = bounds.at(-1)[2] + (b.hold ?? 0.22);
+    seconds = bounds.at(-1)[2] + (b.hold ?? 0.3);
   }
   seconds = Math.ceil(seconds * 30) / 30;
   let scene = b.scene;

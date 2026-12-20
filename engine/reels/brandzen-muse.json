@@ -76,7 +76,7 @@
       }
     },
     {
-      "say": "मतलब, आपका अगला customer एक AI हो सकता है।",
+      "say": "मतलब... आपका अगला customer एक AI हो सकता है।",
       "text": "Matlab, aapka agla *customer* ek *AI* ho sakta hai.",
       "scene": {
         "type": "hook",
@@ -84,7 +84,7 @@
       }
     },
     {
-      "say": "सोचो, Riya बोलती है, आज रात veg dinner मँगवा दो, चार सौ के अंदर।",
+      "say": "सोचो... Riya बोलती है, आज रात veg dinner मँगवा दो, चार सौ के अंदर।",
       "text": "Socho, Riya bolti hai, aaj raat *veg dinner* mangwa do, chaar sau ke andar.",
       "scene": {
         "type": "task",
@@ -202,5 +202,12 @@
       "kind": "end"
     }
   ],
-  "ticker": "Meta ka Muse AI agent India mein launch  •  Pehle iPhone par, Android baad mein  •  Zomato, Swiggy, Blinkit, Urban Company jaise apps se juda  •  UPI payment support"
+  "ticker": "Meta ka Muse AI agent India mein launch  •  Pehle iPhone par, Android baad mein  •  Zomato, Swiggy, Blinkit, Urban Company jaise apps se juda  •  UPI payment support",
+  "rate": "-5%",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.15,
+    "use_speaker_boost": true
+  }
 }

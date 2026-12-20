@@ -66,7 +66,8 @@ const tmp = path.join(root, "out", name);
 fs.mkdirSync(tmp, { recursive: true });
 
 // ---- voice (cached by text) ----
-const spoken = (t) => t.trim().replace(/[।.](?=\s)/g, ",");
+// Keep real sentence ends so the voice pauses like a person (owner, 2026-12-20: commas made it sound robotic).
+const spoken = (t) => t.trim().replace(/।/g, ".");
 const speak = (voice, rate) => {
   const jobs = [];
   for (const b of reel.beats) {

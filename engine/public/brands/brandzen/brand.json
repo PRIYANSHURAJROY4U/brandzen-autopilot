@@ -85,12 +85,14 @@
   "voiceover": {
     "voice": "eleven:pHG3exaXQt8bmTWbaVOs",
     "voiceName": "Viraj (ElevenLabs)",
-    "rate": "+6%",
+    "rate": "-5%",
     "settings": {
-      "stability": 0.35,
+      "stability": 0.5,
       "similarity_boost": 0.8,
-      "style": 0.4
+      "style": 0.15,
+      "use_speaker_boost": true
     },
+    "voiceNote": "Calm, slightly slow, clear and human (owner, 2026-12-20). Keep full stops in say lines so it pauses between sentences.",
     "settingsNote": "Livelier than the default (0.55 / 0.1) so the voice sounds less like AI; used with one-take recording.",
     "oneTake": true
   },

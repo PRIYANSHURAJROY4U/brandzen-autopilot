@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-21-x1",
+  "type": "reel",
+  "style": "chatstory",
+  "extra": true,
+  "publishAt": "2026-12-21T13:00:00+05:30",
+  "topic": "Britannia asks people to suggest a desi name for its croissant; a small cafe can let customers name a new item",
+  "hook": "Britannia ek naam ke, paanch lakh kyun de raha hai?",
+  "commentWord": "NAAM",
+  "pillar": "Branding and brand stories",
+  "why_now": "Britannia Croissant Internship 2.0, reported 18-19 Dec 2026",
+  "sources": [
+    "https://www.afaqs.com/news/advertising/britannia-turns-croissant-pronunciation-into-a-naming-contest-12921784",
+    "https://www.medianews4u.com/britannia-treat-turns-croissant-naming-into-a-%E2%82%B95-lakh-consumer-engagement-campaign/"
+  ],
+  "facts": "afaqs 18 Dec and MediaNews4U 19 Dec 2026: Britannia's Croissant Internship 2.0 asks people to comment a desi name for its croissant on Instagram; one selected participant gets a stipend of Rs 5 lakh. No deadline or winner is reported, and the articles do not say the name will be adopted. 'Asli khel logon ka judna' is BrandZen's reading. The cafe chat is an imagined example ('Ab socho').",
+  "files": [
+    "upload.mp4"
+  ],
+  "upload": "upload.mp4",
+  "caption": "Britannia ek naam ke paanch lakh kyun de raha hai? 🥐\n\nBritannia apne croissant ke liye ek desi naam dhoondh raha hai. Instagram comments mein naam sujhana hai, aur ek chune hue participant ko ₹5 lakh ka stipend milega.\n\nHumari nazar mein asli khel prize nahi, logon ka judna hai. Jo naam deta hai, woh us product ki kahani ka hissa ban jaata hai.\n\nAapka chhota cafe bhi yeh kar sakta hai: agli nayi item ka naam apne customers se poocho. (Reel ki cafe chat ek example hai.)\n\nYe idea chahiye? Comment karo NAAM, hum set kar denge.\n\nCafe marketing idea, naming contest, customer engagement, small business marketing Hindi\n\n#Britannia #CafeMarketing #SmallBusinessIndia #BrandStory #BrandZen",
+  "voice": "Viraj (calm settings)",
+  "status": "ready",
+  "checks": "upload.mp4 1080x1920, 42.2 s, 8.51 MB (ffmpeg).",
+  "note": "Replaces the held 2026-12-20 post. Owner approved posting at 1 PM on 2026-12-21 in chat ('Yes, 1 PM').",
+  "review": {
+    "verdict": "PASS",
+    "score": 7,
+    "notes": "First check of this version failed on one caption line that overstated the source; line corrected, then passed. Reviewed from stills, script and caption, not audio. Minor: hook is 10 words; clock text briefly overlaps a dimmed bubble."
+  }
+}

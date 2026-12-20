@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20-x1",
+  "type": "reel",
+  "style": "agent",
+  "extra": true,
+  "topic": "Meta's Muse personal AI agent launched in India (15 Dec 2026) and can shop through apps like Zomato, Swiggy, Blinkit and Urban Company; when an AI shops for the customer, a complete, clear listing is what gets picked.",
+  "hook": "AI news! Meta ka Muse aa gaya. Ab AI bhi shopping karega.",
+  "commentWord": "LISTING",
+  "pillar": "AI and platform news",
+  "why_now": "Meta Muse launched in India on 2026-12-15.",
+  "sources": [
+    "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "https://www.pymnts.com/news/artificial-intelligence/2026/meta-launches-muse-and-local-connectors-in-eu/"
+  ],
+  "facts": "TechCrunch 15 Dec 2026: Muse launched in India, iOS first and Android later; integrations include Zomato, Swiggy, Blinkit and Urban Company; UPI supported for purchases; it can do shopping. The Riya order and the shop names are a labelled example, not a claim about how Muse ranks shops.",
+  "files": [
+    "upload.mp4"
+  ],
+  "upload": "upload.mp4",
+  "coverMs": 2860,
+  "caption": "📰 AI NEWS: Meta ka Muse India aa gaya. Ab AI bhi shopping karega.\n\nMuse, Meta ka personal AI agent, 15 December ko India mein launch hua (pehle iPhone par, Android baad mein). Yeh Zomato, Swiggy, Blinkit, Urban Company jaise apps se juda hai, aur UPI payment bhi support karta hai.\n\nMatlab, aapka agla customer ek AI ho sakta hai.\nSocho, customer bolta hai \"veg dinner mangwa do, ₹400 ke andar\", aur AI listings padhkar order karta hai. (Reel mein dikhaya scene ek example hai.)\nAdhoori listing ho, toh AI ke paas aapko chunne ki wajah hi nahi.\n\nMenu aur daam, sahi timing, asli photos aur reviews ke jawab: sab update rakho. Ab aapki listing hi aapka salesman hai.\n\nApni listing AI-ready karwani hai? Comment karo LISTING.\n\nMeta Muse India launch, Meta AI agent, AI shopping agent India, Zomato Swiggy Blinkit listing tips, AI news Hindi, small business marketing, BrandZen marketing agency India\n\n#MetaMuse #MetaAI #AINews #AIAgents #BrandZen",
+  "voice": "Viraj (calm settings)",
+  "status": "ready",
+  "checks": "upload.mp4 1080x1920, 58.6 s, 9.06 MB. Safe zones checked.",
+  "note": "Extra post approved by the owner in chat on 2026-12-20 ('Post with logos'), after being told the third-party logos carry a trademark and endorsement risk. Logo exception covers this reel only.",
+  "review": {
+    "verdict": "PASS",
+    "score": 7.5,
+    "notes": "An earlier news version failed (logos, LIVE/BREAKING wording, ticker position, late hook). Final version passed: wording, ticker and hook fixed; logos accepted only as the owner's exception. Remaining risk: trademark complaint or viewers assuming a partnership."
+  }
+}

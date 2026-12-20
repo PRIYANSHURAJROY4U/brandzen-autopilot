@@ -106,7 +106,7 @@ try {
   // 4. Containers.
   let creation;
   if (post.type === "reel") {
-    creation = (await api("POST", `${uid}/media`, { media_type: "REELS", video_url: urls[0], caption: post.caption, share_to_feed: "true" })).id;
+    creation = (await api("POST", `${uid}/media`, { media_type: "REELS", video_url: urls[0], caption: post.caption, share_to_feed: "true", ...(post.coverMs ? { thumb_offset: String(post.coverMs) } : {}) })).id;
     await waitReady(creation, "Reel");
   } else if (urls.length === 1) {
     creation = (await api("POST", `${uid}/media`, { image_url: urls[0], caption: post.caption })).id;

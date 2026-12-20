@@ -2,7 +2,7 @@
 // skips or picks them) while one voice explains what it means for businesses. Built by scripts/make-agent.mjs;
 // see docs/reel-agent.md. Key content stays between y 215 and 1600, text 120 px in from the sides.
 import React from "react";
-import { AbsoluteFill, CalculateMetadataFunction, Composition, Easing, cancelRender, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, CalculateMetadataFunction, Composition, Easing, Img, cancelRender, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
 
 const fontWait = delayRender("Loading agent fonts");
@@ -32,13 +32,14 @@ const cream = "#F5F1E8";
 const mute = "#8d869c";
 const accent = "#FF7A2F";
 const green = "#3ccf7e";
+const news = "#e5232b";
 const red = "#ff5a5f";
 
 type Word = { t: string; at: number; end: number; em: boolean };
 type Item = { [k: string]: unknown; at: number };
 type Scene = { type: string; [k: string]: unknown };
 type Beat = { kind: "line" | "cta" | "end"; scene?: Scene; word?: string; note?: string; words: Word[]; seconds: number; start: number; sceneStart: number };
-type Props = { brand: { slug: string; handle: string; logo: string }; series: string; beats: Beat[]; audio: string; total: number };
+type Props = { brand: { slug: string; handle: string; logo: string }; series: string; ticker?: string; beats: Beat[]; audio: string; total: number };
 
 const S = (s: Scene | undefined, k: string) => (s?.[k] as string) ?? "";
 const L = (s: Scene | undefined, k: string) => (s?.[k] as Item[]) ?? [];
@@ -58,6 +59,35 @@ const Panel: React.FC<{ label?: string; right?: string; children: React.ReactNod
   </div>
 );
 
+// Brand logo on a white tile (logos are made for light backgrounds).
+const LogoTile: React.FC<{ src: string; h: number; pad?: number }> = ({ src, h, pad = 18 }) => (
+  <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", height: h, padding: `0 ${pad + 8}px`, borderRadius: 22, backgroundColor: "#fff" }}>
+    <Img src={staticFile(`news-logos/${src}`)} style={{ height: h - pad * 2, width: "auto" }} />
+  </div>
+);
+
+// News briefing opener: BREAKING bar, LIVE, date, logo, headline.
+const Briefing: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => {
+  const bar = ease(t, 0, 0.35);
+  return (
+    <div style={{ width: 900, display: "grid", gap: 30, justifyItems: "center" }}>
+      <div style={{ display: "flex", alignItems: "stretch", transform: `translateX(${(1 - bar) * -700}px)`, boxShadow: "0 20px 60px #e5232b55" }}>
+        <div style={{ padding: "16px 30px", backgroundColor: news, color: "#fff", fontFamily: head, fontWeight: 900, fontSize: 58, letterSpacing: 2 }}>{S(s, "bar") || "AI NEWS"}</div>
+        <div style={{ padding: "16px 24px", backgroundColor: "#fff", color: news, fontFamily: head, fontWeight: 900, fontSize: 58, display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{ width: 20, height: 20, borderRadius: 20, backgroundColor: news, opacity: Math.floor(t * 2) % 2 ? 1 : 0.25 }} />
+          {S(s, "bar2") || "UPDATE"}
+        </div>
+      </div>
+      <div style={{ opacity: ease(t, 0.35), fontFamily: body, fontWeight: 800, fontSize: 30, color: mute, letterSpacing: 4 }}>{S(s, "dateline")}</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 28, transform: `scale(${pop(t, 0.5)})` }}>
+        {S(s, "logo") ? <LogoTile src={S(s, "logo")} h={128} pad={26} /> : null}
+        <div style={{ fontFamily: head, fontWeight: 900, fontSize: 128, color: cream, letterSpacing: "-0.03em", lineHeight: 1 }}>{S(s, "title")}</div>
+      </div>
+      <div style={{ opacity: ease(t, 0.9), padding: "14px 28px", borderRadius: 18, backgroundColor: accent, color: bg, fontFamily: head, fontWeight: 900, fontSize: 46 }}>{S(s, "badge")}</div>
+    </div>
+  );
+};
+
 // Big hook words.
 const Hook: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
   <div style={{ textAlign: "center", padding: "0 110px" }}>
@@ -76,7 +106,10 @@ const Hook: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
 // News card: tag, title, fact lines.
 const News: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
   <Panel label={S(s, "tag")} right={S(s, "right")}>
-    <div style={{ fontFamily: head, fontWeight: 900, fontSize: 84, color: cream, lineHeight: 1, transform: `scale(${pop(t, 0.1)})`, transformOrigin: "0 50%" }}>{S(s, "title")}</div>
+    <div style={{ display: "flex", alignItems: "center", gap: 24, transform: `scale(${pop(t, 0.1)})`, transformOrigin: "0 50%" }}>
+      {S(s, "logo") ? <LogoTile src={S(s, "logo")} h={100} pad={20} /> : null}
+      <div style={{ fontFamily: head, fontWeight: 900, fontSize: 84, color: cream, lineHeight: 1 }}>{S(s, "title")}</div>
+    </div>
     <div style={{ display: "grid", gap: 14, marginTop: 26 }}>
       {L(s, "lines").map((l, i) => (
         <div key={i} style={{ opacity: ease(t, l.at), transform: `translateX(${(1 - ease(t, l.at)) * -24}px)`, display: "flex", gap: 14, fontFamily: body, fontWeight: 700, fontSize: 34, color: cream }}>
@@ -91,12 +124,18 @@ const News: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
 // Chips (connected apps etc.).
 const Chips: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
   <Panel label={S(s, "title")} right={S(s, "right")}>
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
-      {L(s, "items").map((c, i) => (
-        <div key={i} style={{ transform: `scale(${pop(t, c.at)})`, padding: "20px 30px", borderRadius: 24, backgroundColor: "#1f1b2c", border: `2px solid ${line}`, fontFamily: head, fontWeight: 800, fontSize: 40, color: cream }}>
-          {String(c.label)}
-        </div>
-      ))}
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+      {L(s, "items").map((c, i) =>
+        c.logo ? (
+          <div key={i} style={{ transform: `scale(${pop(t, c.at)})`, height: 150, borderRadius: 26, backgroundColor: "#fff", display: "grid", placeItems: "center", padding: 22 }}>
+            <Img src={staticFile(`news-logos/${String(c.logo)}`)} style={{ maxHeight: 96, maxWidth: 300, objectFit: "contain" }} />
+          </div>
+        ) : (
+          <div key={i} style={{ transform: `scale(${pop(t, c.at)})`, padding: "20px 30px", borderRadius: 24, backgroundColor: "#1f1b2c", border: `2px solid ${line}`, fontFamily: head, fontWeight: 800, fontSize: 40, color: cream }}>
+            {String(c.label)}
+          </div>
+        ),
+      )}
     </div>
     {S(s, "note") ? <div style={{ marginTop: 24, fontFamily: body, fontWeight: 700, fontSize: 30, color: mute, opacity: ease(t, 0.8) }}>{S(s, "note")}</div> : null}
   </Panel>
@@ -197,7 +236,7 @@ const Check: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
 // Big statement.
 const Big: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
   <div style={{ textAlign: "center", padding: "0 120px", display: "grid", gap: 28 }}>
-    <div style={{ transform: `scale(${pop(t, 0.1)})`, fontFamily: head, fontWeight: 900, fontSize: Number(s?.size) || 100, lineHeight: 1.04, color: cream }}>
+    <div style={{ transform: `scale(${pop(t, 0.1)})`, fontFamily: head, fontWeight: 900, fontSize: Number(s?.size) || 96, lineHeight: 1.04, color: cream }}>
       {S(s, "big")
         .split(" ")
         .map((w, i) => (
@@ -210,7 +249,7 @@ const Big: React.FC<{ s?: Scene; t: number }> = ({ s, t }) => (
   </div>
 );
 
-const boards: Record<string, React.FC<{ s?: Scene; t: number }>> = { hook: Hook, news: News, chips: Chips, task: Task, scan: Scan, pick: Pick, check: Check, big: Big };
+const boards: Record<string, React.FC<{ s?: Scene; t: number }>> = { briefing: Briefing, hook: Hook, news: News, chips: Chips, task: Task, scan: Scan, pick: Pick, check: Check, big: Big };
 
 // Captions: chunked karaoke, current word on a saffron chip.
 const chunks = (words: Word[]) => {
@@ -269,16 +308,22 @@ const Reel: React.FC<Props> = (p) => {
       <AbsoluteFill style={{ backgroundImage: `linear-gradient(${line ? "#ffffff08" : "#ffffff05"} 2px, transparent 2px), linear-gradient(90deg, #ffffff08 2px, transparent 2px)`, backgroundSize: "90px 90px", backgroundPosition: `0 ${(T * 20) % 90}px` }} />
       <div style={{ position: "absolute", left: 540 - 500, top: 760 - 500, width: 1000, height: 1000, borderRadius: 1000, background: `radial-gradient(circle, ${accent}2e, transparent 65%)`, transform: `scale(${1 + 0.05 * Math.sin(T * 1.6)})` }} />
       <div style={{ position: "absolute", top: 222, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}>
-        <div style={{ padding: "10px 22px", borderRadius: 30, border: `2px solid ${accent}`, color: accent, fontFamily: body, fontWeight: 800, fontSize: 24, letterSpacing: 2 }}>{p.series}</div>
+        <div style={{ display: "flex", alignItems: "stretch", borderRadius: 10, overflow: "hidden" }}>
+          <div style={{ padding: "8px 14px", backgroundColor: news, color: "#fff", fontFamily: head, fontWeight: 900, fontSize: 24, letterSpacing: 2, display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ width: 12, height: 12, borderRadius: 12, backgroundColor: "#fff", opacity: Math.floor(T * 2) % 2 ? 1 : 0.3 }} />
+            NEWS
+          </div>
+          <div style={{ padding: "8px 16px", backgroundColor: "#1d1a28", color: cream, fontFamily: body, fontWeight: 800, fontSize: 24, letterSpacing: 2 }}>{p.series}</div>
+        </div>
         <Logo p={p} size={38} />
       </div>
       {Board && line ? (
-        <div style={{ position: "absolute", top: 300, height: 1020, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: k, transform: `translateY(${(1 - k) * 40}px)` }}>
+        <div style={{ position: "absolute", top: 290, height: 960, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: k, transform: `translateY(${(1 - k) * 40}px)` }}>
           <Board s={sb!.scene} t={st} />
         </div>
       ) : null}
       {line ? (
-        <div style={{ position: "absolute", top: 1360, left: 0, right: 0 }}>
+        <div style={{ position: "absolute", top: 1358, left: 0, right: 0 }}>
           <Captions b={b} t={t} />
         </div>
       ) : null}
@@ -296,6 +341,16 @@ const Reel: React.FC<Props> = (p) => {
           </div>
           <div style={{ opacity: ease(t, 0.5, 0.45), fontFamily: body, fontWeight: 800, fontSize: 56, color: accent }}>{p.brand.handle}</div>
         </AbsoluteFill>
+      ) : null}
+      {line && p.ticker ? (
+        <div style={{ position: "absolute", top: 1262, left: 0, right: 0, height: 64, display: "flex", backgroundColor: "#14121c", borderTop: `3px solid ${news}`, overflow: "hidden" }}>
+          <div style={{ zIndex: 2, flexShrink: 0, padding: "0 22px", display: "flex", alignItems: "center", backgroundColor: news, color: "#fff", fontFamily: head, fontWeight: 900, fontSize: 26, letterSpacing: 2 }}>BRANDZEN NEWS</div>
+          <div style={{ position: "relative", flex: 1 }}>
+            <div style={{ position: "absolute", top: 0, bottom: 0, display: "flex", alignItems: "center", whiteSpace: "nowrap", left: -((T * 120) % (p.ticker.length * 15 + 600)) + 40, fontFamily: body, fontWeight: 800, fontSize: 32, color: cream }}>
+              {p.ticker}   •   {p.ticker}
+            </div>
+          </div>
+        </div>
       ) : null}
       <div style={{ position: "absolute", top: 0, left: 0, height: 10, width: `${(100 * T) / p.total}%`, backgroundColor: accent }} />
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}

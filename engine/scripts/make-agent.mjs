@@ -24,8 +24,9 @@ const plain = (t) => t.replace(/\*/g, "");
 const toks = (t) => plain(t).split(/\s+/).filter(Boolean);
 const bad = [];
 const SC = {
+  briefing: [{ dateline: 40, logo: 30, title: 8, badge: 30, bar: 16, bar2: 10 }, {}],
   hook: [{ big: 60 }, {}],
-  news: [{ tag: 30, right: 16, title: 16 }, { lines: [1, 4, { text: 44 }] }],
+  news: [{ tag: 30, right: 16, title: 16, logo: 30 }, { lines: [1, 4, { text: 44 }] }],
   chips: [{ title: 30, right: 16, note: 50 }, { items: [2, 6, { label: 16 }] }],
   task: [{ who: 40, prompt: 70, right: 12, status: 36 }, {}],
   scan: [{ title: 24, right: 12 }, { items: [2, 4, { name: 20, note: 30 }] }],
@@ -162,7 +163,7 @@ ff(...inputs, "-filter_complex", graph, "-map", "[out]", "-t", String(total), "-
 
 // ---- render ----
 const props = path.join(tmp, "props.json");
-fs.writeFileSync(props, JSON.stringify({ brand, beats, series: reel.series, audio, total }));
+fs.writeFileSync(props, JSON.stringify({ brand, beats, series: reel.series, ticker: reel.ticker, audio, total }));
 const outDir = process.env.REEL_OUT_DIR ? path.resolve(process.env.REEL_OUT_DIR) : path.resolve(root, "..", "reels");
 fs.mkdirSync(outDir, { recursive: true });
 const video = path.join(outDir, `${name}.mp4`);

@@ -1,7 +1,7 @@
 {
   "brand": "brandzen",
   "format": "agent",
-  "series": "AI NEWS · META MUSE",
+  "series": "AI NEWS BRIEFING",
   "topic": "Meta's Muse personal AI agent launched in India (15 Dec 2026) and can shop through apps like Zomato, Swiggy, Blinkit and Urban Company; when an AI shops for the customer, a complete, clear listing is what gets picked.",
   "sources": [
     "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
@@ -10,36 +10,42 @@
   "facts": "TechCrunch 15 Dec 2026: Muse launched in India, iOS first and Android later; integrations include Zomato, Swiggy, Blinkit and Urban Company; UPI supported for purchases; it can do shopping. The Riya order and the shop names are a labelled example, not a claim about how Muse ranks shops.",
   "beats": [
     {
-      "say": "आपका अगला customer, एक AI हो सकता है।",
-      "text": "Aapka agla *customer,* ek *AI* ho sakta hai.",
+      "say": "AI न्यूज़! Meta का म्यूज़ आ गया। अब AI भी shopping करेगा।",
+      "text": "AI news! Meta ka *Muse* aa gaya. Ab *AI* bhi shopping karega.",
       "scene": {
-        "type": "hook",
-        "big": "Agla customer: *AI?*"
+        "type": "briefing",
+        "dateline": "INDIA · 15 DECEMBER 2026",
+        "logo": "meta.svg",
+        "title": "Muse",
+        "badge": "Agla customer: AI?",
+        "bar": "NEW LAUNCH",
+        "bar2": "META"
       }
     },
     {
-      "say": "Meta का म्यूज़, एक personal AI agent, पंद्रह December को India आ गया।",
-      "text": "Meta ka *Muse,* ek personal *AI agent,* pandrah December ko India aa gaya.",
+      "say": "पंद्रह December को launch हुआ, पहले iPhone पर, Android बाद में।",
+      "text": "Pandrah December ko launch hua, pehle *iPhone* par, Android baad mein.",
       "scene": {
         "type": "news",
         "tag": "META · NEW LAUNCH",
         "right": "INDIA",
+        "logo": "meta.svg",
         "title": "Muse",
         "lines": [
           {
-            "text": "Personal AI agent · 15 Dec 2026",
-            "on": 5
+            "text": "India launch · 15 Dec 2026",
+            "on": 3
           },
           {
             "text": "iOS pehle, Android baad mein",
-            "on": 10
+            "on": 6
           }
         ]
       }
     },
     {
-      "say": "यह आपके लिए shopping कर सकता है, Zomato, Swiggy, Blinkit, Urban Company जैसे apps से जुड़कर।",
-      "text": "Yeh aapke liye *shopping* kar sakta hai, Zomato, Swiggy, Blinkit, Urban Company jaise apps se judkar.",
+      "say": "म्यूज़ एक AI agent है, जो Zomato, Swiggy, Blinkit, Urban Company जैसे apps से जुड़ता है।",
+      "text": "Muse ek *AI agent* hai, jo Zomato, Swiggy, Blinkit, Urban Company jaise apps se judta hai.",
       "scene": {
         "type": "chips",
         "title": "JUDE HUE APPS (KUCH)",
@@ -47,22 +53,34 @@
         "items": [
           {
             "label": "Zomato",
-            "on": 7
+            "logo": "zomato.png",
+            "on": 6
           },
           {
             "label": "Swiggy",
-            "on": 8
+            "logo": "swiggy.svg",
+            "on": 7
           },
           {
             "label": "Blinkit",
-            "on": 9
+            "logo": "blinkit.svg",
+            "on": 8
           },
           {
             "label": "Urban Company",
-            "on": 10
+            "logo": "urbancompany.svg",
+            "on": 9
           }
         ],
         "note": "Payment UPI se bhi"
+      }
+    },
+    {
+      "say": "मतलब, आपका अगला customer एक AI हो सकता है।",
+      "text": "Matlab, aapka agla *customer* ek *AI* ho sakta hai.",
+      "scene": {
+        "type": "hook",
+        "big": "Agla customer: *AI?*"
       }
     },
     {
@@ -183,5 +201,6 @@
     {
       "kind": "end"
     }
-  ]
+  ],
+  "ticker": "Meta ka Muse AI agent India mein launch  •  Pehle iPhone par, Android baad mein  •  Zomato, Swiggy, Blinkit, Urban Company jaise apps se juda  •  UPI payment support"
 }

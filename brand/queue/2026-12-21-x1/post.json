@@ -20,12 +20,15 @@
   "upload": "upload.mp4",
   "caption": "Britannia ek naam ke paanch lakh kyun de raha hai? 🥐\n\nBritannia apne croissant ke liye ek desi naam dhoondh raha hai. Instagram comments mein naam sujhana hai, aur ek chune hue participant ko ₹5 lakh ka stipend milega.\n\nHumari nazar mein asli khel prize nahi, logon ka judna hai. Jo naam deta hai, woh us product ki kahani ka hissa ban jaata hai.\n\nAapka chhota cafe bhi yeh kar sakta hai: agli nayi item ka naam apne customers se poocho. (Reel ki cafe chat ek example hai.)\n\nYe idea chahiye? Comment karo NAAM, hum set kar denge.\n\nCafe marketing idea, naming contest, customer engagement, small business marketing Hindi\n\n#Britannia #CafeMarketing #SmallBusinessIndia #BrandStory #BrandZen",
   "voice": "Viraj (calm settings)",
-  "status": "ready",
+  "status": "posted",
   "checks": "upload.mp4 1080x1920, 42.2 s, 8.51 MB (ffmpeg).",
   "note": "Replaces the held 2026-12-20 post. Owner approved posting at 1 PM on 2026-12-21 in chat ('Yes, 1 PM').",
   "review": {
     "verdict": "PASS",
     "score": 7,
     "notes": "First check of this version failed on one caption line that overstated the source; line corrected, then passed. Reviewed from stills, script and caption, not audio. Minor: hook is 10 words; clock text briefly overlaps a dimmed bubble."
-  }
+  },
+  "link": "https://www.instagram.com/reel/DhM8ve9A4pB/",
+  "mediaId": "18185365324447408",
+  "postedAt": "2026-12-21T07:32:57.185Z"
 }

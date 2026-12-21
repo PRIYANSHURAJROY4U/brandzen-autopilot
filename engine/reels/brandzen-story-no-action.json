@@ -1,0 +1,100 @@
+{
+  "brand": "brandzen",
+  "format": "chatstory",
+  "contacts": {
+    "a": { "name": "Meera (Dost)", "sub": "online", "color": "#5b4b8a" },
+    "b": { "name": "Dusra Cafe", "sub": "online", "color": "#1f8a5b" }
+  },
+  "start": "a",
+  "clock": "9:05 PM",
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "रील viral हुई, पर एक भी enquiry नहीं आई।",
+      "text": "Reel *viral* hui, par ek bhi enquiry nahi aayi.",
+      "events": [
+        { "type": "msg", "from": "me", "text": "Meri story wali reel viral ho gayi!", "time": "9:05 PM", "delay": 0.05 }
+      ]
+    },
+    {
+      "say": "दोस्त ने पूछा, कितने customer आए?",
+      "text": "Dost ne poocha, kitne customer aaye?",
+      "events": [
+        { "type": "read", "on": 0 },
+        { "type": "msg", "from": "them", "text": "Wah! Kitne enquiry aaye?", "time": "9:06 PM", "on": 3 }
+      ]
+    },
+    {
+      "say": "जवाब था, views बहुत, enquiry ज़ीरो।",
+      "text": "Jawab tha, views bahut, enquiry zero.",
+      "events": [
+        { "type": "msg", "from": "me", "text": "Views bahut, enquiry zero", "time": "9:07 PM", "on": 3 },
+        { "type": "stamp", "text": "VIEWS HI VIEWS", "tone": "bad", "on": 5 }
+      ]
+    },
+    {
+      "say": "दोस्त ने पूछा, रील के अंत में क्या बोला था?",
+      "text": "Dost ne poocha, reel ke ant mein kya bola tha?",
+      "events": [
+        { "type": "msg", "from": "them", "text": "Reel ke end mein kya bola tha?", "time": "9:08 PM", "on": 4 },
+        { "type": "msg", "from": "me", "text": "Kuch nahi, bas khatam ho gayi", "time": "9:08 PM", "on": 8 }
+      ]
+    },
+    {
+      "say": "कहानी अच्छी थी, पर आगे का रास्ता नहीं था।",
+      "text": "Kahani achhi thi, par aage ka *rasta* nahi tha.",
+      "hold": 0.3,
+      "events": []
+    },
+    {
+      "say": "अब दूसरे cafe की रील देखिए।",
+      "text": "Ab doosre cafe ki reel dekhiye.",
+      "events": [
+        { "type": "switch", "to": "b", "on": 0 },
+        { "type": "msg", "from": "them", "text": "Hamari reel ke end mein: table ke liye BOOK likho", "time": "9:10 PM", "on": 3 }
+      ]
+    },
+    {
+      "say": "उसने अंत में बस एक काम बोला।",
+      "text": "Usne ant mein bas ek *kaam* bola.",
+      "events": [
+        { "type": "pulse", "index": 0, "on": 4 }
+      ]
+    },
+    {
+      "say": "देखने वाले ने तुरंत message किया, BOOK।",
+      "text": "Dekhne wale ne turant message kiya, BOOK.",
+      "events": [
+        { "type": "typing", "on": 0 },
+        { "type": "msg", "from": "me", "text": "BOOK", "time": "9:11 PM", "on": 5 },
+        { "type": "read", "on": 6 },
+        { "type": "msg", "from": "them", "text": "Shukriya! Kaunsa din aur kitne log?", "time": "9:11 PM", "on": 6 }
+      ]
+    },
+    {
+      "say": "ऑर्डर आ गया, उसी रात।",
+      "text": "Order aa gaya, usi raat.",
+      "events": [
+        { "type": "stamp", "text": "BOOKING MILI", "tone": "good", "on": 1 }
+      ]
+    },
+    {
+      "say": "Views कहानी से मिलते हैं, customer एक लाइन से।",
+      "text": "Views kahani se milte hain, customer *ek line* se.",
+      "events": []
+    },
+    {
+      "say": "अपनी रील के अंत में, एक काम ज़रूर बोलिए।",
+      "text": "Apni reel ke ant mein, ek kaam zaroor boliye.",
+      "events": []
+    },
+    {
+      "say": "लाइन चाहिए? Comment करो कहानी।",
+      "text": "Line chahiye? Comment karo KAHANI.",
+      "kind": "cta",
+      "word": "KAHANI",
+      "note": "Hum aapki reel ki line bana denge"
+    },
+    { "kind": "end" }
+  ]
+}

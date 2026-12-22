@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-22",
+  "type": "reel",
+  "topic": "Seth ji ki Dukaan #03: from 1 January 2027 an online price cut must show the prior price (lowest of the last 30 days), so plan December and January offers together",
+  "hook": "Aaj ki sale, January ka discount kha jaayegi.",
+  "commentWord": "SALE",
+  "pillar": "E-commerce and D2C selling",
+  "why_now": "Amended e-commerce rules (notified 9 September 2026) take effect on 1 January 2027, so late December sale prices count for early January offers.",
+  "sources": [
+    "https://gazettetracker.com/g/CG-DL-E-10092026-276125",
+    "https://lexcomply.com/blog/consumer-protection-ecommerce-amendment-rules-2026-6ab1fea397f24",
+    "https://www.scconline.com/blog/post/2026/09/14/consumer-protection-e-commerce-amendment-rules-2026-explained/",
+    "https://dailypioneer.com/news/ecommerce-rules-from-january-2027-show-price-history-label-ads-ban-dark-patterns"
+  ],
+  "files": [
+    "upload.mp4"
+  ],
+  "upload": "upload.mp4",
+  "caption": "Aaj ki sale, January ka discount kha jaayegi.\n\n1 January 2027 se online price ghatane par purana price bhi dikhana hoga.\nPurana price matlab: pichhle 30 din ka sabse kam price.\nExample: ₹1000 ka item December end mein ₹700 mein becha. 30 din ke andar ₹600 kiya, toh purana price ₹700 dikhega.\nDecember aur January ke offer ek saath plan karo.\nRule aap par kaise lagta hai, apne CA ya legal advisor se confirm karo.\n\nSale plan check karwana hai? Comment karo SALE.\nYeh reel kisi online seller dost ko bhejo.\n\nSeth ji ki Dukaan episode 3, new e-commerce rules 2027, prior price rule India, online sale discount planning, D2C seller tips Hindi\n\n#EcommerceIndia #D2CIndia #OnlineSeller #SmallBusinessIndia #BrandZen",
+  "voice": "Seth ji: ElevenLabs Bhola; Kabir: Viraj",
+  "style": "duo",
+  "spec": "engine/reels/brandzen-duo-prior-price.json",
+  "status": "ready",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Passed first review. Non-blocking: full hook not readable on frame 1; the suggested board title change was applied and re-rendered after review (check sheet looked at, not re-reviewed). Reviewer did not open source URLs or hear the audio."
+  }
+}

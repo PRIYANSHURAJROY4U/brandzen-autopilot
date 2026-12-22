@@ -1,0 +1,177 @@
+{
+  "brand": "brandzen",
+  "format": "duo",
+  "series": "SETH JI KI DUKAAN · #03",
+  "cast": {
+    "seth": {
+      "voice": "eleven:KJoVndFL5L6d6P19lOUk",
+      "rate": "-3%",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.17
+      }
+    },
+    "kabir": {
+      "voice": "eleven:pHG3exaXQt8bmTWbaVOs",
+      "rate": "-3%",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.17
+      }
+    }
+  },
+  "topic": "Online price cuts from 1 January 2027 must show the prior price, the lowest price of the 30 days before; a late December sale price can become January's comparison price.",
+  "sources": [
+    "https://gazettetracker.com/g/CG-DL-E-10092026-276125",
+    "https://lexcomply.com/blog/consumer-protection-ecommerce-amendment-rules-2026-6ab1fea397f24",
+    "https://www.scconline.com/blog/post/2026/09/14/consumer-protection-e-commerce-amendment-rules-2026-explained/",
+    "https://dailypioneer.com/news/ecommerce-rules-from-january-2027-show-price-history-label-ads-ban-dark-patterns"
+  ],
+  "beats": [
+    {
+      "who": "kabir",
+      "mood": "serious",
+      "say": "आज की sale, January का discount खा जाएगी।",
+      "text": "Aaj ki *sale,* January ka *discount* kha jaayegi.",
+      "scene": {
+        "type": "stats",
+        "title": "January discount khatre mein?",
+        "right": "Example",
+        "items": [
+          {
+            "label": "Aaj ki sale",
+            "value": "SALE",
+            "tone": "good",
+            "on": 0
+          },
+          {
+            "label": "January discount",
+            "value": "?",
+            "tone": "bad",
+            "on": 0
+          }
+        ]
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "shock",
+      "say": "क्या? Sale मेरी, discount मेरा, खाएगा कौन?",
+      "text": "Kya? Sale meri, discount mera, khaayega *kaun?*"
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "नया rule, एक January से: online price घटाया, तो पुराना price दिखाओ।",
+      "text": "Naya rule, *ek January* se: online price ghataya, toh *purana price* dikhao.",
+      "scene": {
+        "type": "big",
+        "big": "1 JAN",
+        "text": "2027 se naya e-commerce rule"
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "happy",
+      "say": "तो दिखा दूँगा। महँगा वाला price, बड़ा बड़ा।",
+      "text": "Toh dikha dunga. *Mehenga* wala price, bada bada."
+    },
+    {
+      "who": "kabir",
+      "mood": "serious",
+      "say": "नहीं। पुराना price मतलब पिछले तीस दिन का सबसे कम price।",
+      "text": "Nahi. Purana price matlab pichhle *tees din* ka *sabse kam* price.",
+      "scene": {
+        "type": "big",
+        "big": "30 DIN",
+        "text": "30 din ka sabse kam = purana price",
+        "tone": "bad"
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "Example: हज़ार का item, December end में सात सौ में बेचा।",
+      "text": "Example: hazaar ka item, December end mein *saat sau* mein becha.",
+      "scene": {
+        "type": "stats",
+        "title": "December ki sale",
+        "right": "Example",
+        "items": [
+          {
+            "label": "Normal price",
+            "value": "₹1000",
+            "tone": "good",
+            "on": 1
+          },
+          {
+            "label": "December sale",
+            "value": "₹700",
+            "tone": "bad",
+            "on": 7
+          }
+        ]
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "serious",
+      "say": "तीस दिन के अंदर छह सौ किया, तो पुराना price सात सौ।",
+      "text": "Tees din ke andar *chhe sau* kiya, toh purana price *saat sau.*",
+      "scene": {
+        "type": "stats",
+        "title": "January ki sale",
+        "right": "Example",
+        "items": [
+          {
+            "label": "Purana price",
+            "value": "₹700",
+            "tone": "bad",
+            "on": 0
+          },
+          {
+            "label": "Naya price",
+            "value": "₹600",
+            "tone": "good",
+            "on": 4
+          }
+        ],
+        "note": "₹1000 wala price nahi chalega"
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "shock",
+      "say": "मतलब चार सौ की छूट, दिखेगी सिर्फ़ सौ की?",
+      "text": "Matlab *chaar sau* ki chhoot, dikhegi sirf *sau* ki?"
+    },
+    {
+      "who": "kabir",
+      "mood": "calm",
+      "say": "हाँ। इसलिए December और January के offer साथ में plan करो।",
+      "text": "Haan. Isliye December aur January ke offer *saath mein* plan karo.",
+      "scene": {
+        "type": "big",
+        "big": "Ek saath",
+        "text": "December + January ke offer",
+        "tone": "good"
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "happy",
+      "say": "मतलब आज की छूट, अगले महीने का हिसाब देख के!",
+      "text": "Matlab aaj ki chhoot, *agle mahine* ka hisaab dekh ke!"
+    },
+    {
+      "kind": "cta",
+      "word": "SALE",
+      "note": "Apna sale plan check karwana hai?"
+    },
+    {
+      "kind": "end"
+    }
+  ]
+}

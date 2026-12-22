@@ -20,10 +20,13 @@
   "voice": "Seth ji: ElevenLabs Bhola; Kabir: Viraj",
   "style": "duo",
   "spec": "engine/reels/brandzen-duo-prior-price.json",
-  "status": "ready",
+  "status": "posted",
   "review": {
     "verdict": "PASS",
     "score": 8,
     "notes": "Passed first review. Non-blocking: full hook not readable on frame 1; the suggested board title change was applied and re-rendered after review (check sheet looked at, not re-reviewed). Reviewer did not open source URLs or hear the audio."
-  }
+  },
+  "link": "https://www.instagram.com/reel/DhQRmJxQI3x/",
+  "mediaId": "18103907303682779",
+  "postedAt": "2026-12-22T14:33:17.514Z"
 }

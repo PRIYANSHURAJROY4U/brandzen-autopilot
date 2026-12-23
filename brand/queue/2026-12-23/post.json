@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-23",
+  "type": "reel",
+  "topic": "Seth ji ki Dukaan #04: writing 'sale' or 'link in bio' does not cut reach (Mosseri: no banned-word list); overly promotional posts get less engagement, so make the offer creative",
+  "hook": "'Sale' likha, toh reach gayi?",
+  "commentWord": "OFFER",
+  "pillar": "Social media and content growth",
+  "why_now": "Adam Mosseri's remarks reported 21-22 December 2026.",
+  "sources": [
+    "https://hellopartner.com/instagrams-mosseri-says-link-in-bio-does-not-cut-creators-reach/",
+    "https://netinfluencer.com/instagram-head-rejects-link-in-bio-reach-penalty-points-to-overly-promotional-posts"
+  ],
+  "files": [
+    "upload.mp4"
+  ],
+  "upload": "upload.mp4",
+  "caption": "'Sale' likha, toh reach gayi?\n\nInstagram head Adam Mosseri ke mutabik banned words ki koi secret list nahi hai.\n'Sale' ya 'link in bio' likhne se reach kam nahi hoti.\nDikkat tab hai jab post sirf bechti hai: log use kam like, comment aur share karte hain.\nOffer wahi rakho, dikhane ka tareeka creative banao.\nExample: sirf sale poster nahi, gift box pack hote hue dikhao.\n\nApni offer post ka idea chahiye? Comment karo OFFER.\nIs reel ko save karo, agli sale se pehle kaam aayegi.\n\nSeth ji ki Dukaan episode 4, Instagram reach 2026, sale post ideas, link in bio reach, small business marketing Hindi\n\n#InstagramMarketing #SmallBusinessIndia #ContentMarketing #ReelsIndia #BrandZen",
+  "voice": "Viraj",
+  "style": "duo",
+  "spec": "engine/reels/brandzen-duo-sale-word.json",
+  "status": "ready",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Passed first review. Two optional fixes (board during the 'link in bio' exchange; three-item phrase 'like, comment aur share') not applied. Reviewer did not open source URLs, hear the audio or measure upload.mp4."
+  }
+}

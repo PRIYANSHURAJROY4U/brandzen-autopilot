@@ -1,0 +1,149 @@
+{
+  "brand": "brandzen",
+  "format": "duo",
+  "series": "SETH JI KI DUKAAN · #04",
+  "cast": {
+    "seth": {
+      "voice": "eleven:KJoVndFL5L6d6P19lOUk",
+      "rate": "-3%",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.17
+      }
+    },
+    "kabir": {
+      "voice": "eleven:pHG3exaXQt8bmTWbaVOs",
+      "rate": "-3%",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.17
+      }
+    }
+  },
+  "topic": "Instagram head Adam Mosseri: there is no banned-word list; 'sale' or 'link in bio' does not cut reach, but overly promotional posts get fewer likes, comments and sends. Make the offer post creative.",
+  "sources": [
+    "https://hellopartner.com/instagrams-mosseri-says-link-in-bio-does-not-cut-creators-reach/",
+    "https://netinfluencer.com/instagram-head-rejects-link-in-bio-reach-penalty-points-to-overly-promotional-posts"
+  ],
+  "beats": [
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "Sale लिखा, तो reach गई? इसलिए s@le लिखता हूँ।",
+      "text": "*Sale* likha, toh reach gayi? Isliye *s@le* likhta hoon.",
+      "scene": {
+        "type": "big",
+        "big": "Reach gayi?",
+        "text": "'Sale' likha, toh reach gayi?",
+        "tone": "bad"
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "calm",
+      "say": "Instagram के head Mosseri ने कहा: banned words की कोई secret list नहीं।",
+      "text": "Instagram ke head Mosseri ne kaha: *banned words* ki koi secret list *nahi.*",
+      "scene": {
+        "type": "big",
+        "big": "No list",
+        "text": "Banned words ki koi secret list nahi",
+        "tone": "good"
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "shock",
+      "say": "तो sale लिखूँ? Link in bio भी?",
+      "text": "Toh *sale* likhoon? *Link in bio* bhi?"
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "लिखिए। दिक्कत शब्द में नहीं, सिर्फ़ बेचने वाली post में है।",
+      "text": "Likhiye. Dikkat shabd mein nahi, *sirf bechne wali* post mein hai."
+    },
+    {
+      "who": "kabir",
+      "mood": "serious",
+      "say": "ऐसी post को लोग कम like, comment और share करते हैं।",
+      "text": "Aisi post ko log *kam* like, comment aur share karte hain.",
+      "scene": {
+        "type": "stats",
+        "title": "Sirf 'SALE SALE' wali post",
+        "items": [
+          {
+            "label": "Like, comment",
+            "value": "Kam",
+            "tone": "bad",
+            "on": 5
+          },
+          {
+            "label": "Share",
+            "value": "Kam",
+            "tone": "bad",
+            "on": 8
+          }
+        ]
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "worried",
+      "say": "पर दुकान है मेरी। बेचूँ नहीं क्या?",
+      "text": "Par dukaan hai meri. *Bechoon* nahi kya?"
+    },
+    {
+      "who": "kabir",
+      "mood": "smile",
+      "say": "बेचिए, पर ऐसे कि देखने में मज़ा आए।",
+      "text": "Bechiye, par aise ki dekhne mein *maza* aaye.",
+      "scene": {
+        "type": "big",
+        "big": "Creative",
+        "text": "Offer wahi, dikhane ka tareeka naya",
+        "tone": "good"
+      }
+    },
+    {
+      "who": "kabir",
+      "mood": "point",
+      "say": "Example: सिर्फ़ sale का poster नहीं, gift box pack होते हुए दिखाइए।",
+      "text": "Example: sirf sale ka poster nahi, *gift box* pack hote hue dikhaiye.",
+      "scene": {
+        "type": "stats",
+        "title": "Wahi offer, naya andaaz",
+        "right": "Example",
+        "items": [
+          {
+            "label": "Sirf poster",
+            "value": "SALE",
+            "tone": "bad",
+            "on": 4
+          },
+          {
+            "label": "Packing video",
+            "value": "Gift",
+            "tone": "good",
+            "on": 7
+          }
+        ]
+      }
+    },
+    {
+      "who": "seth",
+      "mood": "happy",
+      "say": "मतलब sale छुपानी नहीं, दिलचस्प बनानी है!",
+      "text": "Matlab sale *chhupani* nahi, *dilchasp* banani hai!"
+    },
+    {
+      "kind": "cta",
+      "word": "OFFER",
+      "note": "Apni offer post ka idea chahiye?"
+    },
+    {
+      "kind": "end"
+    }
+  ]
+}

@@ -27,4 +27,4 @@
 | 2026-12-21-x1 | reel | Britannia ek naam ke, paanch lakh kyun de raha hai? | NAAM | posted | https://www.instagram.com/reel/DhM8ve9A4pB/ |
 | 2026-12-21 | reel | Reel viral hui, par ek bhi enquiry nahi aayi. | KAHANI | posted | https://www.instagram.com/reel/DhNst4aNCNJ/ |
 | 2026-12-22 | reel | Aaj ki sale, January ka discount kha jaayegi. | SALE | posted | https://www.instagram.com/reel/DhQRmJxQI3x/ |
-| 2026-12-23 | reel | 'Sale' likha, toh reach gayi? | OFFER | ready | |
+| 2026-12-23 | reel | 'Sale' likha, toh reach gayi? | OFFER | posted | https://www.instagram.com/reel/DhS2Ul3oLJW/ |

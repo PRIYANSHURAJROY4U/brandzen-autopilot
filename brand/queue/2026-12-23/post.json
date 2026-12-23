@@ -18,10 +18,13 @@
   "voice": "Viraj",
   "style": "duo",
   "spec": "engine/reels/brandzen-duo-sale-word.json",
-  "status": "ready",
+  "status": "posted",
   "review": {
     "verdict": "PASS",
     "score": 8,
     "notes": "Passed first review. Two optional fixes (board during the 'link in bio' exchange; three-item phrase 'like, comment aur share') not applied. Reviewer did not open source URLs, hear the audio or measure upload.mp4."
-  }
+  },
+  "link": "https://www.instagram.com/reel/DhS2Ul3oLJW/",
+  "mediaId": "18025621004973373",
+  "postedAt": "2026-12-23T14:32:19.251Z"
 }

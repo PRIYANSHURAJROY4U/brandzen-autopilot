@@ -28,3 +28,4 @@
 | 2026-12-21 | reel | Reel viral hui, par ek bhi enquiry nahi aayi. | KAHANI | posted | https://www.instagram.com/reel/DhNst4aNCNJ/ |
 | 2026-12-22 | reel | Aaj ki sale, January ka discount kha jaayegi. | SALE | posted | https://www.instagram.com/reel/DhQRmJxQI3x/ |
 | 2026-12-23 | reel | 'Sale' likha, toh reach gayi? | OFFER | posted | https://www.instagram.com/reel/DhS2Ul3oLJW/ |
+| 2026-12-24-x1 | reel | Raat ko andhere mein, pair bed se takraya? | FIX | posted | https://www.instagram.com/reel/DhU74-4hqn6/ |

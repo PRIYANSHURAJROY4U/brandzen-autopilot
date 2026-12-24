@@ -15,12 +15,15 @@
   "upload": "upload.mp4",
   "caption": "Pair bed se takraya? Dard hota hai.\nPar asli dard tab hai, jab customer aapko dhoondhe... aur aap mile hi nahi.\n\nGoogle pe naam nahi. Instagram pe purani posts.\nAur customer chupchaap padosi ki dukaan chala jaata hai.\n\nBrandZen aapko wahan dikhata hai, jahan customer dhoondh raha hai: Google pe bhi, Instagram pe bhi.\n\nFree brand audit chahiye? Comment karo FIX.\n\n#BrandZen #BrandSellGrow #SmallBusinessIndia #LocalBusiness #DigitalMarketingIndia",
   "voice": "Viraj (ElevenLabs)",
-  "status": "ready",
+  "status": "posted",
   "checks": "upload.mp4 1080x1920, 28.4 s, about 3.2 MB, H.264 + AAC. Frames checked by eye; audio not listened to.",
   "note": "Extra post approved by the owner in Claude Duet on 2026-12-24 after seeing the reel and caption. Hook structure modelled on another creator's reel; art, script, voice and music are original.",
   "review": {
     "verdict": "PASS",
     "score": 8,
     "notes": "Not run through the reviewer agent. Checked by Claude in the task thread and approved by the owner before posting."
-  }
+  },
+  "link": "https://www.instagram.com/reel/DhU74-4hqn6/",
+  "mediaId": "18114827173907413",
+  "postedAt": "2026-12-24T09:59:31.065Z"
 }

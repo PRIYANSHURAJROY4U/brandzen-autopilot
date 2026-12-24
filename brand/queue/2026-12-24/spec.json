@@ -1,0 +1,65 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Before 31 December",
+   "title": "Google says open. Your shutter says *closed.*",
+   "lead": "One family, one wasted trip. And a small fix for your shop."
+  },
+  {
+   "type": "statement",
+   "kicker": "31 December, 8 pm",
+   "title": "A family searches for a *dinner place.*",
+   "lead": "Picture it: your restaurant comes up. Google says open. So they get ready and leave home."
+  },
+  {
+   "type": "statement",
+   "kicker": "8:30 pm",
+   "title": "They arrive. The shutter is *down.*",
+   "lead": "You closed early for the night. Your staff knew. Your regulars knew. Google did not."
+  },
+  {
+   "type": "statement",
+   "kicker": "The real loss",
+   "title": "It is not just *one dinner.*",
+   "lead": "They may not trust your timings next time. They may simply pick the place that was open."
+  },
+  {
+   "type": "steps",
+   "kicker": "The fix",
+   "title": "Set *special hours* on Google",
+   "items": [
+    {
+     "h": "Open your Business Profile",
+     "p": "Go to Edit, then Business information, then Hours."
+    },
+    {
+     "h": "Find Special hours",
+     "p": "It sits inside Business hours. Choose Edit next to it."
+    },
+    {
+     "h": "Pick or add the date",
+     "p": "Start with 31 December, then 1 January."
+    },
+    {
+     "h": "Enter the real timing and save",
+     "p": "Or mark it closed. Confirm it even if timings are the same."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "kicker": "Good to know",
+   "title": "Two small *catches*",
+   "lead": "Special hours show only if your hours are set to “Open with main hours”. Past midnight? Split it across two dates."
+  },
+  {
+   "type": "cta",
+   "kicker": "One lesson",
+   "title": "Keep Google as true as your *shutter.*",
+   "lead": "Set it today, while you still remember.",
+   "button": "Comment HOURS",
+   "sub": "if you have checked your holiday timings."
+  }
+ ]
+}

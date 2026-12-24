@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-24-x1",
+  "type": "reel",
+  "style": "pain-hook",
+  "extra": true,
+  "topic": "Pain hook: stubbing your toe hurts, but the real pain is customers searching for your shop and not finding it (Google listing, stale Instagram). Ends on the free brand audit.",
+  "hook": "Raat ko andhere mein, pair bed se takraya?",
+  "commentWord": "FIX",
+  "pillar": "Local business growth",
+  "why_now": "Owner asked on 2026-12-24 for a reel modelled on a benchmark reel's hook and visual style.",
+  "sources": [],
+  "files": [
+    "upload.mp4"
+  ],
+  "upload": "upload.mp4",
+  "caption": "Pair bed se takraya? Dard hota hai.\nPar asli dard tab hai, jab customer aapko dhoondhe... aur aap mile hi nahi.\n\nGoogle pe naam nahi. Instagram pe purani posts.\nAur customer chupchaap padosi ki dukaan chala jaata hai.\n\nBrandZen aapko wahan dikhata hai, jahan customer dhoondh raha hai: Google pe bhi, Instagram pe bhi.\n\nFree brand audit chahiye? Comment karo FIX.\n\n#BrandZen #BrandSellGrow #SmallBusinessIndia #LocalBusiness #DigitalMarketingIndia",
+  "voice": "Viraj (ElevenLabs)",
+  "status": "ready",
+  "checks": "upload.mp4 1080x1920, 28.4 s, about 3.2 MB, H.264 + AAC. Frames checked by eye; audio not listened to.",
+  "note": "Extra post approved by the owner in Claude Duet on 2026-12-24 after seeing the reel and caption. Hook structure modelled on another creator's reel; art, script, voice and music are original.",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Not run through the reviewer agent. Checked by Claude in the task thread and approved by the owner before posting."
+  }
+}

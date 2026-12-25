@@ -1,0 +1,192 @@
+{
+  "brand": "brandzen",
+  "format": "chatstory",
+  "contacts": {
+    "c": {
+      "name": "Riya (Customer)",
+      "sub": "online",
+      "color": "#5b4b8a"
+    },
+    "f": {
+      "name": "Amit (Dost)",
+      "sub": "online",
+      "color": "#1f8a5b"
+    }
+  },
+  "start": "c",
+  "clock": "5:10 PM",
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "Offer भेजा, customer ने देखकर छोड़ दिया।",
+      "text": "Offer bheja, customer ne dekhkar *chhod diya.*",
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "New Year sale! Aaiye, discount paiye",
+          "time": "5:10 PM",
+          "delay": 0.05
+        },
+        {
+          "type": "read",
+          "on": 4
+        }
+      ]
+    },
+    {
+      "say": "ना सवाल, ना जवाब। बस blue tick।",
+      "text": "Na sawaal, na jawab. Bas *blue tick.*",
+      "events": [
+        {
+          "type": "stamp",
+          "text": "SEEN, NO REPLY",
+          "tone": "bad",
+          "on": 5
+        }
+      ]
+    },
+    {
+      "say": "Swiggy ने Christmas पर एक खेल रखा।",
+      "text": "Swiggy ne Christmas par ek *khel* rakha.",
+      "events": [
+        {
+          "type": "switch",
+          "to": "f",
+          "on": 0
+        },
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "Swiggy ka Christmas wala khel dekha?",
+          "time": "5:40 PM",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "App से लाल चीज़ scan करो, coupon पाओ।",
+      "text": "App se *laal cheez* scan karo, coupon pao.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "App se laal cheez scan karo, coupon pao",
+          "time": "5:41 PM",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "मतलब इनाम से पहले, customer को एक काम।",
+      "text": "Matlab inaam se pehle, customer ko *ek kaam.*",
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Matlab inaam se pehle ek kaam!",
+          "time": "5:42 PM",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "अब सोचो, आपकी दुकान यह message भेजे।",
+      "text": "Ab socho, aapki dukaan yeh *message* bheje.",
+      "events": [
+        {
+          "type": "switch",
+          "to": "c",
+          "on": 0
+        },
+        {
+          "type": "jump",
+          "from": "5:10 PM",
+          "to": "6:00 PM",
+          "label": "Naya message",
+          "on": 0
+        },
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Dukaan mein laal gift box chhupa hai. Dhoondo!",
+          "time": "6:00 PM",
+          "on": 4
+        }
+      ]
+    },
+    {
+      "say": "Photo दिखाओ, और छोटा सा treat पाओ।",
+      "text": "Photo dikhao, aur chhota sa *treat* pao.",
+      "events": [
+        {
+          "type": "msg",
+          "from": "me",
+          "text": "Photo counter par dikhao, chhota treat pao",
+          "time": "6:00 PM",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "अब customer के पास, आने की वजह है।",
+      "text": "Ab customer ke paas, aane ki *wajah* hai.",
+      "events": [
+        {
+          "type": "read",
+          "on": 0
+        },
+        {
+          "type": "typing",
+          "on": 1
+        },
+        {
+          "type": "msg",
+          "from": "them",
+          "text": "Haha, kahan chhupaya hai? Shaam ko aati hoon",
+          "time": "6:02 PM",
+          "on": 4
+        }
+      ]
+    },
+    {
+      "say": "Discount पढ़ा जाता है, खेल खेला जाता है।",
+      "text": "Discount padha jaata hai, khel *khela* jaata hai.",
+      "events": [
+        {
+          "type": "stamp",
+          "text": "REPLY AAYA",
+          "tone": "good",
+          "on": 1
+        }
+      ]
+    },
+    {
+      "say": "बस खेल आसान रखो, और इनाम पहले से साफ़।",
+      "text": "Bas khel aasaan rakho, aur inaam pehle se *saaf.*",
+      "events": [
+        {
+          "type": "tip",
+          "label": "!",
+          "title": "Ek khel, ek saaf inaam",
+          "on": 0
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "say": "खेल का idea चाहिए? Comment करो खोज।",
+      "text": "Khel ka idea chahiye? Comment karo KHOJ.",
+      "word": "KHOJ",
+      "note": "Hum idea bhej denge"
+    },
+    {
+      "kind": "end"
+    }
+  ],
+  "sources": [
+    "https://afaqs.com/news/advertising/swiggys-scan-red-campaign-turns-festive-colour-into-food-coupons-12939860",
+    "https://www.socialsamosa.com/topical-spot/christmas-campaigns-2026-beyond-snow-santa-12944788"
+  ],
+  "facts": "afaqs 23 Dec 2026: Swiggy's Christmas 'Scan Red' campaign asks users to scan red objects with the Swiggy app to unlock food coupons. No result figures are claimed. The shop chat (and the customer's reply) is an imagined example ('Ab socho')."
+}

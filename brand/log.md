@@ -30,4 +30,4 @@
 | 2026-12-23 | reel | 'Sale' likha, toh reach gayi? | OFFER | posted | https://www.instagram.com/reel/DhS2Ul3oLJW/ |
 | 2026-12-24-x1 | reel | Raat ko andhere mein, pair bed se takraya? | FIX | posted | https://www.instagram.com/reel/DhU74-4hqn6/ |
 | 2026-12-24 | carousel | Google says open. Your shutter says closed. | HOURS | posted | https://www.instagram.com/p/DhVbNFwj4f3/ |
-| 2026-12-25 | reel | Offer bheja, customer ne dekhkar chhod diya. | KHOJ | ready | |
+| 2026-12-25 | reel | Offer bheja, customer ne dekhkar chhod diya. | KHOJ | posted | https://www.instagram.com/reel/DhX__Q3JdXS/ |

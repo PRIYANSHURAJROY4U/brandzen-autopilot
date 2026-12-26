@@ -31,3 +31,4 @@
 | 2026-12-24-x1 | reel | Raat ko andhere mein, pair bed se takraya? | FIX | posted | https://www.instagram.com/reel/DhU74-4hqn6/ |
 | 2026-12-24 | carousel | Google says open. Your shutter says closed. | HOURS | posted | https://www.instagram.com/p/DhVbNFwj4f3/ |
 | 2026-12-25 | reel | Offer bheja, customer ne dekhkar chhod diya. | KHOJ | posted | https://www.instagram.com/reel/DhX__Q3JdXS/ |
+| 2026-12-26 | reel | Burger ke saath moze kyun mil rahe hain? | SEASON | ready | |

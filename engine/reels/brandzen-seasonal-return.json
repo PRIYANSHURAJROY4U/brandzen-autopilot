@@ -1,0 +1,177 @@
+{
+ "brand": "brandzen",
+ "tint": "#FF7A2F",
+ "topic": "McDonald's India brought back limited-edition Santa Socks; keep one limited seasonal item that returns every year.",
+ "scenes": [
+  {
+   "theme": "dark",
+   "say": "Burger के साथ मोज़े क्यों मिल रहे हैं?",
+   "text": "Burger ke saath *moze* kyun mil rahe hain?",
+   "visual": {
+    "type": "hook",
+    "kicker": "Ek brand story",
+    "icon": "food"
+   }
+  },
+  {
+   "theme": "light",
+   "say": "McDonald's India, अपने limited Santa Socks वापस लाया है।",
+   "text": "McDonald's India, apne limited *Santa* *Socks* wapas laaya hai.",
+   "visual": {
+    "type": "stack",
+    "title": "December 2026",
+    "items": [
+     {
+      "icon": "food",
+      "title": "Festive Merry Meal",
+      "sub": "22 December se",
+      "on": 2
+     },
+     {
+      "icon": "star",
+      "title": "Santa Socks",
+      "sub": "Limited edition, phir se",
+      "on": 5
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "असली बात... burger साल भर मिलता है, ये मोज़े नहीं।",
+   "text": "Asli baat... burger *saal* *bhar* milta hai, ye moze *nahi.*",
+   "visual": {
+    "type": "stack",
+    "items": [
+     {
+      "icon": "food",
+      "title": "Burger",
+      "sub": "Saal bhar milta hai",
+      "on": 2
+     },
+     {
+      "icon": "star",
+      "title": "Santa Socks",
+      "sub": "Sirf festive time",
+      "on": 8
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "सबक ये है... एक चीज़ ऐसी रखो, जो हर साल लौटे।",
+   "text": "Sabak ye hai... ek cheez aisi rakho, jo har saal *laute.*",
+   "visual": {
+    "type": "stack",
+    "items": [
+     {
+      "icon": "clock",
+      "title": "Thode time ke liye",
+      "sub": "Hamesha nahi milti",
+      "on": 5
+     },
+     {
+      "icon": "shield",
+      "title": "Har saal wapas",
+      "sub": "Wahi season, wahi naam",
+      "on": 10
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "अब सोचो, आपकी bakery का plum cake, सिर्फ़ December में।",
+   "text": "Ab socho, aapki bakery ka *plum* *cake,* sirf December mein.",
+   "visual": {
+    "type": "browser",
+    "url": "yourbakery.example",
+    "headline": "December Plum Cake",
+    "rows": [
+     {
+      "title": "Sirf December mein",
+      "sub": "Thoda sa stock",
+      "on": 8
+     }
+    ],
+    "toast": "Is saal bhi aa gaya"
+   }
+  },
+  {
+   "theme": "light",
+   "say": "हर साल वही नाम, और वही महीना।",
+   "text": "Har saal wahi *naam,* aur wahi *mahina.*",
+   "visual": {
+    "type": "phone",
+    "hook": "Plum cake wapas aa gaya",
+    "marks": [
+     {
+      "label": "Wahi naam",
+      "on": 3
+     },
+     {
+      "label": "Wahi mahina",
+      "on": 6
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "फिर customer खुद पूछ सकता है, इस बार कब आएगा?",
+   "text": "Phir customer *khud* pooch sakta hai, is baar *kab* aayega?",
+   "visual": {
+    "type": "chat",
+    "title": "Aapki Bakery",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Plum cake is baar kab aayega?",
+      "on": 5
+     },
+     {
+      "from": "us",
+      "text": "1 December se. Aapka naam likh loon?",
+      "on": 8
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "December निकल रहा है? तो Sankranti से शुरू करो।",
+   "text": "December nikal raha hai? Toh *Sankranti* se shuru karo.",
+   "visual": {
+    "type": "search",
+    "query": "agla season",
+    "results": [
+     {
+      "title": "Makar Sankranti",
+      "sub": "Jaise: til gud ka box"
+     },
+     {
+      "title": "Agle saal",
+      "sub": "Wahi cheez wapas lao"
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "अपनी दुकान की seasonal चीज़ चाहिए? Comment करो सीज़न।",
+   "text": "Apni dukaan ki seasonal cheez chahiye? Comment karo *SEASON.*",
+   "visual": {
+    "type": "cta",
+    "word": "SEASON",
+    "note": "Dukaan ka type bhi likho"
+   }
+  },
+  {
+   "theme": "dark",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

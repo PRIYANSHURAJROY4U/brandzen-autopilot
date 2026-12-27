@@ -148,22 +148,6 @@
       "creator": "JMT 35",
       "licence": "Pexels License",
       "sourceUrl": "https://www.pexels.com/video/close-up-of-match-strike-and-flame-in-slow-motion-29569586/"
-    },
-    {
-      "id": "plate-shatter",
-      "action": "A speckled plate drops in, breaks in slow motion and its last piece tips over.",
-      "sound": "plate smashing",
-      "soundOriginal": false,
-      "ideaHinglish": "Tootne mein ek second. Banane mein kitna time?",
-      "ideaEn": "It broke in a second. How long did it take to build?",
-      "fits": [
-        "trust",
-        "reputation"
-      ],
-      "seconds": 6.3,
-      "creator": "Mixkit",
-      "licence": "Mixkit Stock Video Free License",
-      "sourceUrl": "https://mixkit.co/free-stock-video/pottery-plate-shattering-in-slow-motion-101356/"
     }
   ]
 }

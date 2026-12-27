@@ -4,7 +4,7 @@ Daily Instagram posts for [@brandzen4u](https://www.instagram.com/brandzen4u/), 
 
 | Time (India) | Workflow | What it does |
 |---|---|---|
-| 6:00 PM | `make` | Claude Code scouts marketing trends (last 10 days), writes and renders today's post (Mon/Wed/Fri reel, Tue/Thu/Sat carousel, Sun question), a reviewer agent checks it, and it is queued. Media is served on GitHub Pages. Telegram gets a preview. |
+| 6:00 PM | `make` | Claude Code scouts marketing trends (last 10 days), writes and renders today's post (a reel every day), a reviewer agent checks it, and it is queued. Media is served on GitHub Pages. Telegram gets a preview. |
 | 8:00 PM | `publish` | Posts the queued post through the Instagram API if the reviewer passed it. Telegram gets the link. |
 | any time | `hold` | Stops (or releases) a queued post. Run it from the GitHub app. |
 | 1st and 15th | `refresh-token` | Keeps the 60-day Instagram token alive. |

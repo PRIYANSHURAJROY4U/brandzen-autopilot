@@ -1,6 +1,6 @@
 ---
 name: brandzen-daily
-description: Make today's BrandZen (@brandzen4u) Instagram post (mostly reels, in a style that fits the topic; carousel on Thursday) from a trending angle, have it reviewed, and queue it for the 8 PM publish. Used by the GitHub Actions "make" workflow.
+description: Make today's BrandZen (@brandzen4u) Instagram post (a reel every day, in a style that fits the topic) from a trending angle, have it reviewed, and queue it for the 8 PM publish. Used by the GitHub Actions "make" workflow.
 ---
 
 # BrandZen daily post (cloud): make, review, queue

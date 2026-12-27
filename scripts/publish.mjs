@@ -3,7 +3,7 @@
 // Env: IG_ACCESS_TOKEN (long-lived Instagram user token), optional IG_API_VERSION, PAGES_BASE.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, pickDate, readPost, writePost, mediaUrls, updateLog, output } from "./lib.mjs";
+import { ROOT, pickDate, readPost, writePost, mediaUrls, readHookClip, updateLog, output } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
@@ -105,8 +105,9 @@ try {
 
   // 4. Containers.
   let creation;
+  const coverMs = post.coverMs ?? readHookClip(date)?.coverMs;
   if (post.type === "reel") {
-    creation = (await api("POST", `${uid}/media`, { media_type: "REELS", video_url: urls[0], caption: post.caption, share_to_feed: "true", ...(post.coverMs ? { thumb_offset: String(post.coverMs) } : {}) })).id;
+    creation = (await api("POST", `${uid}/media`, { media_type: "REELS", video_url: urls[0], caption: post.caption, share_to_feed: "true", ...(coverMs ? { thumb_offset: String(coverMs) } : {}) })).id;
     await waitReady(creation, "Reel");
   } else if (urls.length === 1) {
     creation = (await api("POST", `${uid}/media`, { image_url: urls[0], caption: post.caption })).id;

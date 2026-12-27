@@ -1,0 +1,169 @@
+{
+  "about": "Raw footage clips that open BrandZen reels, approved by the owner. A copy of the approved entries in claude-hq video-studio/hooks/hooks.json. The videos are <id>.mp4 on the hook-clips branch of this repo; the make workflow downloads them to hook-clips/. How to use and add clips: docs/hook-clips.md. Which clips were used is read from brand/queue/<date>/hook-clip.json, so nothing is marked here.",
+  "hooks": [
+    {
+      "id": "egg-crack",
+      "action": "A wooden spoon taps a brown egg again and again. The first small cracks appear.",
+      "sound": "spoon taps on the egg",
+      "soundOriginal": false,
+      "ideaHinglish": "Itni chhoti chot. Kab tootega?",
+      "ideaEn": "Just small taps. When does it break?",
+      "fits": [
+        "small repeated mistakes",
+        "trust",
+        "customer patience"
+      ],
+      "seconds": 6.5,
+      "creator": "ROMAN ODINTSOV",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/video-of-a-cracking-egg-7037677/"
+    },
+    {
+      "id": "water-balloon-burst",
+      "action": "A dark water-filled balloon hangs, a needle comes in, it bursts and the water drops away.",
+      "sound": "rubber stretch, pop and splash",
+      "soundOriginal": false,
+      "ideaHinglish": "Bahar se sab theek tha. Andar kya bhara tha?",
+      "ideaEn": "What was it holding in all this time?",
+      "fits": [
+        "hidden problems",
+        "customer complaints"
+      ],
+      "seconds": 5,
+      "creator": "cottonbro studio",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/a-person-popping-a-balloon-with-water-9667863/"
+    },
+    {
+      "id": "jenga-on-fire",
+      "action": "A Jenga tower stands in strong flames that slowly die down. It never falls.",
+      "sound": "crackling fire",
+      "soundOriginal": false,
+      "ideaHinglish": "Aag lagi hai, phir bhi khada hai. Kab tak?",
+      "ideaEn": "It's on fire and still standing. For how long?",
+      "fits": [
+        "business under pressure",
+        "ad spend"
+      ],
+      "seconds": 6.5,
+      "creator": "Engin Akyurt",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/burning-jenga-blocks-6829953/"
+    },
+    {
+      "id": "domino-chain",
+      "action": "The picture follows a wave of falling dominoes to the right and back until nearly all are down.",
+      "sound": "dominoes clicking",
+      "soundOriginal": false,
+      "ideaHinglish": "Sab gir gaye. Shuru kisne kiya?",
+      "ideaEn": "They all fell. Which one started it?",
+      "fits": [
+        "one small mistake",
+        "explainers"
+      ],
+      "seconds": 6.3,
+      "creator": "arvizum",
+      "licence": "Mixkit Stock Video Free License",
+      "sourceUrl": "https://mixkit.co/free-stock-video/domino-effect-5246/"
+    },
+    {
+      "id": "cracked-phone",
+      "action": "The camera drifts back over a badly cracked phone screen. No logo shows.",
+      "sound": "glass cracking",
+      "soundOriginal": false,
+      "ideaHinglish": "Ek baar gira. Asli nuksaan kitne ka hua?",
+      "ideaEn": "What did this one drop really cost?",
+      "fits": [
+        "hirait",
+        "repairs",
+        "data backup"
+      ],
+      "seconds": 6,
+      "creator": "Tima Miroshnichenko",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/close-up-view-of-a-broken-iphone-6754827/"
+    },
+    {
+      "id": "ice-cream-melt",
+      "action": "Chocolate slides off a melting ice cream bar until long drips fall.",
+      "sound": "wet dripping",
+      "soundOriginal": false,
+      "ideaHinglish": "Sab dekh rahe the. Kisi ne kuch kiya kyun nahi?",
+      "ideaEn": "Everyone saw it melting. Why did nobody move?",
+      "fits": [
+        "slow replies",
+        "restaurants",
+        "limited-time offers"
+      ],
+      "seconds": 6.5,
+      "creator": "Dan Cristian Pădureț",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/time-lapse-of-a-melting-ice-cream-9808555/"
+    },
+    {
+      "id": "cat-at-glass",
+      "action": "A white cat keeps its face in a crystal glass on a dinner table.",
+      "sound": "cat lapping",
+      "soundOriginal": false,
+      "ideaHinglish": "Aap abhi tak is billi ko kyun dekh rahe ho?",
+      "ideaEn": "Why are you still watching this cat?",
+      "fits": [
+        "attention",
+        "content marketing"
+      ],
+      "seconds": 6,
+      "creator": "cottonbro studio",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/a-cat-licking-the-crystal-glass-on-top-of-the-table-6869665/"
+    },
+    {
+      "id": "coin-spin",
+      "action": "A spinning coin leans lower and lower. Ends before it lies flat.",
+      "sound": "coin spinning and wobbling",
+      "soundOriginal": false,
+      "ideaHinglish": "Heads ya tails? Business ke faisle bhi aise hi?",
+      "ideaEn": "Heads or tails: is this how you pick your next move?",
+      "fits": [
+        "decisions",
+        "guesswork versus data"
+      ],
+      "seconds": 6.5,
+      "creator": "Coverr",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/spinning-coin-853779/"
+    },
+    {
+      "id": "match-strike",
+      "action": "A match is struck, flares into a big flame with smoke and settles to a small flame.",
+      "sound": "match strike, flare and fire",
+      "soundOriginal": false,
+      "ideaHinglish": "Shuruaat itni chhoti hoti hai. Roki nahi toh?",
+      "ideaEn": "It starts this small. What happens if nobody stops it?",
+      "fits": [
+        "bad reviews",
+        "rumours",
+        "explainers"
+      ],
+      "seconds": 5.5,
+      "creator": "JMT 35",
+      "licence": "Pexels License",
+      "sourceUrl": "https://www.pexels.com/video/close-up-of-match-strike-and-flame-in-slow-motion-29569586/"
+    },
+    {
+      "id": "plate-shatter",
+      "action": "A speckled plate drops in, breaks in slow motion and its last piece tips over.",
+      "sound": "plate smashing",
+      "soundOriginal": false,
+      "ideaHinglish": "Tootne mein ek second. Banane mein kitna time?",
+      "ideaEn": "It broke in a second. How long did it take to build?",
+      "fits": [
+        "trust",
+        "reputation"
+      ],
+      "seconds": 6.3,
+      "creator": "Mixkit",
+      "licence": "Mixkit Stock Video Free License",
+      "sourceUrl": "https://mixkit.co/free-stock-video/pottery-plate-shattering-in-slow-motion-101356/"
+    }
+  ]
+}

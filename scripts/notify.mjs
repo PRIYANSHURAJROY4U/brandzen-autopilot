@@ -4,7 +4,7 @@
 // Env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Without them it only prints.
 import fs from "node:fs";
 import path from "node:path";
-import { QUEUE, pickDate, readPost, pagesBase } from "./lib.mjs";
+import { QUEUE, freeHookClips, pickDate, readHookClip, readPost, pagesBase } from "./lib.mjs";
 
 let [text, photo] = process.argv.slice(2);
 if (text === "--made") {
@@ -17,6 +17,11 @@ if (text === "--made") {
     text = `BrandZen ${post.type} ready for 8 PM: "${post.hook}" (review ${post.review?.score}/10)\nPreview: ${pagesBase()}/q/${date}/\nReply "hold" to stop it, or "post" to post it now.`;
   else if (post.status === "awaiting-approval") text = `BrandZen ${post.type} waiting for your OK: "${post.hook}"\nPreview: ${pagesBase()}/q/${date}/\nReply "post" to post it now.`;
   else text = `BrandZen ${date} is ${post.status}: "${post.hook}"${post.review?.notes ? `\nReviewer: ${post.review.notes}` : ""}${run}`;
+  if (post?.type === "reel") {
+    const clip = readHookClip(date);
+    const left = freeHookClips(date).filter((h) => h.id !== clip?.id).length;
+    text += `\n${clip ? `Opens on hook clip: ${clip.id}` : `No hook clip${post.hookClipNote ? `: ${post.hookClipNote}` : ""}`}. Unused clips left: ${left}.`;
+  }
 }
 console.log(text);
 const bot = process.env.TELEGRAM_BOT_TOKEN?.trim();

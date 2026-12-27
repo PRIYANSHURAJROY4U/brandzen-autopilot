@@ -14,6 +14,19 @@ export const postPath = (date) => path.join(QUEUE, date, "post.json");
 export const readPost = (date) => (fs.existsSync(postPath(date)) ? JSON.parse(fs.readFileSync(postPath(date), "utf8")) : null);
 export const writePost = (date, post) => fs.writeFileSync(postPath(date), JSON.stringify(post, null, 2) + "\n");
 
+// Hook clips (docs/hook-clips.md). A clip counts as used once a post opened on it, unless that post was held.
+export const readHookClip = (date) => {
+  const f = path.join(QUEUE, date, "hook-clip.json");
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+};
+// Approved clips that are downloaded and that no post other than `date` has used.
+export const freeHookClips = (date) => {
+  const { hooks } = JSON.parse(fs.readFileSync(path.join(ROOT, "brand", "hooks.json"), "utf8"));
+  const others = fs.existsSync(QUEUE) ? fs.readdirSync(QUEUE).filter((d) => d !== date && readPost(d) && readPost(d).status !== "held") : [];
+  const used = new Set(others.map((d) => readHookClip(d)?.id));
+  return hooks.filter((h) => !used.has(h.id) && fs.existsSync(path.join(ROOT, "hook-clips", `${h.id}.mp4`)));
+};
+
 // Public base URL of the GitHub Pages site that serves the media.
 export const pagesBase = () => {
   if (process.env.PAGES_BASE) return process.env.PAGES_BASE.replace(/\/$/, "");

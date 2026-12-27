@@ -27,6 +27,7 @@ Each workflow skips quietly while its secret is missing.
 ## Layout
 
 - `brand/`: config (rotation, pillars, hashtags), `log.md`, carousel generator, logo, `queue/<date>/` (post.json, caption, spec; media is not committed)
+- `brand/hooks.json`: approved raw footage clips that open the reels; the videos are on the `hook-clips` branch (docs/hook-clips.md)
 - `engine/`: Remotion explainer-reel engine with the BrandZen brand kit
 - `.claude/`: the trend-scout and reviewer agents and the daily skill
 - `scripts/`: publish (Instagram API), notify (Telegram), stage-media (Pages), hold, refresh-token

@@ -47,6 +47,14 @@ jobs:
           case "$S" in none|rebuild) echo "on=true" >> "$GITHUB_OUTPUT";; *) echo "::notice::$DATE already has a post ($S), nothing to make";; esac
       - uses: ./.github/actions/setup
         if: steps.todo.outputs.on
+      - name: Get the hook clips
+        if: steps.todo.outputs.on
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: hook-clips
+          path: hook-clips
+          persist-credentials: false
       - name: Make, review, queue (Claude Code)
         if: steps.todo.outputs.on
         timeout-minutes: 75

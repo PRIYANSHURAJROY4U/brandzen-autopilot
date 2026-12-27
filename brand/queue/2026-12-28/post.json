@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-28",
+  "type": "reel",
+  "topic": "Fake 'only 2 left' lines: a customer who sees the same line a week later stops believing the next real offer; write only the true stock",
+  "hook": "Har jhoothe 'last piece' se, bharosa thoda tootta hai.",
+  "commentWord": "SACH",
+  "pillar": "Marketing fundamentals and psychology",
+  "why_now": "New Year offers are going out this week; amended e-commerce rules start 1 January 2027 and bring the 2023 dark pattern guidelines (which list false urgency) into focus for e-commerce companies.",
+  "sources": [
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=1983994",
+    "https://en.vikaspedia.in/viewcontent/social-welfare/social-awareness/consumer-education/the-guidelines-for-prevention-and-regulation-of-dark-patterns-2023",
+    "https://www.freepressjournal.in/business/online-shopping-rules-tighten-from-january-1-heres-what-sellers-can-no-longer-hide"
+  ],
+  "files": [
+    "upload.mp4"
+  ],
+  "caption": "Har jhoothe 'last piece' se, bharosa thoda tootta hai.\n\n\"Sirf 2 bache hain\" likha, aur agle hafte wahi line phir bheji?\nCustomer yaad rakhta hai, aur agli sachchi offer par bhi shak kar sakta hai.\nSeekh: number wahi likho jo sach mein hai. Stock bhara hai toh jaldi wali line hata do.\nJhoothi urgency India ki dark pattern guidelines (2023) mein bhi listed hai.\n(Reel ki chat ek example hai.)\n\nSachchi offer line chahiye? Comment karo SACH.\nSave this. Share with a founder friend.\n\nfake urgency, last piece offer, customer trust, dark patterns India, small business sales message Hindi\n\n#BrandZen #CustomerTrust #SmallBusinessIndia #MarketingPsychology #D2CIndia",
+  "voice": "Viraj",
+  "style": "chatstory",
+  "hookClip": "egg-crack",
+  "status": "ready",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Passed first review. Optional only: hook words fade in over the chat; 'Har jhoothe' spacing is tight; the 7-day gap has no divider in the chat. Reviewer could not check audio, duration or source links (duration measured while making: 44.9 s)."
+  }
+}

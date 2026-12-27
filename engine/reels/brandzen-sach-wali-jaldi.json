@@ -1,0 +1,106 @@
+{
+ "brand": "brandzen",
+ "format": "chatstory",
+ "contacts": {
+  "c": { "name": "Pooja (Customer)", "sub": "online", "color": "#5b4b8a" }
+ },
+ "start": "c",
+ "clock": "11:00 AM",
+ "beats": [
+  {
+   "kind": "hook",
+   "say": "हर झूठे last piece से, भरोसा थोड़ा टूटता है।",
+   "text": "Har jhoothe *last* *piece* se, bharosa thoda tootta hai.",
+   "events": [
+    { "type": "msg", "from": "me", "text": "Jaldi karo! Sirf 2 piece bache hain", "time": "11:00 AM", "delay": 0.05 }
+   ]
+  },
+  {
+   "say": "Pooja ने पढ़ा, और उसी दिन कुर्ता ले लिया।",
+   "text": "Pooja ne padha, aur usi din kurta le liya.",
+   "events": [
+    { "type": "read", "on": 1 },
+    { "type": "msg", "from": "them", "text": "Ek mera! Aaj hi le jaaungi", "time": "11:02 AM", "on": 4 }
+   ]
+  },
+  {
+   "say": "सात दिन बाद, आपने वही message फिर भेजा।",
+   "text": "Saat din baad, aapne *wahi* message phir bheja.",
+   "events": [
+    { "type": "jump", "from": "11:02 AM", "to": "11:00 AM", "label": "7 din baad", "delay": 0 },
+    { "type": "msg", "from": "me", "text": "Jaldi karo! Sirf 2 piece bache hain", "time": "11:00 AM", "on": 5 }
+   ]
+  },
+  {
+   "say": "Pooja ने पूछा, पिछले हफ़्ते भी दो ही थे?",
+   "text": "Pooja ne poocha, pichhle hafte bhi *do hi* the?",
+   "events": [
+    { "type": "read", "on": 0 },
+    { "type": "msg", "from": "them", "text": "Pichhle hafte bhi 2 hi bache the na?", "time": "11:03 AM", "on": 3 },
+    { "type": "pulse", "index": 0, "on": 7 }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "अब आपके पास कोई अच्छा जवाब नहीं।",
+   "text": "Ab aapke paas koi accha jawab nahi.",
+   "events": [
+    { "type": "compose", "text": "Woh... actually...", "on": 2 },
+    { "type": "stamp", "text": "SHAK HO GAYA", "tone": "bad", "on": 5 }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "अगली बार सच में last दिन होगा, तब भी शक होगा।",
+   "text": "Agli baar sach mein last din hoga, tab bhi *shak* hoga.",
+   "events": [
+    { "type": "compose", "text": "", "on": 0 },
+    { "type": "jump", "from": "11:03 AM", "to": "5:00 PM", "label": "Agli sale", "delay": 0 },
+    { "type": "msg", "from": "me", "text": "Aaj offer ka sach mein last din hai", "time": "5:00 PM", "on": 3 },
+    { "type": "read", "on": 7 }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "झूठी जल्दी से order मिल सकता है, भरोसा नहीं।",
+   "text": "Jhoothi jaldi se order mil sakta hai, *bharosa* nahi.",
+   "events": []
+  },
+  {
+   "say": "इसलिए number वही लिखो, जो shelf पर सच में है।",
+   "text": "Isliye number wahi likho, jo shelf par *sach* mein hai.",
+   "events": [
+    { "type": "tip", "label": "✓", "title": "Jitna hai, utna likho", "on": 0 },
+    { "type": "msg", "from": "me", "text": "Size M mein 2 piece hain. Baaki sizes full stock.", "time": "5:02 PM", "on": 3 }
+   ]
+  },
+  {
+   "say": "Stock भरा है? तो जल्दी वाली line हटा दो।",
+   "text": "Stock bhara hai? Toh jaldi wali line *hata do.*",
+   "events": [
+    { "type": "compose", "text": "Jaldi karo!", "on": 0 },
+    { "type": "compose", "text": "", "on": 6 }
+   ]
+  },
+  {
+   "say": "झूठी urgency, सरकार की dark pattern guidelines में भी है।",
+   "text": "Jhoothi urgency, sarkar ki *dark pattern* guidelines mein bhi hai.",
+   "events": [
+    { "type": "tip", "label": "!", "title": "Dark pattern: fake urgency", "on": 0 }
+   ]
+  },
+  {
+   "kind": "cta",
+   "say": "सच्ची offer line चाहिए? Comment करो सच।",
+   "text": "Sacchi offer line chahiye? Comment karo *SACH.*",
+   "word": "SACH",
+   "note": "Hum line likh denge"
+  },
+  { "kind": "end" }
+ ],
+ "sources": [
+  "https://pib.gov.in/PressReleasePage.aspx?PRID=1983994",
+  "https://en.vikaspedia.in/viewcontent/social-welfare/social-awareness/consumer-education/the-guidelines-for-prevention-and-regulation-of-dark-patterns-2023"
+ ],
+ "facts": "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (30 Nov 2023) list false urgency (falsely stating or implying urgency or scarcity) and apply to platforms, advertisers and sellers. The Pooja chat is an imagined example."
+}

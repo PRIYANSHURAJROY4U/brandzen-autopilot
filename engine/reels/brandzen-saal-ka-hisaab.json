@@ -1,0 +1,208 @@
+{
+ "brand": "brandzen",
+ "format": "chatstory",
+ "contacts": {
+  "f": {
+   "name": "Amit (Dost)",
+   "sub": "online",
+   "color": "#1f8a5b"
+  },
+  "c": {
+   "name": "Neha (Customer)",
+   "sub": "online",
+   "color": "#5b4b8a"
+  }
+ },
+ "start": "f",
+ "clock": "11:10 AM",
+ "beats": [
+  {
+   "say": "Cat food पर पाँच लाख? Zepto ने बताया।",
+   "text": "Cat food par *paanch lakh?* Zepto ne bataya.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "card": {
+      "title": "Cat food: Rs 5.43 lakh",
+      "sub": "Ek customer, Zepto year recap",
+      "button": "Saal ka recap"
+     },
+     "time": "11:10 AM",
+     "delay": 0.05
+    }
+   ],
+   "kind": "hook"
+  },
+  {
+   "say": "Zepto ने साल भर के किस्से सुनाए हैं।",
+   "text": "Zepto ne saal bhar ke *kisse* sunaye hain.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Zepto ne saal bhar ke kisse share kiye hain",
+     "time": "11:11 AM",
+     "on": 0
+    }
+   ]
+  },
+  {
+   "say": "ऐसे किस्से लोग मज़े से पढ़ते हैं। क्यों?",
+   "text": "Aise kisse log *maze se* padhte hain. Kyun?",
+   "events": [
+    {
+     "type": "msg",
+     "from": "me",
+     "text": "Log yeh itne maze se kyun padhte hain?",
+     "time": "11:12 AM",
+     "on": 3
+    }
+   ]
+  },
+  {
+   "say": "क्योंकि इनमें कहानी customer की अपनी है।",
+   "text": "Kyunki inmein kahani customer ki *apni* hai.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Kyunki kahani customer ki apni hai",
+     "time": "11:12 AM",
+     "on": 2
+    }
+   ]
+  },
+  {
+   "say": "अब सोचो, आपकी bakery की bill book।",
+   "text": "Ab socho, aapki bakery ki *bill book.*",
+   "events": [
+    {
+     "type": "switch",
+     "to": "c",
+     "on": 0
+    },
+    {
+     "type": "jump",
+     "from": "11:12 AM",
+     "to": "6:00 PM",
+     "label": "Aapki bakery",
+     "on": 0
+    },
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Bhaiya, ek pineapple cake pack kar dena",
+     "time": "6:00 PM",
+     "on": 4
+    }
+   ]
+  },
+  {
+   "say": "उसमें लिखा है, Neha ने साल भर क्या लिया।",
+   "text": "Usmein likha hai, Neha ne saal bhar *kya liya.*",
+   "events": [
+    {
+     "type": "compose",
+     "text": "Neha: pineapple cake",
+     "on": 3
+    },
+    {
+     "type": "tip",
+     "label": "1",
+     "title": "Bill book kholo",
+     "on": 0
+    }
+   ]
+  },
+  {
+   "say": "बस एक मीठी बात भेजो, साथ में thank you।",
+   "text": "Bas ek meethi baat bhejo, saath mein *thank you.*",
+   "events": [
+    {
+     "type": "compose",
+     "text": "",
+     "on": 0
+    },
+    {
+     "type": "tip",
+     "label": "2",
+     "title": "Ek baat, ek thank you",
+     "on": 0
+    },
+    {
+     "type": "msg",
+     "from": "me",
+     "text": "Neha ji, is saal aapka favourite raha pineapple cake. Thank you!",
+     "time": "6:00 PM",
+     "on": 2
+    }
+   ]
+  },
+  {
+   "say": "कोई sale नहीं, कोई discount नहीं।",
+   "text": "Koi sale nahi, koi *discount* nahi.",
+   "events": [
+    {
+     "type": "read",
+     "on": 0
+    },
+    {
+     "type": "typing",
+     "on": 3
+    }
+   ]
+  },
+  {
+   "say": "जवाब आए, तो order की बात भी बन सकती है।",
+   "text": "Jawab aaye, toh order ki baat bhi *ban sakti* hai.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Haha, sach mein! 31 ko bhi ek chahiye, milega?",
+     "time": "6:04 PM",
+     "on": 0
+    },
+    {
+     "type": "stamp",
+     "text": "REPLY AAYA",
+     "tone": "good",
+     "on": 7
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "say": "ध्यान रहे, हर customer को सिर्फ़ उसकी अपनी बात।",
+   "text": "Dhyan rahe, har customer ko sirf uski *apni* baat.",
+   "events": [
+    {
+     "type": "tip",
+     "label": "!",
+     "title": "Private mein, sirf unhe",
+     "on": 0
+    },
+    {
+     "type": "pulse",
+     "index": 1,
+     "on": 4
+    }
+   ]
+  },
+  {
+   "say": "Message के words चाहिए? Comment करो साल।",
+   "text": "Message ke words chahiye? Comment karo *SAAL.*",
+   "kind": "cta",
+   "word": "SAAL",
+   "note": "Hum message likh denge"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "sources": [
+  "https://www.afaqs.com/news/mktg/rs-543-lakh-on-cat-food-to-1779-diet-cokes-zepto-spills-indias-shopping-secrets-12953449"
+ ],
+ "facts": "afaqs 27 Dec 2026: Zepto's year recap 'Zepto Unpacked 2026' says one customer spent Rs 5.43 lakh on cat food. The customer is not named in the reel. The bakery chat with Neha is an imagined example ('Ab socho')."
+}

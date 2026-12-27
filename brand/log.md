@@ -32,3 +32,4 @@
 | 2026-12-24 | carousel | Google says open. Your shutter says closed. | HOURS | posted | https://www.instagram.com/p/DhVbNFwj4f3/ |
 | 2026-12-25 | reel | Offer bheja, customer ne dekhkar chhod diya. | KHOJ | posted | https://www.instagram.com/reel/DhX__Q3JdXS/ |
 | 2026-12-26 | reel | Burger ke saath moze kyun mil rahe hain? | SEASON | posted | https://www.instagram.com/reel/DhakuTsBx8L/ |
+| 2026-12-27 | reel | Cat food par paanch lakh? Zepto ne bataya. | SAAL | ready | |

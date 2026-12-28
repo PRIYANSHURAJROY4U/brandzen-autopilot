@@ -18,10 +18,13 @@
   "voice": "Viraj",
   "style": "chatstory",
   "hookClip": "egg-crack",
-  "status": "ready",
+  "status": "posted",
   "review": {
     "verdict": "PASS",
     "score": 8,
     "notes": "Passed first review. Optional only: hook words fade in over the chat; 'Har jhoothe' spacing is tight; the 7-day gap has no divider in the chat. Reviewer could not check audio, duration or source links (duration measured while making: 44.9 s)."
-  }
+  },
+  "link": "https://www.instagram.com/reel/DhfuVQqhBDI/",
+  "mediaId": "18495655522114200",
+  "postedAt": "2026-12-28T14:32:41.648Z"
 }

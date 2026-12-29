@@ -7,7 +7,7 @@
 - Simple Hinglish as people speak. Specific and usable without hiring anyone. One idea per scene, 5 to 12 words.
 - End: a one-line truth, then `cta` with one short comment word that fits the topic. Do not repeat a word used in the last 5 reels.
 - In `say`, write English words the voice misreads in Devanagari as they sound: ads → ऐड्स, ad → ऐड, Ads Manager → ऐड्स मैनेजर, reels → रील्स. Keep English spelling in `text`.
-- The voice is recorded in one take (engine/scripts/one-take.mjs), so write `say` lines that flow into each other like one person talking; commas and question marks shape the delivery. Full stops (। or .) are kept, so the voice pauses between sentences. Voice is calm, slightly slow and clear (rate -5%, stability 0.5, style 0.15 in brand.json; owner, 2026-12-20): never speed it up or push the style, it sounds robotic. Use "..." after a word like "Socho..." or "Matlab..." for a natural pause.
+- The voice is recorded in one take (engine/scripts/one-take.mjs), so write `say` lines that flow into each other like one person talking; commas and question marks shape the delivery. Full stops (। or .) are kept, so the voice pauses between sentences. Voice is calm, slightly slow and clear (rate -5%, stability 0.5, style 0.15 in brand.json; owner, 2026-12-20): never speed it up or push the style, it sounds robotic. Do not use "..." in `say`: it makes dead air, and the voice checker flags it (owner, 2026-12-29). For a pause, end the thought with a comma or a full stop where a person would breathe.
 - In `say`, write the comment word in Devanagari as it should sound (FIT → फ़िट), or the voice may misread it ("fight"). Keep it in English capitals in `text` and the `cta` visual.
 - No invented numbers, results, prices, reviews or statistics. Mock-ups use made-up placeholder names ("your.project"), never a real business. No fake follower counts. Health topics: no medical claims.
 - Do not copy wording from other creators.
@@ -16,7 +16,7 @@
 
 `{ "theme": "dark"|"light", "say": "...", "text": "...", "visual": {...} }`
 
-- `say`: what the voice speaks. Hindi words in Devanagari, English words in English letters, numbers spelled out (छह). `text`: the same line in Roman Hinglish for the captions. **Same number of words, one to one.** Put `*` around the one or two words to highlight, each word separately, punctuation inside (`*area,*`).
+- `say`: what the voice speaks. Hindi words in Devanagari, and English words too, written as they sound (wish → विश, festival → फ़ेस्टिवल; mixed scripts make the voice switch accent), numbers spelled out (छह). `text`: the same line in Roman Hinglish for the captions. **Same number of words, one to one.** Put `*` around the one or two words to highlight, each word separately, punctuation inside (`*area,*`).
 - Alternate dark and light. Two in a row at most, except at the end. `hook`, `cta`, `end` are dark.
 - Top level: `brand`, `topic`, `tint` (bright accent for the industry, e.g. `#f2c14e` gold, `#ff9a4d` orange, `#ff7fa3` pink, `#7db3ff` blue, `#5fd0c5` teal). Leave out `voice` and `rate`: the brand default (ElevenLabs soft male, in brand.json `voiceover`) is used. If the render prints VOICE FALLBACK, ElevenLabs failed (often out of credits); the reel used a free male voice instead, so say so in the notification.
 - List entries take `"on": n`, the word (counting from 0) at which they appear. Set it, so visuals land with the voice.

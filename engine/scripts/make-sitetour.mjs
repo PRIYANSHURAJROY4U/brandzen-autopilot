@@ -81,6 +81,7 @@ const speak = (voice, rate) => {
 };
 const strip = (t) => [...t.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}]/gu, "")];
 const voice = reel.voice ?? brand.voiceover?.voice ?? "hi-IN-SwaraNeural";
+fs.rmSync(path.join(tmp, "voice-fallback.txt"), { force: true });
 try {
   const rate = reel.rate ?? brand.voiceover?.rate ?? "+18%";
   if (reel.oneTake !== false && voice.startsWith("eleven:"))
@@ -91,6 +92,7 @@ try {
   if (!voice.startsWith("eleven:")) throw e;
   speak("hi-IN-MadhurNeural", "+18%");
   console.log("VOICE FALLBACK: ElevenLabs failed, used edge-tts hi-IN-MadhurNeural instead. Tell the user.");
+  fs.writeFileSync(path.join(tmp, "voice-fallback.txt"), "hi-IN-MadhurNeural");
 }
 
 // ---- timing ----
@@ -143,12 +145,18 @@ const vos = reel.beats.map((b, i) => [b.vo, beats[i].start]).filter(([v]) => v);
 const inputs = [bed, sfx, ...vos.map(([v]) => v + ".mp3")].flatMap((f) => ["-i", f]);
 const graph =
   vos.map(([, t], i) => `[${i + 2}:a]aresample=44100,adelay=${Math.round(t * 1000)}:all=1[v${i}]`).join(";") +
-  `;${vos.map((_, i) => `[v${i}]`).join("")}amix=inputs=${vos.length}:normalize=0,highpass=f=80,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=2,apad=whole_dur=${total},asplit[vo][key];` +
+  `;${vos.map((_, i) => `[v${i}]`).join("")}amix=inputs=${vos.length}:normalize=0,highpass=f=80,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=2,apad=whole_dur=${total},asplit=3[vo][key][stem];` +
   "[0:a]volume=0.45[m];[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[duck];[1:a]volume=0.55[fx];" +
   `[vo][duck][fx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100,apad=whole_dur=${total}[out]`;
 const audio = `music/${name}.wav`;
 fs.mkdirSync(path.join(root, "public/music"), { recursive: true });
-ff(...inputs, "-filter_complex", graph, "-map", "[out]", "-t", String(total), "-ac", "2", path.join(root, "public", audio));
+ff(...inputs, "-filter_complex", graph, "-map", "[out]", "-t", String(total), "-ac", "2", path.join(root, "public", audio),
+  "-map", "[stem]", "-t", String(total), "-ac", "1", path.join(tmp, "voice.wav"));
+// Voice-only track and word timings for the voice checker (engine/scripts/voice_check.py, owner 2026-12-29).
+fs.writeFileSync(path.join(tmp, "voice-meta.json"), JSON.stringify({
+  engine: fs.existsSync(path.join(tmp, "voice-fallback.txt")) ? "edge-tts hi-IN-MadhurNeural (fallback)" : vos.some(([v]) => path.basename(v).startsWith("take-")) ? "elevenlabs one take" : "line by line",
+  lines: vos.map(([v, start]) => ({ start, words: JSON.parse(fs.readFileSync(v + ".json", "utf8")) })),
+}));
 
 // ---- capture the website ----
 const withShot = beats.filter((b) => b.shotSpec);

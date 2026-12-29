@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-30",
+  "type": "reel",
+  "topic": "(not made)",
+  "hook": "(held before making: owner's call, 29 Dec)",
+  "commentWord": "",
+  "caption": "",
+  "files": [],
+  "status": "held",
+  "holdNote": "Owner asked on 29 Dec to hold the 30 Dec reel: ElevenLabs credits reset only at 11:50 PM IST that night, so the reel would use the robotic backup voice. With this file the 6 PM make run and the 8 PM publish run both skip 30 Dec. To make it later, delete this file and run the make workflow with date 2026-12-30."
+}

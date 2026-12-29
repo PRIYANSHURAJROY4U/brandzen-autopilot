@@ -17,10 +17,13 @@
   "voice": "hi-IN-MadhurNeural (fallback: ElevenLabs credits exhausted)",
   "style": "explainer",
   "hookClip": "cat-at-glass",
-  "status": "ready",
+  "status": "posted",
   "review": {
     "verdict": "PASS",
     "score": 7.5,
     "notes": "Reviewer could not open sources (checked separately by the maker) or hear audio. Voice is the edge-tts fallback (ElevenLabs credits exhausted): listen to the Marathi line 'Tilgul ghya, god god bola' before 8 PM. Dropped 'Lohri' from the caption after review."
-  }
+  },
+  "link": "https://www.instagram.com/reel/DhiTGUBo9mG/",
+  "mediaId": "18139003768813739",
+  "postedAt": "2026-12-29T14:32:23.630Z"
 }

@@ -1,0 +1,24 @@
+{
+ "brand": "brandzen",
+ "tint": "#f2c14e",
+ "topic": "Google's Gemini Christmas film is in Malayalam and built on Kerala's carol groups; a small shop can write festival wishes the way its own area speaks.",
+ "scenes": [
+  {"theme":"dark","say":"बिल्ली को पूरा देखा। और आपकी festival wish?","text":"Billi ko *poora* dekha. Aur aapki festival *wish?*",
+   "visual":{"type":"hook","kicker":"Ek festival story","icon":"chat"}},
+  {"theme":"light","say":"Same template वाली wish, कोई क्यों पढ़े?","text":"Same *template* wali wish, koi kyun padhe?",
+   "visual":{"type":"chat","title":"Aapki Dukaan","messages":[{"from":"us","text":"Merry Christmas to you and your family","on":1},{"from":"us","text":"Happy New Year to you and your family","on":4}]}},
+  {"theme":"dark","say":"Google ने Gemini की Christmas film, Malayalam में बनाई।","text":"Google ne Gemini ki Christmas film, *Malayalam* mein banayi.",
+   "visual":{"type":"stack","title":"Google Gemini","items":[{"icon":"play","title":"Christmas film","sub":"Smashing Christmas","on":4},{"icon":"globe","title":"Malayalam mein","sub":"Kerala ki bhasha","on":6}]}},
+  {"theme":"light","say":"Santa बने Babu Antony, साथ में Kerala की carol टोली।","text":"Santa bane *Babu* *Antony,* saath mein Kerala ki carol toli.",
+   "visual":{"type":"stack","items":[{"icon":"star","title":"Babu Antony","sub":"Santa ke role mein","on":2},{"icon":"home","title":"Carol toli","sub":"Mohalle wali","on":8}]}},
+  {"theme":"dark","say":"बर्फ़ वाला नहीं... अपने यहाँ वाला Christmas।","text":"Barf wala nahi... *apne* *yahan* wala Christmas.",
+   "visual":{"type":"versus","left":["Barf","Chimney"],"right":["Carol toli","Apni bhasha"]}},
+  {"theme":"light","say":"सबक ये है... wish अपने मोहल्ले जैसी लगे।","text":"Sabak ye hai... wish apne *mohalle* jaisi lage.",
+   "visual":{"type":"phone","hook":"Apne ilaake wali wish","marks":[{"label":"Apni bhasha","on":4},{"label":"Apni rasam","on":6}]}},
+  {"theme":"light","say":"Pune में हो? Sankranti पर लिखो, तिळगुळ घ्या, गोड गोड बोला।","text":"Pune mein ho? Sankranti par likho, *tilgul* *ghya,* god god bola.",
+   "visual":{"type":"chat","title":"Aapki Dukaan, Pune","messages":[{"from":"us","text":"Tilgul ghya, god god bola!","on":6},{"from":"them","text":"Tumhala pan shubhechha!","on":9}]}},
+  {"theme":"dark","say":"ऐसी wish चाहिए? Comment करो अपना।","text":"Aisi wish chahiye? Comment karo *APNA.*",
+   "visual":{"type":"cta","word":"APNA","note":"Apne shehar ka naam bhi likho"}},
+  {"theme":"dark","visual":{"type":"end"}}
+ ]
+}

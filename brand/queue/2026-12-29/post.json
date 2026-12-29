@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-29",
+  "type": "reel",
+  "topic": "Google's Gemini Christmas film is in Malayalam and built around Kerala's carol groups; a small shop can write festival wishes the way its own area speaks",
+  "hook": "Billi ko poora dekha. Aur aapki festival wish?",
+  "commentWord": "APNA",
+  "pillar": "Branding and brand stories (what big and Indian brands did, and the lesson for small owners)",
+  "why_now": "Google India's Malayalam Christmas film for Gemini came out this Christmas; Sankranti and Lohri are about two weeks away.",
+  "sources": [
+    "https://www.socialsamosa.com/topical-spot/christmas-campaigns-2026-beyond-snow-santa-12944788",
+    "https://www.afaqs.com/news/advertising/from-swiggy-to-google-gemini-how-brands-are-celebrating-christmas-2026-12943697"
+  ],
+  "files": [
+    "upload.mp4"
+  ],
+  "caption": "Billi ko poora dekha. Aur aapki festival wish? 🐱\n\nGoogle ne Gemini ki Christmas film Malayalam mein banayi.\nSanta bane actor Babu Antony, kahani mein Kerala ki carol toli.\nSabak: wish aisi likho jo apne mohalle jaisi lage.\nPune mein ho toh Sankranti par: \"Tilgul ghya, god god bola!\"\nApni bhasha, apni rasam. Template se alag.\n\nComment karo APNA, apne shehar ke naam ke saath. Free brand audit mein aapki wish par bhi baat karenge 👇\nSave this, Sankranti se pehle kaam aayega.\n\nfestival wishes for business | local marketing | Sankranti marketing idea | small business branding India\n\n#BrandZen #FestivalMarketing #LocalMarketing #SmallBusinessIndia #Branding #MarketingTips",
+  "voice": "hi-IN-MadhurNeural (fallback: ElevenLabs credits exhausted)",
+  "style": "explainer",
+  "hookClip": "cat-at-glass",
+  "status": "ready",
+  "review": {
+    "verdict": "PASS",
+    "score": 7.5,
+    "notes": "Reviewer could not open sources (checked separately by the maker) or hear audio. Voice is the edge-tts fallback (ElevenLabs credits exhausted): listen to the Marathi line 'Tilgul ghya, god god bola' before 8 PM. Dropped 'Lohri' from the caption after review."
+  }
+}

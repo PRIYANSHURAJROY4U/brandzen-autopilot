@@ -1,0 +1,96 @@
+{
+ "brand": "brandzen",
+ "format": "chatstory",
+ "contacts": {
+  "f": { "name": "Ravi (Dost)", "sub": "online", "color": "#1f8a5b" },
+  "c": { "name": "Priya (Naya customer)", "sub": "online", "color": "#5b4b8a" }
+ },
+ "start": "f",
+ "clock": "10:30 PM",
+ "beats": [
+  {
+   "kind": "hook",
+   "say": "आज की भीड़ भी, ऐसे ही पिघल जाएगी।",
+   "text": "Aaj ki *bheed* bhi, aise hi *pighal* jaayegi.",
+   "events": [
+    { "type": "msg", "from": "me", "text": "Aaj cafe full hai! Kitne naye chehre!", "time": "10:30 PM", "delay": 0.05 }
+   ]
+  },
+  {
+   "say": "दोस्त ने पूछा, इनमें से वापस कौन आएगा?",
+   "text": "Dost ne poocha, inmein se *wapas* kaun aayega?",
+   "events": [
+    { "type": "read", "on": 0 },
+    { "type": "msg", "from": "them", "text": "Badhiya! Inmein se wapas kaun aayega?", "time": "10:31 PM", "on": 3 }
+   ]
+  },
+  {
+   "say": "आप बोले, खाना अच्छा था, खुद आएँगे।",
+   "text": "Aap bole, khana accha tha, khud aayenge.",
+   "events": [
+    { "type": "msg", "from": "me", "text": "Khana accha tha, khud aayenge", "time": "10:32 PM", "on": 2 }
+   ]
+  },
+  {
+   "say": "पर उनके पास लौटने की कोई तारीख नहीं।",
+   "text": "Par unke paas lautne ki koi *taareekh* nahi.",
+   "events": [
+    { "type": "jump", "from": "10:32 PM", "to": "7:00 PM", "label": "January", "delay": 0 },
+    { "type": "stamp", "text": "TABLE KHAALI", "tone": "bad", "on": 5 }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "अब आज रात पर वापस चलो। Priya bill दे रही है।",
+   "text": "Ab aaj raat par wapas chalo. Priya *bill* de rahi hai.",
+   "events": [
+    { "type": "switch", "to": "c", "on": 0 },
+    { "type": "jump", "from": "7:00 PM", "to": "10:45 PM", "label": "Aaj raat", "on": 0 },
+    { "type": "msg", "from": "them", "text": "Bill ho gaya. Paneer tikka mast tha!", "time": "10:45 PM", "on": 5 }
+   ]
+  },
+  {
+   "say": "पहले पूछो, January में एक message भेजें?",
+   "text": "Pehle poocho, January mein ek message *bhejein?*",
+   "events": [
+    { "type": "msg", "from": "me", "text": "Thank you! January mein ek message bhejein?", "time": "10:46 PM", "on": 3 }
+   ]
+  },
+  {
+   "say": "हाँ बोले, तभी लौटने की एक पक्की वजह दो।",
+   "text": "Haan bole, tabhi lautne ki ek pakki *wajah* do.",
+   "events": [
+    { "type": "msg", "from": "them", "text": "Haan, bhej dijiye", "time": "10:46 PM", "on": 0 },
+    { "type": "msg", "from": "me", "text": "9 January ko naya winter menu. Pehla taster humari taraf se.", "time": "10:47 PM", "on": 5 }
+   ]
+  },
+  {
+   "say": "लंबी offer list नहीं। एक दिन, एक वजह।",
+   "text": "Lambi offer list nahi. Ek din, ek *wajah.*",
+   "events": [
+    { "type": "read", "on": 0 },
+    { "type": "pulse", "index": 3, "on": 4 }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "Priya के पास अब, आने का बहाना है।",
+   "text": "Priya ke paas ab, aane ka *bahana* hai.",
+   "events": [
+    { "type": "msg", "from": "them", "text": "Nice! 9 ko friends ke saath aati hoon", "time": "10:48 PM", "on": 0 },
+    { "type": "tip", "label": "✓", "title": "Lautne ki wajah do", "on": 5 }
+   ],
+   "hold": 0.5
+  },
+  {
+   "say": "अपना message चाहिए? Comment करो वापसी।",
+   "text": "Apna message chahiye? Comment karo *WAPSI.*",
+   "kind": "cta",
+   "word": "WAPSI",
+   "note": "Hum message likh denge"
+  },
+  { "kind": "end" }
+ ],
+ "sources": [],
+ "facts": "Both chats, the cafe, Priya and the 9 January menu are imagined examples. No result is claimed."
+}

@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-31",
+ "type": "reel",
+ "topic": "New Year's Eve's first-time customers: ask permission to message them, and give one dated reason to come back in January",
+ "hook": "Aaj ki bheed bhi, aise hi pighal jaayegi.",
+ "commentWord": "WAPSI",
+ "pillar": "Local business growth (restaurants, cafes, clinics, salons, hotels, real estate)",
+ "why_now": "Tonight is 31 December: restaurants and cafes are full with New Year crowds, including first-time customers.",
+ "sources": [
+  "https://curlytales.com/india/food/ring-in-with-a-feast-new-year-menus-in-india-for-festive-food-drinks-desserts/"
+ ],
+ "facts": "Chats, cafe, Priya and the 9 January menu are imagined examples. No numbers or results are claimed.",
+ "files": [
+  "upload.mp4"
+ ],
+ "caption": "Aaj ki bheed bhi, aise hi pighal jaayegi. 🍦\n\n31 December ko cafe full hai, par naya chehra January mein kyun lautega?\n\"Khana accha tha\" kaafi nahi, lautne ki ek tareekh do.\nBill ke waqt poochho: January mein ek message bhejein?\nHaan bole tabhi bhejo: ek din, ek wajah.\n(Reel ki chat aur menu ek example hai.)\n\nApne customer ke liye message chahiye? Comment karo WAPSI.\nSave this. Share with a founder friend.\n\nrepeat customers, cafe aur restaurant marketing, customer retention, New Year 2027, small business marketing Hindi\n\n#BrandZen #CustomerRetention #CafeMarketing #RestaurantMarketing #SmallBusinessIndia #NewYear2027",
+ "voice": "hi-IN-MadhurNeural (fallback: ElevenLabs credits exhausted)",
+ "style": "chatstory",
+ "hookClip": "ice-cream-melt",
+ "status": "held",
+ "review": {
+  "verdict": "FAIL",
+  "score": 6,
+  "notes": "Held only for the voice: ElevenLabs has 78 credits left, so this used the backup voice (audio not heard). Script, visuals and caption passed. Replying 'post' will not publish it; see holdNote in post.json to override."
+ },
+ "holdNote": "Held after two reviews: backup voice. Replying 'post' will not publish it, because the publish script needs a reviewer PASS. To override: listen to the video, then set review.verdict to PASS and status to ready in this file before the 8 PM publish. Or restore ElevenLabs credits and re-render engine/reels/brandzen-january-wapsi.json. The script is tied to 31 December."
+}

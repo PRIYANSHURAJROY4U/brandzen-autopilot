@@ -1,0 +1,159 @@
+{
+ "brand": "brandzen",
+ "format": "chatstory",
+ "contacts": {
+  "a": {
+   "name": "Gift Shop A",
+   "sub": "online",
+   "color": "#5b4b8a"
+  },
+  "b": {
+   "name": "Gift Shop B",
+   "sub": "online",
+   "color": "#1f8a5b"
+  }
+ },
+ "start": "a",
+ "clock": "11:05 AM",
+ "beats": [
+  {
+   "kind": "hook",
+   "say": "Lohri तक मिलेगा? Customer toss नहीं करेगा।",
+   "text": "Lohri tak milega? Customer *toss* nahi karega.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "me",
+     "text": "Lohri tak gift mil jayega?",
+     "time": "11:05 AM",
+     "delay": 0.05
+    }
+   ]
+  },
+  {
+   "say": "Shop का जवाब था, कोशिश करेंगे।",
+   "text": "Shop ka jawab tha, *koshish* karenge.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Ji, koshish karenge",
+     "time": "11:20 AM",
+     "on": 4
+    }
+   ]
+  },
+  {
+   "say": "कोशिश सुनकर, customer को भरोसा नहीं मिलता।",
+   "text": "Koshish sunkar, customer ko *bharosa* nahi milta.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "me",
+     "text": "Pakka batao. Gift Lohri par dena hai.",
+     "time": "11:22 AM",
+     "on": 3
+    }
+   ]
+  },
+  {
+   "say": "उसने यही सवाल, दूसरी shop से पूछा।",
+   "text": "Usne yahi sawaal, *doosri* shop se poochha.",
+   "events": [
+    {
+     "type": "switch",
+     "to": "b",
+     "on": 0
+    },
+    {
+     "type": "msg",
+     "from": "me",
+     "text": "Lohri tak gift mil jayega?",
+     "time": "11:30 AM",
+     "on": 3
+    }
+   ]
+  },
+  {
+   "say": "वहाँ जवाब में, एक साफ़ तारीख थी।",
+   "text": "Wahan jawab mein, ek saaf *tareekh* thi.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Haan. 9 January tak order karein, 12 ko delivery.",
+     "time": "11:31 AM",
+     "on": 3
+    }
+   ]
+  },
+  {
+   "say": "Customer ने वहीं order कर दिया।",
+   "text": "Customer ne wahin *order* kar diya.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "me",
+     "text": "Perfect. Mera order likh lijiye.",
+     "time": "11:33 AM",
+     "on": 2
+    },
+    {
+     "type": "stamp",
+     "text": "ORDER PAKKA",
+     "tone": "good",
+     "on": 4
+    }
+   ]
+  },
+  {
+   "say": "Gift वही था। फ़र्क बस तारीख का था।",
+   "text": "Gift wahi tha. Farak bas *tareekh* ka tha.",
+   "hold": 0.4
+  },
+  {
+   "say": "तो पूछने से पहले ही, last order date लिख दो।",
+   "text": "To poochhne se pehle hi, *last order date* likh do.",
+   "events": [
+    {
+     "type": "tip",
+     "label": "!",
+     "title": "Last order date pehle",
+     "on": 0
+    }
+   ]
+  },
+  {
+   "say": "Status पर, bio में, और हर जवाब में।",
+   "text": "Status par, bio mein, aur har *jawab* mein.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Lohri ka last order: 9 January",
+     "time": "11:40 AM",
+     "on": 0
+    }
+   ]
+  },
+  {
+   "say": "और वही date लिखो, जो सच में निभा सको।",
+   "text": "Aur wahi date likho, jo sach mein *nibha* sako.",
+   "hold": 0.4
+  },
+  {
+   "kind": "cta",
+   "say": "Festival message लिखवाना है? Comment करो date।",
+   "text": "Festival message likhwana hai? Comment karo DATE.",
+   "word": "DATE",
+   "note": "Apne business ke liye"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "sources": [
+  "https://www.zingbus.com/blog/makar-sankranti-lohri-pongal-2027-where-to-travel-by-bus/"
+ ],
+ "facts": "Both shops, the chats and the dates 9 and 12 January are imagined examples. Lohri 2027 is around 13 January. No results are claimed."
+}

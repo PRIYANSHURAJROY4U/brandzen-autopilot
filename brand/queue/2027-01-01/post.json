@@ -1,0 +1,27 @@
+{
+ "date": "2027-01-01",
+ "type": "reel",
+ "topic": "Festival delivery worry before Lohri: state a clear last order date up front instead of saying we will try",
+ "hook": "Lohri tak milega? Customer toss nahi karega.",
+ "commentWord": "DATE",
+ "pillar": "Local business growth (restaurants, cafes, clinics, salons, hotels, real estate)",
+ "why_now": "Lohri (around 13 January 2027) is under two weeks away, so festival orders need a last order date now.",
+ "sources": [
+  "https://www.zingbus.com/blog/makar-sankranti-lohri-pongal-2027-where-to-travel-by-bus/"
+ ],
+ "facts": "Shops, chats and the dates 9 and 12 January are imagined examples. No results are claimed.",
+ "files": [
+  "upload.mp4"
+ ],
+ "caption": "Lohri tak milega? Customer toss nahi karega. 🪁\n\n\"Koshish karenge\" sunkar customer ko bharosa nahi milta.\nPoochhne se pehle hi last order date likh do.\nStatus, bio aur har reply mein wahi ek date rakho.\nDate wahi likho jo sach mein nibha sako.\n(Reel ki chat aur dates ek example hain.)\n\nApne business ke liye festival message chahiye? Comment karo DATE.\nSave this. Share with a founder friend.\n\nLohri orders, Makar Sankranti gifting, festival marketing, last order date, small business marketing Hindi\n\n#BrandZen #Lohri2027 #FestivalMarketing #SmallBusinessIndia #LocalBusiness #WhatsAppBusiness",
+ "voice": "Viraj",
+ "style": "chatstory",
+ "hookClip": "coin-spin",
+ "status": "held",
+ "review": {
+  "verdict": "FAIL",
+  "score": 6,
+  "notes": "Second review: hook text sits over the blurred chat phone; the orange bubble and send button are behind the words toss and karega. Truth, brand, caption, safety and format passed. Audio not checked."
+ },
+ "holdNote": "Held after two failed reviews, so it will not publish. 1st: a glitch reel on the new prior-price rule repeated the 22 Dec reel. 2nd (this Lohri reel): hook readability. Fix to try: in engine/reels/brandzen-lohri-date.json move the first msg out of the hook beat and hide or dim the phone behind the hook (the send button needs this), re-render, add the clip again and re-review. The publish script needs a reviewer PASS; to override yourself, watch the video, then set review.verdict to PASS and status to ready before 8 PM. Lohri date (13 or 14 January) is not firmly verified; it is not shown in the reel or caption."
+}

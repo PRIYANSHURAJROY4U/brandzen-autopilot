@@ -50,7 +50,10 @@
     "explainer",
     "sitetour",
     "duo",
-    "agent"
+    "agent",
+    "zoom",
+    "desk"
   ],
-  "reelStylesNote": "chatstory = POV phone-chat story (make-chatstory.mjs); glitch = incident-log news story for platform news and outages (make-glitch.mjs); sitetour = real scroll footage of a website in a phone frame (make-sitetour.mjs), for website launches and showcases; explainer = branded motion-graphics cards (make-explainer.mjs); duo = Seth ji ki Dukaan, a two-character cartoon dialogue with an animated board (make-duo.mjs, docs/reel-duo.md), for ad and local-business lessons, asked for by the owner 2026-12-15, keep the episode numbers going; agent = AI agent POV, an agent doing a task on screen (make-agent.mjs, docs/reel-agent.md), for AI and platform news. Pick per topic; never the same style 3 reels in a row. Not every reel is a numbered list: prefer one story and one lesson (owner's feedback, 2026-12-15)."
+  "reelStylesNote": "chatstory = POV phone-chat story (make-chatstory.mjs); glitch = incident-log news story for platform news and outages (make-glitch.mjs); sitetour = real scroll footage of a website in a phone frame (make-sitetour.mjs), for website launches and showcases; explainer = branded motion-graphics cards (make-explainer.mjs); duo = Seth ji ki Dukaan, a two-character cartoon dialogue with an animated board (make-duo.mjs, docs/reel-duo.md), for ad and local-business lessons, asked for by the owner 2026-12-15, keep the episode numbers going; agent = AI agent POV, an agent doing a task on screen (make-agent.mjs, docs/reel-agent.md), for AI and platform news. Pick per topic; never the same style 3 reels in a row. Not every reel is a numbered list: prefer one story and one lesson (owner's feedback, 2026-12-15). zoom = one looping infinite zoom through nested worlds (make-zoom.py, docs/reel-zoom.md), for then-and-now and journey stories; desk = paper desk stop motion with a printed receipt, chat, note card, stickers and stamps (make-desk.py, docs/reel-desk.md), for news numbers and before/after. Both added 2027-01-01 from the owner's ask for research-led reels; the format comes from brand/formats.json (brandzen-format-scout).",
+  "formatsNote": "brand/formats.json lists trending reel formats and edits with dated sources; the format scout refreshes it every run."
 }

@@ -1,0 +1,45 @@
+{
+  "brand": "brandzen",
+  "format": "desk",
+  "topic": "New Year's Eve order figures show customers now expect app speed; an honest WhatsApp auto-reply with a time keeps them waiting",
+  "trend": "Honest out-of-office replies (Instagram trend, January 2027); paper desk and stop-motion edit",
+  "sources": [
+    "https://udayavani.com/business/1716-biryanis-every-minute-18-lakh-cakes-how-india-celebrated-new-years-eve-2026-078489?lang=en",
+    "https://newengen.com/insights/instagram-trends/"
+  ],
+  "music": "Playful minimal stop-motion groove: dry muted pizzicato and marimba plucks, soft kick and finger snaps at 100 BPM, a ticking clock texture, a small tense breakdown in the middle, then a warm confident return.",
+  "hook": ["31 Dec ki raat", "ka bill aa gaya."],
+  "lines": [
+    {"tag": "curious", "say": "नए साल की रात का बिल आ गया।", "text": "Naye saal ki raat ka bill aa gaya."},
+    {"say": "स्विगी पर, एक लाख सत्तासी हज़ार केक।", "text": "Swiggy par, *1 lakh 87 hazaar* cake."},
+    {"say": "ज़ोमैटो और ब्लिंकिट पर, एक करोड़ से ज़्यादा ऑर्डर।", "text": "Zomato aur Blinkit par, *1 crore se zyada* order."},
+    {"say": "और ब्लिंकिट पर सामान पहुँचा, औसतन ग्यारह मिनट में।", "text": "Aur Blinkit par saamaan pahuncha, ausatan *11 minute* mein."},
+    {"tag": ["pause", "warmly"], "say": "अब वही ग्राहक, आपको व्हाट्सऐप पर पूछता है, केक मिलेगा?", "text": "Ab wahi grahak, aapko WhatsApp par poochhta hai, *cake milega?*"},
+    {"tag": "sighs", "say": "और आपका जवाब जाता है, तीन घंटे बाद।", "text": "Aur aapka jawab jaata hai, *teen ghante* baad."},
+    {"say": "ग्यारह मिनट की आदत वाला ग्राहक, तीन घंटे नहीं रुकता।", "text": "11 minute ki aadat wala grahak, *teen ghante* nahi rukta."},
+    {"tag": "confident", "say": "भीड़ में जवाब नहीं दे पा रहे? तो एक सच्चा ऑटो रिप्लाई लगाओ।", "text": "Bheed mein jawab nahi de pa rahe? Toh ek *sachcha* auto reply lagao."},
+    {"nocap": true, "say": "अभी दुकान पर भीड़ है, बीस मिनट में जवाब दूँगा, तब तक मेन्यू यहाँ है।", "text": "Abhi dukaan par bheed hai, 20 minute mein jawab dunga, tab tak menu yahan hai."},
+    {"say": "ग्राहक को टाइम पता हो, तो इंतज़ार करना आसान होता है।", "text": "Grahak ko *time* pata ho, toh intezaar karna aasaan hota hai."},
+    {"nocap": true, "say": "फ़्री ब्रांड ऑडिट चाहिए? कमेंट करो, जवाब।", "text": "Free brand audit chahiye? Comment karo, JAWAB."}
+  ],
+  "props": [
+    {"kind": "receipt", "at": 0, "title": "NAYE SAAL KI RAAT", "subtitle": "31 . 12 . 2026   INDIA",
+     "rows": [{"label": "Cakes", "sub": "Swiggy", "value": "1,87,013", "on": 8},
+              {"label": "Orders", "sub": "Zomato + Blinkit", "value": "1 crore+", "on": 15},
+              {"label": "Delivery", "sub": "Blinkit, avg", "value": "11 min", "on": 24}],
+     "circle": 2, "circleOn": 31, "question": "AUR AAPKA REPLY TIME?",
+     "footer": ["Source: Swiggy (Rohit Kapoor) and", "Eternal (CFO), via Udayavani, 1 Jan 2027"]},
+    {"kind": "chat", "at": 33, "title": "Customer",
+     "messages": [{"from": "them", "text": "Bhaiya, cake milega?", "time": "9:02 PM", "on": 33},
+                  {"from": "us", "text": "Haan ji, bataiye", "time": "12:04 AM", "on": 45, "gap": true},
+                  {"from": "them", "text": "Rehne do bhaiya, le liya.", "time": "12:06 AM", "on": 57}],
+     "stamp": {"text": "3 GHANTE BAAD", "on": 48, "color": "red"}},
+    {"kind": "stickers", "at": 51, "items": [{"text": "11 MIN", "color": "green", "on": 51}, {"text": "3 GHANTE", "color": "red", "on": 52}]},
+    {"kind": "card", "at": 61, "title": "WhatsApp auto-reply", "sub": "jab aap bheed mein ho",
+     "struck": {"label": "Wala jawab", "lines": ["Thank you for your message.", "We will get back to you shortly."], "on": 70},
+     "keep": {"label": "Sachcha jawab", "lines": ["Abhi dukaan pe bheed hai.", "20 minute mein jawab dunga.", "Tab tak menu yahan hai:"], "button": "Menu dekho", "on": 74},
+     "reply": {"text": "Theek hai, wait karta hoon", "on": 89},
+     "stamp": {"text": "SACHCHA", "on": 74, "color": "green"}},
+    {"kind": "cta", "at": 100, "word": "JAWAB", "offer": "Free brand audit", "on": 104}
+  ]
+}

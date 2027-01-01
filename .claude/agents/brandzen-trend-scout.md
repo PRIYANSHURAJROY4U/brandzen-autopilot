@@ -29,7 +29,7 @@ Return only this JSON (no prose before or after):
       "pillar": "one of config.json pillars",
       "format_fit": "why it works as today's format",
       "hooks": ["3 reel hooks, max 10 words each: loss, outcome or curiosity gap first"],
-      "style": "chatstory if it can be told as a customer and business chat, else explainer",
+      "style": "chatstory if it can be told as a customer and business chat; zoom for a then-and-now or journey story; desk for news numbers or a before/after of a message; else explainer (brandzen-format-scout picks the trending format)",
       "sources": ["url", "..."]
     }
   ],

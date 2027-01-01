@@ -36,8 +36,9 @@ def eleven(job):
         "text": job["say"],
         "model_id": job.get("model", "eleven_multilingual_v2"),
         # A job may carry its own "settings" (e.g. livelier settings for one brand); defaults stay calm.
-        "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.1, "use_speaker_boost": True,
-                           **job.get("settings", {}), "speed": max(0.7, min(1.2, speed))},
+        "voice_settings": ({"stability": 0.5, **job.get("settings", {})} if job.get("model") in ("eleven_v3", "eleven_v4") else
+                           {"stability": 0.55, "similarity_boost": 0.8, "style": 0.1, "use_speaker_boost": True,
+                            **job.get("settings", {}), "speed": max(0.7, min(1.2, speed))}),
         **({"previous_text": job["previous_text"]} if job.get("previous_text") else {}),
         **({"next_text": job["next_text"]} if job.get("next_text") else {}),
     }).encode()

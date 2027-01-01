@@ -1,42 +1,45 @@
 {
- "date": "2027-01-01-x1",
- "type": "reel",
- "style": "zoom",
- "format": "quarter-life-years",
- "extra": true,
- "topic": "New Year 2027: the same sweet shop in 2007, 2017 and 2027; customers now ask their phone, so be where they ask",
- "hook": "Dukaan wahi rahi. Grahak ka raasta badal gaya.",
- "commentWord": "RAASTA",
- "pillar": "Local business growth (restaurants, cafes, clinics, salons, hotels, real estate)",
- "why_now": "New Year's Day. Rides the 'hitting quarter life' 2007/2017/2027 trend on Indian Instagram (socialketchup, 31 Dec 2026) and the photo-inside-a-photo infinite zoom edit (newengen, Jan 2027).",
- "trend": "Hitting quarter life (2007/2017/2027) + photo-inside-a-photo infinite zoom, seen 31 Dec 2026 and 1 Jan 2027",
- "sources": [
-  "https://www.socialketchup.in/whats-trending/social-media-this-week-12970965",
-  "https://newengen.com/insights/instagram-trends/"
- ],
- "facts": "Sharma Sweets, Gupta Mithai Bhandar, Mithaas Corner and Royal Sweets House are made-up example names. No numbers or results are claimed.",
- "files": [
-  "upload.mp4"
- ],
- "caption": "Dukaan wahi rahi. Grahak ka raasta badal gaya.\n\n2007: grahak padosi ke kehne par aata tha.\n2017: Facebook page bana, order WhatsApp pe aane lage.\n2027: grahak phone se poochhta hai, \"paas mein sabse acchi mithai kahan milegi?\"\nMithai wahi hai, swaad wahi hai. Bas jawab mein aapka naam hona chahiye.\nIs saal ka pehla kaam: wahan nazar aao, jahan grahak poochh raha hai.\n(Sharma Sweets aur baaki dukaanein sirf example hain.)\n\nFree brand audit chahiye? Comment karo RAASTA.\nSave this. Share with a founder friend.\n\nHappy New Year 2027, BrandZen ki taraf se.\nlocal business marketing, Google listing, AI search, small business growth 2027\n\n#BrandZen #HappyNewYear2027 #SmallBusinessIndia #LocalBusiness #DigitalMarketingIndia #BrandSellGrow",
- "voice": "Viraj (ElevenLabs eleven_v4, one take)",
- "hookClip": null,
- "hookClipNote": "The reel loops (its last frame is its first), so a hook clip in front would break the loop.",
- "status": "ready",
- "note": "The owner said 'Post it' on 2027-01-01 (21:27 IST) to posting this reel on @brandzen4u tonight.",
- "review": {
-  "verdict": "PASS",
-  "score": 8,
-  "notes": "Not run through the reviewer agent. Claude checked the frames, caption, length (41.5 s), size (9.1 MB) and loudness (-14 LUFS) by hand; made-up shop names only, no numbers claimed."
- },
- "voiceReview": {
-  "verdict": "PASS",
-  "score": 8,
-  "notes": "voice_check.py on the voice-only take PASS; ElevenLabs Scribe transcript on a re-encoded copy matches every word of the script.",
-  "measured": {
-   "speech_seconds": 39.77,
-   "words_per_minute": 187,
-   "pitch_range_semitones": 15.2
-  }
- }
+  "date": "2027-01-01-x1",
+  "type": "reel",
+  "style": "zoom",
+  "format": "quarter-life-years",
+  "extra": true,
+  "topic": "New Year 2027: the same sweet shop in 2007, 2017 and 2027; customers now ask their phone, so be where they ask",
+  "hook": "Dukaan wahi rahi. Grahak ka raasta badal gaya.",
+  "commentWord": "RAASTA",
+  "pillar": "Local business growth (restaurants, cafes, clinics, salons, hotels, real estate)",
+  "why_now": "New Year's Day. Rides the 'hitting quarter life' 2007/2017/2027 trend on Indian Instagram (socialketchup, 31 Dec 2026) and the photo-inside-a-photo infinite zoom edit (newengen, Jan 2027).",
+  "trend": "Hitting quarter life (2007/2017/2027) + photo-inside-a-photo infinite zoom, seen 31 Dec 2026 and 1 Jan 2027",
+  "sources": [
+    "https://www.socialketchup.in/whats-trending/social-media-this-week-12970965",
+    "https://newengen.com/insights/instagram-trends/"
+  ],
+  "facts": "Sharma Sweets, Gupta Mithai Bhandar, Mithaas Corner and Royal Sweets House are made-up example names. No numbers or results are claimed.",
+  "files": [
+    "upload.mp4"
+  ],
+  "caption": "Dukaan wahi rahi. Grahak ka raasta badal gaya.\n\n2007: grahak padosi ke kehne par aata tha.\n2017: Facebook page bana, order WhatsApp pe aane lage.\n2027: grahak phone se poochhta hai, \"paas mein sabse acchi mithai kahan milegi?\"\nMithai wahi hai, swaad wahi hai. Bas jawab mein aapka naam hona chahiye.\nIs saal ka pehla kaam: wahan nazar aao, jahan grahak poochh raha hai.\n(Sharma Sweets aur baaki dukaanein sirf example hain.)\n\nFree brand audit chahiye? Comment karo RAASTA.\nSave this. Share with a founder friend.\n\nHappy New Year 2027, BrandZen ki taraf se.\nlocal business marketing, Google listing, AI search, small business growth 2027\n\n#BrandZen #HappyNewYear2027 #SmallBusinessIndia #LocalBusiness #DigitalMarketingIndia #BrandSellGrow",
+  "voice": "Viraj (ElevenLabs eleven_v4, one take)",
+  "hookClip": null,
+  "hookClipNote": "The reel loops (its last frame is its first), so a hook clip in front would break the loop.",
+  "status": "posted",
+  "note": "The owner said 'Post it' on 2027-01-01 (21:27 IST) to posting this reel on @brandzen4u tonight.",
+  "review": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "Not run through the reviewer agent. Claude checked the frames, caption, length (41.5 s), size (9.1 MB) and loudness (-14 LUFS) by hand; made-up shop names only, no numbers claimed."
+  },
+  "voiceReview": {
+    "verdict": "PASS",
+    "score": 8,
+    "notes": "voice_check.py on the voice-only take PASS; ElevenLabs Scribe transcript on a re-encoded copy matches every word of the script.",
+    "measured": {
+      "speech_seconds": 39.77,
+      "words_per_minute": 187,
+      "pitch_range_semitones": 15.2
+    }
+  },
+  "link": "https://www.instagram.com/reel/DhqLkrNKsTe/",
+  "mediaId": "18143227552635732",
+  "postedAt": "2027-01-01T16:00:31.971Z"
 }

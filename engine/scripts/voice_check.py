@@ -48,6 +48,9 @@ wala wali wale karo kare karna karte karta karti kiya kiye kar raha rahi rahe ga
 dekho dekha dekhi socho suno bolo likho padho chahiye chahte milega milegi lagta lagti lage
 abhi aaj kal din raat saal mahina dukaan dukan grahak paisa paise bahut zyada kam accha achha
 acchi bura sahi galat pehle baad sirf bas haan ji bhai yaar matlab samjho isliye kyunki
+billi dekh dekhe padhe padhna banayi banaya banai sabak seedha seedhi aisi aisa aise jaisi jaisa jaise mohalla mohalle
+barf saal wahi wali koi saath toli lage laga dukaan dukan likho likha chahiye bola bolo god ghar log logon
+baat baatein naya nayi naye purana purani bada badi chhota chhoti pura poora poori sabse pyaar khushi tyohaar
 """.split())
 DEV = re.compile(r"[\u0900-\u097F]")
 LAT = re.compile(r"[A-Za-z]")
@@ -382,7 +385,7 @@ def hard_words(spec, lines):
             bare = re.sub(r"[^\w\u0900-\u097F]|[\u0964\u0965]", "", t)
             hard = (
                 bare in extra or LAT.search(t) is not None
-                or "\u093c" in unicodedata.normalize("NFD", t) or "ळ" in t or "ऴ" in t
+                or re.search("[फज]\u093c", unicodedata.normalize("NFD", t)) is not None or "ळ" in t or "ऴ" in t
                 or (roman[:1].isupper() and roman.lower() not in ROMAN_HINDI and len(bare) >= 3)
                 or (roman and roman.lower() not in ROMAN_HINDI and len(roman) >= 6)
             )

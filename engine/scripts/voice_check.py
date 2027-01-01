@@ -64,7 +64,7 @@ CONS = {
 def skeleton(word):
     """Consonant skeleton that is the same for a word in Devanagari or Roman letters (फ़ेस्टिवल ~ festival)."""
     w = word.lower().strip()
-    w = re.sub(r"[^\w\u0900-\u097F]", "", w)
+    w = re.sub(r"[^\w\u0900-\u097F]|[\u0964\u0965]", "", w)
     if DEV.search(w):
         w = w.replace("\u093c", "")  # nukta: क़ -> क (map above covers the common ones)
         out = "".join(CONS.get(ch, "") for ch in w)
@@ -259,33 +259,29 @@ def transcribe(path, skip, mode):
 
 
 def align(script_toks, heard):
-    """Word alignment by skeleton. Returns ops list and word error rate."""
-    a = [skeleton(t) for t in script_toks]
-    b = [skeleton(w) for w, *_ in heard]
-    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-    errors, ops = 0, []
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
-        if tag == "equal":
-            continue
-        if tag == "replace":
-            # pairwise fuzzy match inside a replace block
-            pairs = list(zip(range(i1, i2), range(j1, j2)))
-            bad = [(i, j) for i, j in pairs if not same_word(script_toks[i], heard[j][0])]
-            extra = abs((i2 - i1) - (j2 - j1))
-            errors += len(bad) + extra
-            for i, j in bad:
-                ops.append({"type": "heard differently", "script": script_toks[i], "heard": heard[j][0], "at": round(heard[j][1], 2)})
-            if (i2 - i1) > (j2 - j1):
-                ops += [{"type": "missing", "script": script_toks[i]} for i in range(i1 + (j2 - j1), i2)]
-            elif (j2 - j1) > (i2 - i1):
-                ops += [{"type": "extra", "heard": heard[j][0], "at": round(heard[j][1], 2)} for j in range(j1 + (i2 - i1), j2)]
-        elif tag == "delete":
-            errors += i2 - i1
-            ops += [{"type": "missing", "script": script_toks[i]} for i in range(i1, i2)]
-        elif tag == "insert":
-            errors += j2 - j1
-            ops += [{"type": "extra", "heard": heard[j][0], "at": round(heard[j][1], 2)} for j in range(j1, j2)]
-    return ops, errors / max(1, len(script_toks))
+    """Word alignment (edit distance, a fuzzy skeleton match counts as the same word).
+    Returns the differences and the word error rate."""
+    n, m = len(script_toks), len(heard)
+    eq = [[same_word(script_toks[i], heard[j][0]) for j in range(m)] for i in range(n)]
+    D = np.zeros((n + 1, m + 1), dtype=int)
+    D[:, 0] = np.arange(n + 1)
+    D[0, :] = np.arange(m + 1)
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            D[i, j] = min(D[i - 1, j - 1] + (0 if eq[i - 1][j - 1] else 1), D[i - 1, j] + 1, D[i, j - 1] + 1)
+    ops, i, j = [], n, m
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and D[i, j] == D[i - 1, j - 1] + (0 if eq[i - 1][j - 1] else 1):
+            if not eq[i - 1][j - 1]:
+                ops.append({"type": "heard differently", "script": script_toks[i - 1], "heard": heard[j - 1][0], "at": round(heard[j - 1][1], 2)})
+            i, j = i - 1, j - 1
+        elif i > 0 and D[i, j] == D[i - 1, j] + 1:
+            ops.append({"type": "missing", "script": script_toks[i - 1]})
+            i -= 1
+        else:
+            ops.append({"type": "extra", "heard": heard[j - 1][0], "at": round(heard[j - 1][1], 2)})
+            j -= 1
+    return ops[::-1], int(D[n, m]) / max(1, n)
 
 
 def transcript_repeats(script_toks, heard):
@@ -313,6 +309,7 @@ def main():
     ap.add_argument("--engine", help="voice engine text, e.g. post.json voice")
     ap.add_argument("--skip", type=float, default=0.0)
     ap.add_argument("--asr", default="auto", choices=["auto", "whisper", "eleven", "none"])
+    ap.add_argument("--transcript", help="JSON [[word, start, end], ...] from a speech-to-text run done elsewhere (must hear the audio, not echo the script)")
     ap.add_argument("--require-transcript", action="store_true")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -398,7 +395,10 @@ def main():
             engine = meta["engine"]
 
     # ---- transcript
-    asr_engine, heard = (None, "switched off") if a.asr == "none" else transcribe(a.audio, a.skip, a.asr)
+    if a.transcript:
+        asr_engine, heard = "given transcript", [tuple(w) for w in json.load(open(a.transcript, encoding="utf8"))]
+    else:
+        asr_engine, heard = (None, "switched off") if a.asr == "none" else transcribe(a.audio, a.skip, a.asr)
     if asr_engine:
         ops, wer = align(script_toks, heard)
         info["transcript_engine"] = asr_engine
@@ -409,6 +409,9 @@ def main():
         info["repeats_heard"] = reps
         if reps:
             fails.append("repeats: the voice says words twice that the script has once: " + "; ".join(f"'{r['words']}' at {r['at']}s" for r in reps[:5]))
+        extra = [o for o in ops if o["type"] == "extra"]
+        if extra:
+            warns.append("transcript: heard words that are not in the script (a slurred or added word); listen at " + ", ".join(f"{o['at']}s ('{o['heard']}')" for o in extra[:5]))
         if wer > 0.30:
             fails.append(f"transcript: {round(wer * 100)}% of the script is missing, swapped or not understood ({asr_engine}). See differences.")
         elif wer > 0.18:
@@ -438,17 +441,22 @@ def main():
 
     # ---- pauses against punctuation
     if timeline:
-        tl_ends = np.array([e for _, _, e in timeline])
+        # Each pause belongs to the gap between two words whose middle is nearest the pause's middle
+        # (a quiet word ending makes the measured pause start a little early).
+        gap_mid = np.array([(timeline[i][2] + timeline[i + 1][1]) / 2 for i in range(len(timeline) - 1)] + [timeline[-1][2] + 0.2])
         n_tok = len(script_toks)
-        sentence_gaps, misplaced, dead = [], [], []
+        sentence_gaps, line_gaps, misplaced, dead = [], [], [], []
         for s, d in pauses:
-            k = int(np.argmin(np.abs(tl_ends - s)))
-            if abs(tl_ends[k] - s) > 0.35:
+            k = int(np.argmin(np.abs(gap_mid - (s + d / 2))))
+            if abs(gap_mid[k] - (s + d / 2)) > 0.45:
                 continue
             # map timeline word k to a script token (same index when the timeline is our TTS)
             ti = min(n_tok - 1, round(k * n_tok / max(1, len(timeline))))
             tok = script_toks[ti]
-            if PUNCT_END.search(tok) or ti in line_end_idx:
+            if ti in line_end_idx:
+                line_gaps.append(d)
+                sentence_gaps.append(d)
+            elif PUNCT_END.search(tok):
                 sentence_gaps.append(d)
             elif PUNCT_SOFT.search(tok):
                 pass
@@ -462,12 +470,17 @@ def main():
             fails.append("pauses: the voice stops where the script has no comma or full stop: " + ", ".join(f"after '{t}' ({d:.2f}s at {s:.2f}s)" for s, d, t in misplaced[:5]))
         if dead:
             fails.append("pauses: dead air " + ", ".join(f"{d:.2f}s at {s:.2f}s" for s, d in dead[:4]))
-        if len(sentence_gaps) >= 4:
-            g = np.array(sentence_gaps)
+        info["pause_between_lines"] = [round(g, 2) for g in line_gaps]
+        for name, gaps in (("sentence", sentence_gaps), ("line", line_gaps)):
+            if len(gaps) < 4:
+                continue
+            g = np.array(gaps)
             cv = float(g.std() / (g.mean() + 1e-6))
-            info["sentence_pause_variation"] = round(cv, 3)
-            if cv < 0.12 and np.ptp(g) < 0.1:
-                fails.append(f"pauses: every sentence end has the same {g.mean():.2f}s gap (variation {cv:.2f}). Lines were joined with a fixed gap; a person varies. Re-voice the script in one take.")
+            info[f"{name}_pause_variation"] = round(cv, 3)
+            # A person's pauses between thoughts vary by a third or more; lines glued with a fixed gap do not.
+            if cv < 0.15 and np.ptp(g) < 0.25:
+                fails.append(f"pauses: the breaks between {name}s are all about {g.mean():.2f}s (variation {cv:.2f}). That is lines joined with a fixed gap, not a person; re-voice the script in one take.")
+                break
         # rate per line
         per_line, k0 = [], 0
         for l in lines:

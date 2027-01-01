@@ -666,7 +666,7 @@ def main():
         hw_wav = re.sub(r"\.json$", "", a.out) + "-hard-words.wav"
         spans = isolate(x, timeline, picks, hw_wav) if picks else []
         info["hard_words_file"] = hw_wav if spans else None
-        hw_engine, hw_heard = None, "no hard words"
+        hw_engine, hw_heard = None, "speech-to-text switched off" if a.asr == "none" else "no speech-to-text reachable"
         if spans and a.hard_words_transcript:
             hw_engine, hw_heard = "given transcript", [tuple(w) for w in json.load(open(a.hard_words_transcript, encoding="utf8"))]
         elif spans and a.asr != "none":

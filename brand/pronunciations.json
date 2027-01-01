@@ -3,9 +3,11 @@
   "rules": [
     {
       "word": "Malayalam",
-      "wrong": ["मलयालम"],
-      "use": null,
-      "when": "owner, 2027-01-01, cat-hook reel redo"
+      "wrong": [
+        "मलयालम"
+      ],
+      "use": "Malayalam",
+      "when": "owner flagged मलयालम on 2027-01-01; approved \"Malayalam\" in English letters by ear on 2027-01-01 (cat-hook reel take B)"
     }
   ]
 }

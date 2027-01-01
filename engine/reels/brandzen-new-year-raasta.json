@@ -1,0 +1,38 @@
+{
+  "brand": "brandzen",
+  "format": "zoom",
+  "topic": "New Year 2027: the same shop over twenty years; customers now ask their phone, so be where they ask",
+  "trend": "Hitting quarter life (2007 / 2017 / 2027, Indian Instagram, last week of Dec 2026) told as one shop's story; photo-inside-a-photo infinite zoom recap edit (Jan 2027)",
+  "sources": ["https://www.socialketchup.in/whats-trending/social-media-this-week-12970965", "https://newengen.com/insights/instagram-trends/"],
+  "music": "Instrumental bed about twenty years of a sweet shop, steady 96 BPM: warm nostalgic lo-fi with soft harmonium and gentle tabla, turning into bright acoustic pop plucks, then modern soft synth pads with a low curious pulse, ending in an uplifting celebratory New Year lift.",
+  "hook": ["Dukaan wahi rahi.", "Grahak ka raasta", "badal gaya."],
+  "lines": [
+    {"tag": "curious", "say": "दुकान वही रही, पर ग्राहक का रास्ता बदल गया।", "text": "Dukaan wahi rahi, par grahak ka raasta badal gaya."},
+    {"tag": "warmly", "say": "दो हज़ार सात। शर्मा जी की मिठाई की दुकान। ग्राहक आता था, पड़ोसी के कहने पर।", "text": "- - - Sharma ji ki mithai ki *dukaan.* Grahak aata tha, *padosi* ke kehne par."},
+    {"say": "दो हज़ार सत्रह। बेटे ने फ़ेसबुक पेज बनाया, और ऑर्डर व्हाट्सऐप पर आने लगे।", "text": "- - - Bete ne *Facebook* page banaya, aur order *WhatsApp* par aane lage."},
+    {"say": "दो हज़ार सत्ताईस। ग्राहक फ़ोन से पूछता है, पास में सबसे अच्छी मिठाई कहाँ मिलेगी?", "text": "- - - Grahak phone se poochhta hai, paas mein sabse acchi mithai *kahan milegi?*"},
+    {"tag": ["pause", "softly"], "say": "और जवाब में, शर्मा जी का नाम ही नहीं।", "text": "Aur jawab mein, Sharma ji ka *naam hi nahi.*"},
+    {"tag": "warmly", "say": "मिठाई वही है, स्वाद वही है। बस ग्राहक अब, कहीं और ढूँढ रहा है।", "text": "Mithai wahi hai, swaad wahi hai. Bas grahak ab, *kahin aur* dhoondh raha hai."},
+    {"tag": "confident", "say": "इस साल का पहला काम, वहाँ नज़र आओ, जहाँ ग्राहक पूछ रहा है।", "text": "Is saal ka *pehla kaam,* wahan *nazar aao,* jahan grahak *poochh* raha hai."},
+    {"nocap": true, "say": "फ़्री ब्रांड ऑडिट चाहिए? तो कमेंट करो, रास्ता।", "text": "Free brand audit chahiye? Toh comment karo, RAASTA."},
+    {"nocap": true, "tag": "happy", "say": "हैप्पी न्यू ईयर!", "text": "Happy New Year!"}
+  ],
+  "worlds": [
+    {"kind": "shop", "title": "2007", "subtitle": "ek mithai ki dukaan", "sign": "SHARMA SWEETS", "signSub": "EST. 2007", "door": "KHULA HAI",
+     "note": {"lines": ["Laddoo? Sharma ji", "ke yahan se lo!"], "by": "padosi", "on": 21}, "leave": 25},
+    {"kind": "page", "title": "2017", "subtitle": "smartphone aa gaya", "page": "Sharma Sweets", "pageSub": "Mithai ki dukaan", "tile": "2027",
+     "post": "Diwali special kaju katli, order karein!",
+     "toasts": [{"text": "Bhaiya, 1 kg kaju katli, kal tak?", "on": 34}, {"text": "Order pakka! Kal shaam tak.", "on": 37}], "leave": 39},
+    {"kind": "ask", "title": "2027", "subtitle": "ab phone se poochhte hain", "appTitle": "Poochho kuch bhi", "appSub": "paas ki dukaan, khana, sab",
+     "query": {"text": "paas mein sabse acchi mithai kahan milegi?", "from": 47, "to": 53},
+     "answers": {"title": "Paas ki mithai ki dukaanein", "items": ["Gupta Mithai Bhandar", "Mithaas Corner", "Royal Sweets House"], "sub": "Khula hai · Online order", "on": 54},
+     "missing": {"text": "Sharma Sweets?", "on": 56, "stamp": "NAHI MILA", "stampOn": 57}, "leave": 63},
+    {"kind": "lesson", "steps": [
+       {"on": 63, "title": ["Dukaan wahi.", "Mithai wahi."], "screen": {"kind": "box", "label": "Sharma Sweets", "sub": "wahi swaad, 2007 se"}},
+       {"on": 69, "title": ["Bas raasta", "badal gaya."], "screen": {"kind": "map", "shop": "Sharma Sweets", "customer": "grahak"}},
+       {"on": 77, "title": ["Jahan sawaal,", "wahan aap."], "accent": true, "screen": {"kind": "rows", "query": "paas mein sabse acchi mithai?", "title": "Paas ki mithai ki dukaanein",
+         "items": ["Sharma Sweets", "Gupta Mithai Bhandar", "Mithaas Corner"], "sub": "Khula hai · Online order", "note": ["Google pe. Instagram pe.", "AI ke jawab mein bhi."]}}],
+     "glowOn": 82, "leave": 90},
+    {"kind": "end", "title": "Happy New Year", "big": "2027", "polaroid": "2007 → 2027", "offer": "Free brand audit", "offerOn": 90, "word": "RAASTA", "wordOn": 95, "confettiOn": 98}
+  ]
+}

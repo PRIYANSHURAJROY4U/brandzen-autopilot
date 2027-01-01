@@ -1,0 +1,75 @@
+{
+  "about": "Trending reel formats and edit styles, found by the brandzen-format-scout agent (and by hand). A format is fresh for 21 days after seenOn unless a newer source refreshes it. The daily run picks a fresh format that suits the topic and was not used in the last 10 reels, and writes its id to post.json `format`. usedOn is filled from post.json, so nothing needs marking here by hand. Sound: BrandZen posts from a business account, so trending songs are never used; every reel uses its own voice and an instrumental made for it.",
+  "formats": [
+    {
+      "id": "quarter-life-years",
+      "name": "Hitting quarter life (2007 / 2017 / 2027)",
+      "looksLike": "The same subject shown in three years, ten years apart, ending in 2027.",
+      "whyItWorks": "Instant nostalgia and self-recognition; the year jump does the storytelling with almost no reading.",
+      "edit": "Year on screen as the hero element; one beat per year; end on the present with the point.",
+      "style": "zoom",
+      "ownerAngle": "How a customer found a shop then and now; what changed and what to do about it.",
+      "seenOn": "2026-12-31",
+      "sources": ["https://www.socialketchup.in/whats-trending/social-media-this-week-12970965"],
+      "example": "engine/reels/brandzen-new-year-raasta.json"
+    },
+    {
+      "id": "photo-inside-photo-zoom",
+      "name": "Photo inside a photo (infinite zoom recap)",
+      "looksLike": "The camera pushes into a screen, window or frame that holds the next picture, again and again; the last shot matches the first so it loops.",
+      "whyItWorks": "No cuts to scroll away on, and the loop makes people watch twice.",
+      "edit": "8 to 12 nested frames, exponential zoom with motion blur, whoosh on each push, last frame equals first frame.",
+      "style": "zoom",
+      "ownerAngle": "Any then-and-now or step-by-step story; a journey of one customer.",
+      "seenOn": "2027-01-01",
+      "sources": ["https://newengen.com/insights/instagram-trends/"],
+      "example": "engine/reels/brandzen-new-year-raasta.json"
+    },
+    {
+      "id": "honest-out-of-office",
+      "name": "Honest out-of-office reply",
+      "looksLike": "A polite auto-reply, then the honest version of it.",
+      "whyItWorks": "Relatable candour; people share it because it says what everyone thinks.",
+      "edit": "Card or email on screen, polite text crossed out, honest text stamped in; 6 to 10 s alone or as a beat inside a longer reel.",
+      "style": "desk",
+      "ownerAngle": "Auto-replies, holiday hours, reply time, setting expectations with customers.",
+      "seenOn": "2027-01-01",
+      "sources": ["https://newengen.com/insights/instagram-trends/"],
+      "example": "engine/reels/brandzen-nye-bill.json"
+    },
+    {
+      "id": "paper-desk-stop-motion",
+      "name": "Paper desk, stop motion",
+      "looksLike": "Top-down desk on a cutting mat; receipts, cards, stickers and stamps slide in frame by frame.",
+      "whyItWorks": "Tactile and handmade, reads as real and calm; numbers on paper feel like evidence.",
+      "edit": "12 fps object motion with slight jitter, stamps that thump in, sticker captions, a printer or hand reveal.",
+      "style": "desk",
+      "ownerAngle": "Bills, costs, data from the news, before/after of a message or offer.",
+      "seenOn": "2026-12-24",
+      "sources": ["https://www.twivolabs.com/blog/short-video-editing-styles", "https://planable.io/blog/instagram-reels-trends/"],
+      "example": "engine/reels/brandzen-nye-bill.json"
+    },
+    {
+      "id": "vision-board-vs-reality",
+      "name": "Vision board vs reality",
+      "looksLike": "Pairs of 'vision' and 'reality', about one second each.",
+      "whyItWorks": "Self-deprecating, quick, invites comments with people's own pairs.",
+      "edit": "Side by side or back to back, labelled; fast rhythm.",
+      "style": "desk",
+      "ownerAngle": "Plans for marketing versus what actually happens, and the fix.",
+      "seenOn": "2027-01-01",
+      "sources": ["https://newengen.com/insights/instagram-trends/"]
+    },
+    {
+      "id": "achievement-cake",
+      "name": "Achievement cake",
+      "looksLike": "Each win of the year is a candle or flag on a cake, then a wide shot of the cake.",
+      "whyItWorks": "Warm year-end reflection; easy to join with your own wins.",
+      "edit": "One flag per beat, then a wide reveal.",
+      "style": "desk",
+      "ownerAngle": "Small wins an owner can give their business this year.",
+      "seenOn": "2026-12-31",
+      "sources": ["https://www.socialketchup.in/whats-trending/social-media-this-week-12970965", "https://newengen.com/insights/new-years-tiktok-instagram-trends/"]
+    }
+  ]
+}

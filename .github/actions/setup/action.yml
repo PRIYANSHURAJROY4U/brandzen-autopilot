@@ -17,7 +17,7 @@ runs:
       run: |
         sudo apt-get update -qq
         sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
-        pip install -q edge-tts faster-whisper
+        pip install -q edge-tts faster-whisper pillow numpy
         npm ci --no-audit --no-fund
         npx playwright install --with-deps chromium
         cd engine && npm ci --no-audit --no-fund && npx remotion browser ensure

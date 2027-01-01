@@ -14,9 +14,9 @@ if (text === "--made") {
   const run = process.env.GITHUB_SERVER_URL ? `\nRun: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : "";
   if (!post) text = `BrandZen: no post was made for ${date}.${run}`;
   else if (post.status === "ready")
-    text = `BrandZen ${post.type} ready for 8 PM: "${post.hook}" (review ${post.review?.score}/10)\nPreview: ${pagesBase()}/q/${date}/\nReply "hold" to stop it, or "post" to post it now.`;
+    text = `BrandZen ${post.type} ready for 8 PM: "${post.hook}" (review ${post.review?.score}/10${post.voiceReview ? `, voice ${post.voiceReview.verdict} ${post.voiceReview.score ?? ""}/10` : ""})\nPreview: ${pagesBase()}/q/${date}/\nReply "hold" to stop it, or "post" to post it now.`;
   else if (post.status === "awaiting-approval") text = `BrandZen ${post.type} waiting for your OK: "${post.hook}"\nPreview: ${pagesBase()}/q/${date}/\nReply "post" to post it now.`;
-  else text = `BrandZen ${date} is ${post.status}: "${post.hook}"${post.review?.notes ? `\nReviewer: ${post.review.notes}` : ""}${run}`;
+  else text = `BrandZen ${date} is ${post.status}: "${post.hook}"${post.review?.notes ? `\nReviewer: ${post.review.notes}` : ""}${post.voiceReview?.verdict === "FAIL" ? `\nVoice: ${(post.voiceReview.failed ?? []).slice(0, 2).join(" | ") || post.voiceReview.notes}` : ""}${run}`;
   if (post?.type === "reel") {
     const clip = readHookClip(date);
     const left = freeHookClips(date).filter((h) => h.id !== clip?.id).length;

@@ -82,6 +82,10 @@ try {
   if (args.includes("--force") && ["held", "awaiting-approval"].includes(post.status)) post.status = "ready";
   if (post.status !== "ready") done("held", `BrandZen ${date} not posted: status is "${post.status}".`);
   if (post.review?.verdict !== "PASS") done("held", `BrandZen ${date} not posted: no reviewer PASS.`);
+  // Second checker, voice only (owner, 2026-12-29): a reel with a voiceover needs its PASS too,
+  // unless the owner listened and said "post" on Telegram (--force).
+  if (!args.includes("--force") && post.type === "reel" && post.voice !== "none" && post.voiceReview?.verdict !== "PASS")
+    done("held", `BrandZen ${date} not posted: no voice checker PASS (${post.voiceReview?.verdict ?? "not checked"}).`);
 
   // 2. Never post twice: is the hook already on the profile?
   const firstLine = post.caption.split("\n")[0].trim();

@@ -29,5 +29,5 @@ Each workflow skips quietly while its secret is missing.
 - `brand/`: config (rotation, pillars, hashtags), `log.md`, carousel generator, logo, `queue/<date>/` (post.json, caption, spec; media is not committed)
 - `brand/hooks.json`: approved raw footage clips that open the reels; the videos are on the `hook-clips` branch (docs/hook-clips.md)
 - `engine/`: Remotion explainer-reel engine with the BrandZen brand kit
-- `.claude/`: the trend-scout and reviewer agents and the daily skill
+- `.claude/`: the trend-scout, reviewer and voice-checker agents and the daily skill. Every reel goes through two checkers: `brandzen-reviewer` (post) and `brandzen-voice-checker` (voice only: repeated words, pauses, robotic delivery, pronunciation, measured by `engine/scripts/voice_check.py`). `publish` holds a reel without a voice PASS unless you reply "post" on Telegram.
 - `scripts/`: publish (Instagram API), notify (Telegram), stage-media (Pages), hold, refresh-token

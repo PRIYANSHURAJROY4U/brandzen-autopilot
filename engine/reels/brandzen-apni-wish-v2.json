@@ -1,0 +1,156 @@
+{
+ "brand": "brandzen",
+ "tint": "#f2c14e",
+ "topic": "Google's Gemini Christmas film is in Malayalam and built on Kerala's carol groups; a small shop can write festival wishes the way its own area speaks.",
+ "scenes": [
+  {
+   "theme": "dark",
+   "say": "बिल्ली को पूरा देखा। अब, आपकी फ़ेस्टिवल विश?",
+   "text": "Billi ko *poora* dekha. Ab, aapki festival *wish?*",
+   "visual": {
+    "type": "hook",
+    "kicker": "Ek festival story",
+    "icon": "chat"
+   }
+  },
+  {
+   "theme": "light",
+   "say": "हर साल वही टेम्पलेट वाली विश, कोई क्यों पढ़े?",
+   "text": "Har saal wahi *template* wali wish, koi kyun padhe?",
+   "visual": {
+    "type": "chat",
+    "title": "Aapki Dukaan",
+    "messages": [
+     {
+      "from": "us",
+      "text": "Merry Christmas to you and your family",
+      "on": 1
+     },
+     {
+      "from": "us",
+      "text": "Happy New Year to you and your family",
+      "on": 4
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "गूगल ने जेमिनाई की क्रिसमस फ़िल्म, Malayalam में बनाई।",
+   "text": "Google ne Gemini ki Christmas film, *Malayalam* mein banayi.",
+   "visual": {
+    "type": "stack",
+    "title": "Google Gemini",
+    "items": [
+     {
+      "icon": "play",
+      "title": "Christmas film",
+      "sub": "Smashing Christmas",
+      "on": 4
+     },
+     {
+      "icon": "globe",
+      "title": "Malayalam mein",
+      "sub": "Kerala ki bhasha",
+      "on": 6
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "सैंटा बने बाबू एंटनी, और साथ में केरल की कैरल टोली।",
+   "text": "Santa bane *Babu* *Antony,* aur saath mein Kerala ki carol toli.",
+   "visual": {
+    "type": "stack",
+    "items": [
+     {
+      "icon": "star",
+      "title": "Babu Antony",
+      "sub": "Santa ke role mein",
+      "on": 2
+     },
+     {
+      "icon": "home",
+      "title": "Carol toli",
+      "sub": "Mohalle wali",
+      "on": 9
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "बर्फ़ वाला क्रिसमस नहीं, अपने यहाँ वाला क्रिसमस।",
+   "text": "Barf wala Christmas nahi, *apne* *yahan* wala Christmas.",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Barf",
+     "Chimney"
+    ],
+    "right": [
+     "Carol toli",
+     "Apni bhasha"
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "सबक सीधा है। विश ऐसी लिखो, जो आपके मोहल्ले जैसी लगे।",
+   "text": "Sabak seedha hai. Wish aisi likho, jo aapke *mohalle* jaisi lage.",
+   "visual": {
+    "type": "phone",
+    "hook": "Apne ilaake wali wish",
+    "marks": [
+     {
+      "label": "Apni bhasha",
+      "on": 7
+     },
+     {
+      "label": "Apni rasam",
+      "on": 9
+     }
+    ]
+   }
+  },
+  {
+   "theme": "light",
+   "say": "पुणे में दुकान है? तो संक्रांति पर लिखो, तिळगुळ घ्या, गोड गोड बोला।",
+   "text": "Pune mein dukaan hai? Toh Sankranti par likho, *tilgul* *ghya,* god god bola.",
+   "visual": {
+    "type": "chat",
+    "title": "Aapki Dukaan, Pune",
+    "messages": [
+     {
+      "from": "us",
+      "text": "Tilgul ghya, god god bola!",
+      "on": 8
+     },
+     {
+      "from": "them",
+      "text": "Tumhala pan shubhechha!",
+      "on": 12
+     }
+    ]
+   }
+  },
+  {
+   "theme": "dark",
+   "say": "ऐसी विश चाहिए? कमेंट में लिखो, अपना।",
+   "text": "Aisi wish chahiye? Comment mein likho, *APNA.*",
+   "visual": {
+    "type": "cta",
+    "word": "APNA",
+    "note": "Apne shehar ka naam bhi likho"
+   }
+  },
+  {
+   "theme": "dark",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ],
+ "voiceNote": "Redo of 2026-12-29 (voice checker example): all Hindi and spoken English in Devanagari, no '...', commas where a person breathes, one take."
+}

@@ -28,6 +28,9 @@ You are given the queue folder `brand/queue/<date>/` and the reel spec `engine/r
    - **Engine:** a fallback engine (edge-tts, Madhur, Swara) is always FAIL. Say "ElevenLabs had no credits or failed" in notes.
    - If the transcript could not run, it is FAIL ("could not check by transcript"), so a person listens before it posts.
 
+   - **Owner's pronunciation rules:** `brand/pronunciations.json` lists words the owner heard said wrong. A `say` line that uses a `wrong` spelling always fails; the fix is the rule's `use` spelling, or, when `use` is null, leaving the word out of `say` (keep it on screen and in the caption). Never add or change a rule yourself: only the owner's own word does.
+   - **Listen list:** the report's `listen_list` has every hard word (names, places, English and regional words) with its time. Speech-to-text guesses names from habit, so it can hear "मलयालम" even when the voice said it wrong. Put the listen list in your notes, so a person checks those seconds by ear.
+
 3. For every fail, write the exact fix as a change to a `say` line or to the voice settings, so the maker can apply it without thinking:
    - Hindi words in Devanagari; English words the voice misreads in Devanagari as they sound (ads → ऐड्स, wish → विश); numbers spelled out.
    - Put a comma where a person would breathe and a full stop at the end of a thought; remove "..." (it makes dead air); split a line of more than 14 words.

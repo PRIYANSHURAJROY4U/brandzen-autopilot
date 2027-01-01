@@ -1,0 +1,11 @@
+{
+  "about": "Words the owner heard the voice say wrong. The voice checker fails any `say` line that uses a spelling in `wrong`; `use` is the spelling the owner approved by ear (null = not approved yet). Only the owner's word adds or changes a rule.",
+  "rules": [
+    {
+      "word": "Malayalam",
+      "wrong": ["मलयालम"],
+      "use": null,
+      "when": "owner, 2027-01-01, cat-hook reel redo"
+    }
+  ]
+}

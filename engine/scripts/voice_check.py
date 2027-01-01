@@ -29,7 +29,7 @@ Checks (each is measured, each failure names where it is):
 
 Exit code 0 = PASS, 1 = FAIL, 2 = could not run. The JSON report is written either way.
 """
-import argparse, difflib, json, math, os, re, subprocess, sys, tempfile, urllib.request
+import argparse, difflib, json, math, os, re, subprocess, sys, tempfile, unicodedata, urllib.request
 
 import numpy as np
 
@@ -299,6 +299,148 @@ def transcript_repeats(script_toks, heard):
     return out
 
 
+# ---------------------------------------------------------------- hard words, one at a time
+# A speech model that hears a whole sentence fixes small slips from context ("मलयालम" comes out right even
+# when the voice said it wrong). So every hard word (names, places, English words, regional words) is cut
+# out alone, with silence around it, and transcribed again without any context. Owner, 2027-01-01:
+# "Malayalam spell is wrong in voice ... needs perfection from checker".
+VOWEL_SIGNS = {"ा": "aa", "ि": "i", "ी": "ii", "ु": "u", "ू": "uu", "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au",
+               "ॅ": "e", "ॉ": "o", "ं": "n", "ँ": "n", "ः": "h"}
+INDEP = {"अ": "a", "आ": "aa", "इ": "i", "ई": "ii", "उ": "u", "ऊ": "uu", "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au",
+         "ऑ": "o", "ऍ": "e"}
+PH_CONS = {"क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "n", "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
+           "ट": "T", "ठ": "Th", "ड": "D", "ढ": "Dh", "ण": "N", "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n",
+           "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l", "ळ": "L", "ऴ": "zh", "व": "v",
+           "श": "sh", "ष": "sh", "स": "s", "ह": "h"}
+NUKTA = {"क": "q", "ख": "kh", "ग": "g", "ज": "z", "फ": "f", "ड": "R", "ढ": "Rh"}
+
+
+def phonetic(word):
+    """A sound spelling that keeps vowels, so 'मलयालम' (malayaalam) and 'मल्यालम' (malyaalam) differ."""
+    w = unicodedata.normalize("NFC", word)
+    w = re.sub(r"[^\w\u0900-\u097F]|[\u0964\u0965]", "", w).replace("\u200d", "").replace("\u200c", "")
+    if not DEV.search(w):
+        w = w.lower()
+        for a, b in (("ee", "ii"), ("oo", "uu"), ("w", "v"), ("ph", "f"), ("q", "k"), ("x", "ks"), ("ck", "k"), ("z", "j")):
+            w = w.replace(a, b)
+        w = re.sub(r"c(?=[eiy])", "s", w)
+        w = re.sub(r"c(?!h)", "k", w)
+        return w
+    out, chars = [], list(unicodedata.normalize("NFD", w))
+    i = 0
+    while i < len(chars):
+        ch = chars[i]
+        nxt = chars[i + 1] if i + 1 < len(chars) else ""
+        if ch in PH_CONS:
+            c = PH_CONS[ch]
+            if nxt == "\u093c":
+                c = NUKTA.get(ch, c)
+                i += 1
+                nxt = chars[i + 1] if i + 1 < len(chars) else ""
+            out.append(c)
+            if nxt == "\u094d":
+                i += 2
+                continue
+            if nxt in ("ं", "ँ", "ः"):
+                out.append("a" + VOWEL_SIGNS[nxt])
+                i += 2
+                continue
+            if nxt in VOWEL_SIGNS:
+                out.append(VOWEL_SIGNS[nxt])
+                i += 2
+                continue
+            out.append("a")  # inherent vowel; the final one is dropped below (Hindi drops it at a word end)
+        elif ch in INDEP:
+            out.append(INDEP[ch])
+        elif ch in VOWEL_SIGNS:
+            out.append(VOWEL_SIGNS[ch])
+        i += 1
+    s = "".join(out)
+    if len(s) > 2 and s.endswith("a") and not s.endswith("aa") and out and out[-1] == "a":
+        s = s[:-1]
+    # Coarsen what speech-to-text spells either way.
+    s = s.lower().replace("aa", "a").replace("ii", "i").replace("uu", "u").replace("w", "v").replace("z", "j")
+    return s
+
+
+def loose(p):
+    p = p.replace("aa", "a").replace("ii", "i").replace("uu", "u").replace("ee", "i").replace("oo", "u")
+    p = p.replace("ph", "f").replace("sh", "s").replace("th", "t").replace("dh", "d").replace("kh", "k").replace("gh", "g").replace("bh", "b").replace("jh", "j").replace("chh", "ch")
+    return re.sub(r"(.)\1+", r"\1", p)
+
+
+def hard_words(spec, lines):
+    """(line, index in the script, say word) of every word that a Hindi voice may say wrong."""
+    scenes = [s for s in (spec.get("scenes") or spec.get("beats") or spec.get("lines") or []) if s.get("say")]
+    extra = {w.strip("*.,?!") for w in spec.get("checkWords", [])}
+    out, k = [], 0
+    for n, s in enumerate(scenes, 1):
+        say = tokens(s["say"])
+        text = tokens(s.get("text", "")) if s.get("text") else []
+        for i, t in enumerate(say):
+            roman = re.sub(r"[^A-Za-z]", "", text[i]) if len(text) == len(say) else ""
+            bare = re.sub(r"[^\w\u0900-\u097F]|[\u0964\u0965]", "", t)
+            hard = (
+                bare in extra or LAT.search(t) is not None
+                or "\u093c" in unicodedata.normalize("NFD", t) or "ळ" in t or "ऴ" in t
+                or (roman[:1].isupper() and roman.lower() not in ROMAN_HINDI and len(bare) >= 3)
+                or (roman and roman.lower() not in ROMAN_HINDI and len(roman) >= 6)
+            )
+            if hard:
+                out.append((n, k, t))
+            k += 1
+    return out
+
+
+def syllables(x):
+    """Vowel peaks in a short clip: a rough count of syllables actually spoken."""
+    if len(x) < int(0.1 * SR):
+        return 0
+    hop = int(0.01 * SR)
+    spec = np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(x, int(0.025 * SR))[::hop] * np.hanning(int(0.025 * SR)), 512))
+    f = np.fft.rfftfreq(512, 1 / SR)
+    band = spec[:, (f > 300) & (f < 2500)].sum(axis=1)
+    e = 20 * np.log10(band + 1e-9)
+    e = np.convolve(e, np.ones(5) / 5, "same")
+    thr = e.max() - 18
+    peaks, last = 0, -99
+    for i in range(1, len(e) - 1):
+        if e[i] > thr and e[i] >= e[i - 1] and e[i] > e[i + 1]:
+            lo = e[max(0, i - 8):i].min() if i > 0 else e[i]
+            if e[i] - lo >= 2.0 and i - last >= 9:
+                peaks += 1
+                last = i
+    return peaks
+
+
+def expected_syllables(word):
+    p = phonetic(word)
+    return max(1, len(re.findall(r"[aeiou]+", p)))
+
+
+def isolate(x, timeline, picks, path):
+    """Writes the hard words one after another with 1.2 s of silence between them. Returns their spans."""
+    gap = np.zeros(int(1.2 * SR), dtype=np.float32)
+    parts, spans, t = [gap], [], 1.2
+    for _, k, word in picks:
+        if k >= len(timeline):
+            continue
+        _, s, e = timeline[k]
+        a, b = max(0, int((s - 0.06) * SR)), min(len(x), int((e + 0.08) * SR))
+        clip = x[a:b].copy()
+        fade = min(len(clip) // 4, int(0.02 * SR))
+        if fade:
+            clip[:fade] *= np.linspace(0, 1, fade)
+            clip[-fade:] *= np.linspace(1, 0, fade)
+        spans.append((k, word, t, t + len(clip) / SR, syllables(clip), a / SR, b / SR))
+        parts += [clip, gap]
+        t += len(clip) / SR + 1.2
+    y = np.concatenate(parts)
+    pcm = (np.clip(y, -1, 1) * 32767).astype("<i2").tobytes()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", path], input=pcm, check=True)
+    return spans
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -310,6 +452,8 @@ def main():
     ap.add_argument("--skip", type=float, default=0.0)
     ap.add_argument("--asr", default="auto", choices=["auto", "whisper", "eleven", "none"])
     ap.add_argument("--transcript", help="JSON [[word, start, end], ...] from a speech-to-text run done elsewhere (must hear the audio, not echo the script)")
+    ap.add_argument("--hard-words-transcript", help="JSON [[word, start, end], ...] of the hard-words file (written next to --out as *-hard-words.wav), transcribed elsewhere")
+    ap.add_argument("--pronunciations", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "brand", "pronunciations.json"))
     ap.add_argument("--require-transcript", action="store_true")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -346,6 +490,17 @@ def main():
                 break
         if re.search(r"\d", l):
             warns.append(f"script line {n}: digits in `say`; spell numbers out as spoken.")
+    # Words the owner heard said wrong: each correction is a rule, so the same mistake never comes back.
+    if a.pronunciations and os.path.exists(a.pronunciations):
+        rules = json.load(open(a.pronunciations, encoding="utf8")).get("rules", [])
+        bare = lambda t: re.sub(r"[^\w\u0900-\u097F]|[\u0964\u0965]", "", t).lower()
+        for n, l in enumerate(lines, 1):
+            for t in tokens(l):
+                for r in rules:
+                    if bare(t) in {bare(w) for w in r.get("wrong", [])}:
+                        use = r.get("use")
+                        fails.append(f"pronunciation: line {n} spells '{r['word']}' as '{t}', which the owner heard said wrong ({r.get('when', '')})."
+                                     + (f" Write it as '{use}'." if use else " No approved spelling yet: ask the owner, or leave the word out."))
     latin = [t for l in lines for t in tokens(l) if LAT.search(t) and re.sub(r"[^A-Za-z]", "", t).lower() not in ROMAN_HINDI]
     if len(latin) >= 3:
         warns.append(f"script: {len(latin)} English words in Roman letters inside `say` ({', '.join(latin[:6])}). A Hindi voice switches accent on them; write them in Devanagari as they sound (wish → विश).")
@@ -501,6 +656,40 @@ def main():
         fails.append(f"rate: {round(wpm)} words a minute, rushed (a calm Hinglish voice is about 130 to 180).")
     elif wpm < 95:
         fails.append(f"rate: {round(wpm)} words a minute, dragging.")
+
+    # ---- hard words, one at a time (needs the voice-only track and the word timings)
+    if timeline and not mixed:
+        picks = hard_words(spec, lines)
+        hw_wav = re.sub(r"\.json$", "", a.out) + "-hard-words.wav"
+        spans = isolate(x, timeline, picks, hw_wav) if picks else []
+        info["hard_words_file"] = hw_wav if spans else None
+        hw_engine, hw_heard = None, "no hard words"
+        if spans and a.hard_words_transcript:
+            hw_engine, hw_heard = "given transcript", [tuple(w) for w in json.load(open(a.hard_words_transcript, encoding="utf8"))]
+        elif spans and a.asr != "none":
+            hw_engine, hw_heard = transcribe(hw_wav, 0, a.asr)
+        rows, bad = [], []
+        info["hard_words_cuts"] = [[round(sa, 3), round(sb, 3), round(s0, 3), round(s1, 3), w] for _, w, s0, s1, _, sa, sb in spans]
+        for k, word, s0, s1, syl, _, _ in spans:
+            got = " ".join(w for w, ws, we in (hw_heard if hw_engine else []) if ws < s1 + 0.15 and we > s0 - 0.15) if hw_engine else None
+            row = {"word": word, "at": round(timeline[k][1], 2), "heard_alone": got, "syllables_heard": syl, "syllables_expected": expected_syllables(word)}
+            if hw_engine:
+                pe, pg = loose(phonetic(word)), loose(phonetic(got or ""))
+                score = difflib.SequenceMatcher(None, pe, pg).ratio() if pg else 0.0
+                row["match"] = round(score, 2)
+                syl_off = abs(syl - row["syllables_expected"]) >= 1
+                if score < 0.8 or (score < 0.95 and syl_off):
+                    bad.append(row)
+            rows.append(row)
+        info["hard_words"] = rows
+        info["listen_list"] = [f"{r['at']}s {r['word']}" for r in rows]
+        if hw_engine:
+            if bad:
+                # Speech-to-text guesses names from habit, so this is a lead to listen to, not proof.
+                warns.append("pronunciation: hard words that sounded different when heard alone: " + "; ".join(
+                    f"'{r['word']}' at {r['at']}s sounded like '{r['heard_alone'] or 'nothing clear'}' ({r['syllables_heard']} syllables, expected {r['syllables_expected']})" for r in bad[:6]))
+        elif spans:
+            warns.append(f"pronunciation: {len(spans)} hard words were not checked one at a time ({hw_heard}).")
 
     # ---- pitch movement
     f0 = pitch_track(x, mask)

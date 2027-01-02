@@ -1,0 +1,37 @@
+{
+ "date": "2027-01-02",
+ "type": "reel",
+ "topic": "Name the product for the customer's occasion, not only for the item (Lohri Office Pack, not just Gajak aur Rewari)",
+ "hook": "Order phoot gaya, galti naam ki.",
+ "commentWord": "MAUKA",
+ "pillar": "E-commerce and D2C selling (store launch, RTO and COD, marketplaces, retention)",
+ "why_now": "Lohri is under two weeks away. Trend idea: Instamart listed grapes as 'good luck grapes' for New Year's Eve (Mint story, read through a KioskNews copy; not named or quoted in the reel).",
+ "sources": [
+  "https://kiosknews.app/article/f80ab14e6c09ec00"
+ ],
+ "facts": "Neha, Aman, the chats and both packs are imagined examples. No numbers or results are claimed.",
+ "files": [
+  "upload.mp4"
+ ],
+ "caption": "Order phoot gaya, galti naam ki. 🪁\n\nCustomer ne poochha: Lohri ke liye kuch hai?\nJawab mein gaya \"Gajak aur Rewari\", bas cheez ka naam.\nUse baantne wala pack chahiye tha, aur woh naam mein dikha hi nahi.\nNaam mein mauka bhi likho: Lohri Office Pack.\nMenu ho ya catalogue, naam wahin badlo, aur wahi likho jo pack mein sach mein ho.\n(Reel ki chat ek example hai.)\n\nApne pack ka naam chahiye? Comment karo MAUKA.\nSave this. Share with a founder friend.\n\nLohri gifting, product naming, WhatsApp catalogue, festival marketing, small business marketing Hindi\n\n#BrandZen #Lohri2027 #FestivalMarketing #SmallBusinessIndia #ProductNaming #WhatsAppBusiness",
+ "voice": "Viraj",
+ "style": "chatstory",
+ "hookClip": "water-balloon-burst",
+ "status": "ready",
+ "review": {
+  "verdict": "PASS",
+  "score": 8,
+  "notes": "Second review passed all nine items. First review failed (weak clip link and payoff, faint stamp); fixed. Reviewer could not hear the audio. Optional: tag the chat as an example on screen."
+ },
+ "voiceReview": {
+  "verdict": "PASS",
+  "score": 8,
+  "notes": "Second check passed after fixing a rushed line. Viraj, one take. 187 wpm is close to the 190 limit; the opening word ऑर्डर was heard as 'On it up' when played alone, so listen once.",
+  "measured": {
+   "words_per_minute": 187,
+   "pitch_range_semitones": 11.4,
+   "sentence_pause_variation": 0.419,
+   "word_error_rate": 0.0
+  }
+ }
+}

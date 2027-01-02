@@ -1,0 +1,455 @@
+{
+ "verdict": "PASS",
+ "failed": [],
+ "warnings": [
+  "pronunciation: hard words that sounded different when heard alone: 'ऑर्डर' at 0s sounded like 'On it up.' (3 syllables, expected 2); 'सवाल' at 2.87s sounded like 'सवाल था' (2 syllables, expected 2); 'कैटलॉग' at 5.73s sounded like 'Catalog में...' (3 syllables, expected 3); 'बाँटने' at 10.38s sounded like 'बांटने वाला' (2 syllables, expected 3); 'कस्टमर,' at 19.74s sounded like 'Customer...' (3 syllables, expected 3); 'सवाल' at 20.84s sounded like 'सवाल पूछता' (1 syllables, expected 2)"
+ ],
+ "measured": {
+  "speech_seconds": 31.59,
+  "pauses": [
+   {
+    "at": 0.93,
+    "len": 0.4
+   },
+   {
+    "at": 2.24,
+    "len": 0.36
+   },
+   {
+    "at": 3.59,
+    "len": 0.48
+   },
+   {
+    "at": 5.16,
+    "len": 0.65
+   },
+   {
+    "at": 6.83,
+    "len": 0.33
+   },
+   {
+    "at": 8.71,
+    "len": 0.49
+   },
+   {
+    "at": 9.99,
+    "len": 0.33
+   },
+   {
+    "at": 11.81,
+    "len": 0.35
+   },
+   {
+    "at": 12.31,
+    "len": 0.13
+   },
+   {
+    "at": 13.26,
+    "len": 0.55
+   },
+   {
+    "at": 14.5,
+    "len": 0.27
+   },
+   {
+    "at": 15.66,
+    "len": 0.86
+   },
+   {
+    "at": 17.35,
+    "len": 0.13
+   },
+   {
+    "at": 18.45,
+    "len": 0.78
+   },
+   {
+    "at": 20.24,
+    "len": 0.24
+   },
+   {
+    "at": 22.97,
+    "len": 0.15
+   },
+   {
+    "at": 24.71,
+    "len": 0.95
+   },
+   {
+    "at": 26.98,
+    "len": 0.23
+   },
+   {
+    "at": 28.11,
+    "len": 0.55
+   },
+   {
+    "at": 30.04,
+    "len": 0.42
+   }
+  ],
+  "transcript_engine": "elevenlabs-scribe",
+  "transcript": "Order फूट गया, गलती नाम की। सवाल था, लोहड़ी के लिए कुछ है? Catalog में लिखा था, सिर्फ गजक और रेवड़ी। उसे चाहिए था बांटने वाला तैयार pack. माल वहीं था, पर नाम में मौका नहीं था। लिखना था, नाम में मौका भी। अब अगला customer वही सवाल पूछता है और नाम पढ़ते ही उसे अपना काम दिख जाता है। Menu हो या catalog, नाम वहीं बदलो। अपने pack का नाम चाहिए? Comment करो, मौका।",
+  "word_error_rate": 0.0,
+  "differences": [],
+  "repeats_heard": [],
+  "identical_stretches": [],
+  "pause_at_sentence_ends": [
+   0.36,
+   0.65,
+   0.49,
+   0.35,
+   0.13,
+   0.55,
+   0.86,
+   0.78,
+   0.95,
+   0.55,
+   0.42
+  ],
+  "pauses_without_punctuation": [],
+  "pause_between_lines": [
+   0.36,
+   0.65,
+   0.49,
+   0.35,
+   0.13,
+   0.86,
+   0.78,
+   0.95,
+   0.55
+  ],
+  "sentence_pause_variation": 0.419,
+  "line_pause_variation": 0.443,
+  "words_per_minute_by_line": [
+   148.0,
+   168.0,
+   150.0,
+   151.0,
+   156.0,
+   169.0,
+   171.0,
+   187.0,
+   157.0,
+   154.0
+  ],
+  "words_per_minute": 187,
+  "hard_words_file": "brand/queue/2027-01-02/voice-check-hard-words.wav",
+  "hard_words_cuts": [
+   [
+    0.0,
+    0.44,
+    1.2,
+    1.64,
+    "ऑर्डर"
+   ],
+   [
+    2.81,
+    3.345,
+    2.84,
+    3.375,
+    "सवाल"
+   ],
+   [
+    4.041,
+    4.518,
+    4.575,
+    5.052,
+    "लोहड़ी"
+   ],
+   [
+    5.675,
+    6.303,
+    6.252,
+    6.88,
+    "कैटलॉग"
+   ],
+   [
+    7.115,
+    7.638,
+    8.08,
+    8.603,
+    "सिर्फ़"
+   ],
+   [
+    8.241,
+    9.008,
+    9.803,
+    10.57,
+    "रेवड़ी।"
+   ],
+   [
+    9.134,
+    9.495,
+    11.77,
+    12.131,
+    "उसे"
+   ],
+   [
+    10.319,
+    10.877,
+    13.331,
+    13.889,
+    "बाँटने"
+   ],
+   [
+    11.015,
+    11.492,
+    15.089,
+    15.566,
+    "तैयार"
+   ],
+   [
+    12.405,
+    12.859,
+    16.766,
+    17.22,
+    "माल"
+   ],
+   [
+    16.517,
+    16.97,
+    18.42,
+    18.873,
+    "लिखना"
+   ],
+   [
+    19.685,
+    20.452,
+    20.073,
+    20.84,
+    "कस्टमर,"
+   ],
+   [
+    20.776,
+    21.148,
+    22.04,
+    22.412,
+    "सवाल"
+   ],
+   [
+    21.055,
+    21.52,
+    23.612,
+    24.077,
+    "पूछता"
+   ],
+   [
+    22.209,
+    22.651,
+    25.277,
+    25.719,
+    "पढ़ते"
+   ],
+   [
+    25.642,
+    26.083,
+    26.919,
+    27.36,
+    "मेन्यू"
+   ],
+   [
+    26.396,
+    27.186,
+    28.56,
+    29.35,
+    "कैटलॉग,"
+   ],
+   [
+    30.396,
+    30.838,
+    30.55,
+    30.992,
+    "कमेंट"
+   ],
+   [
+    31.058,
+    32.068,
+    32.192,
+    33.202,
+    "मौका।"
+   ]
+  ],
+  "hard_words": [
+   {
+    "word": "ऑर्डर",
+    "at": 0,
+    "heard_alone": "On it up.",
+    "syllables_heard": 3,
+    "syllables_expected": 2,
+    "match": 0.18
+   },
+   {
+    "word": "सवाल",
+    "at": 2.87,
+    "heard_alone": "सवाल था",
+    "syllables_heard": 2,
+    "syllables_expected": 2,
+    "match": 0.77
+   },
+   {
+    "word": "लोहड़ी",
+    "at": 4.1,
+    "heard_alone": "लोहड़ी के...",
+    "syllables_heard": 3,
+    "syllables_expected": 3,
+    "match": 0.86
+   },
+   {
+    "word": "कैटलॉग",
+    "at": 5.73,
+    "heard_alone": "Catalog में...",
+    "syllables_heard": 3,
+    "syllables_expected": 3,
+    "match": 0.0
+   },
+   {
+    "word": "सिर्फ़",
+    "at": 7.17,
+    "heard_alone": "सिर्फ...",
+    "syllables_heard": 2,
+    "syllables_expected": 1,
+    "match": 1.0
+   },
+   {
+    "word": "रेवड़ी।",
+    "at": 8.3,
+    "heard_alone": "रेवड़ी।",
+    "syllables_heard": 2,
+    "syllables_expected": 3,
+    "match": 1.0
+   },
+   {
+    "word": "उसे",
+    "at": 9.19,
+    "heard_alone": "उसे...",
+    "syllables_heard": 2,
+    "syllables_expected": 2,
+    "match": 1.0
+   },
+   {
+    "word": "बाँटने",
+    "at": 10.38,
+    "heard_alone": "बांटने वाला",
+    "syllables_heard": 2,
+    "syllables_expected": 3,
+    "match": 0.78
+   },
+   {
+    "word": "तैयार",
+    "at": 11.08,
+    "heard_alone": "तैयार।",
+    "syllables_heard": 2,
+    "syllables_expected": 2,
+    "match": 1.0
+   },
+   {
+    "word": "माल",
+    "at": 12.47,
+    "heard_alone": "माल...",
+    "syllables_heard": 1,
+    "syllables_expected": 1,
+    "match": 1.0
+   },
+   {
+    "word": "लिखना",
+    "at": 16.58,
+    "heard_alone": "लिखना था...",
+    "syllables_heard": 3,
+    "syllables_expected": 3,
+    "match": 0.86
+   },
+   {
+    "word": "कस्टमर,",
+    "at": 19.74,
+    "heard_alone": "Customer...",
+    "syllables_heard": 3,
+    "syllables_expected": 3,
+    "match": 0.62
+   },
+   {
+    "word": "सवाल",
+    "at": 20.84,
+    "heard_alone": "सवाल पूछता",
+    "syllables_heard": 1,
+    "syllables_expected": 2,
+    "match": 0.56
+   },
+   {
+    "word": "पूछता",
+    "at": 21.11,
+    "heard_alone": "पूछता है।",
+    "syllables_heard": 2,
+    "syllables_expected": 3,
+    "match": 0.82
+   },
+   {
+    "word": "पढ़ते",
+    "at": 22.27,
+    "heard_alone": "पढ़ते ही...",
+    "syllables_heard": 2,
+    "syllables_expected": 3,
+    "match": 0.88
+   },
+   {
+    "word": "मेन्यू",
+    "at": 25.7,
+    "heard_alone": "Menu हो...",
+    "syllables_heard": 2,
+    "syllables_expected": 2,
+    "match": 0.0
+   },
+   {
+    "word": "कैटलॉग,",
+    "at": 26.46,
+    "heard_alone": "Catalog.",
+    "syllables_heard": 2,
+    "syllables_expected": 3,
+    "match": 0.93
+   },
+   {
+    "word": "कमेंट",
+    "at": 30.46,
+    "heard_alone": "Comment कर...",
+    "syllables_heard": 3,
+    "syllables_expected": 2,
+    "match": 0.44
+   },
+   {
+    "word": "मौका।",
+    "at": 31.12,
+    "heard_alone": "मौका।",
+    "syllables_heard": 2,
+    "syllables_expected": 2,
+    "match": 1.0
+   }
+  ],
+  "listen_list": [
+   "0s ऑर्डर",
+   "2.87s सवाल",
+   "4.1s लोहड़ी",
+   "5.73s कैटलॉग",
+   "7.17s सिर्फ़",
+   "8.3s रेवड़ी।",
+   "9.19s उसे",
+   "10.38s बाँटने",
+   "11.08s तैयार",
+   "12.47s माल",
+   "16.58s लिखना",
+   "19.74s कस्टमर,",
+   "20.84s सवाल",
+   "21.11s पूछता",
+   "22.27s पढ़ते",
+   "25.7s मेन्यू",
+   "26.46s कैटलॉग,",
+   "30.46s कमेंट",
+   "31.12s मौका।"
+  ],
+  "pitch_median_hz": 154,
+  "pitch_range_semitones": 11.4
+ },
+ "engine": "Viraj",
+ "audio": "engine/out/brandzen-mauke-ka-naam/voice.wav",
+ "spec": "engine/reels/brandzen-mauke-ka-naam.json",
+ "note": "Measured by voice_check.py. Nobody listened: a person should still hear the reel once."
+}

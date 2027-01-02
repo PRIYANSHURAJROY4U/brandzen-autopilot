@@ -1,0 +1,153 @@
+{
+ "brand": "brandzen",
+ "format": "chatstory",
+ "contacts": {
+  "a": {
+   "name": "Neha",
+   "sub": "customer",
+   "color": "#5b4b8a"
+  },
+  "b": {
+   "name": "Aman",
+   "sub": "agla customer",
+   "color": "#1f8a5b"
+  }
+ },
+ "start": "a",
+ "clock": "5:10 PM",
+ "beats": [
+  {
+   "kind": "hook",
+   "say": "ऑर्डर फूट गया, गलती नाम की।",
+   "text": "Order *phoot* gaya, galti naam ki."
+  },
+  {
+   "say": "सवाल था, लोहड़ी के लिए कुछ है?",
+   "text": "Sawaal tha, *Lohri* ke liye kuch hai?",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Lohri ke liye kuch hai?",
+     "time": "5:10 PM",
+     "on": 0
+    }
+   ]
+  },
+  {
+   "say": "कैटलॉग में लिखा था, सिर्फ़ गजक और रेवड़ी।",
+   "text": "Catalogue mein likha tha, sirf *gajak* aur rewari.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "me",
+     "card": {
+      "title": "Gajak aur Rewari",
+      "button": "View"
+     },
+     "time": "5:12 PM",
+     "on": 3
+    }
+   ]
+  },
+  {
+   "say": "उसे चाहिए था, बाँटने वाला तैयार पैक।",
+   "text": "Use chahiye tha, baantne wala *taiyaar* pack.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Office mein baantne wala pack chahiye",
+     "time": "5:13 PM",
+     "on": 2
+    }
+   ]
+  },
+  {
+   "say": "माल वही था। पर नाम में, मौका नहीं था।",
+   "text": "Maal wahi tha, par naam mein *mauka* nahi tha.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Rehne dijiye, kahin aur dekhti hoon",
+     "time": "5:16 PM",
+     "on": 0
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "लिखना था, नाम में मौका भी।",
+   "text": "Likhna tha, naam mein *mauka* bhi.",
+   "events": [
+    {
+     "type": "tip",
+     "label": "!",
+     "title": "Naam mein mauka",
+     "on": 0
+    }
+   ]
+  },
+  {
+   "say": "अब अगला कस्टमर, वही सवाल पूछता है।",
+   "text": "Ab agla customer, wahi *sawaal* poochhta hai.",
+   "events": [
+    {
+     "type": "switch",
+     "to": "b",
+     "on": 0
+    },
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Lohri ke liye kuch hai?",
+     "time": "5:20 PM",
+     "on": 4
+    }
+   ]
+  },
+  {
+   "say": "और नाम पढ़ते ही, उसे अपना काम दिख जाता है।",
+   "text": "Aur naam padhte hi, use apna kaam *dikh* jaata hai.",
+   "events": [
+    {
+     "type": "msg",
+     "from": "me",
+     "card": {
+      "title": "Lohri Office Pack",
+      "button": "View"
+     },
+     "time": "5:21 PM",
+     "on": 0
+    },
+    {
+     "type": "msg",
+     "from": "them",
+     "text": "Haan, yahi chahiye tha!",
+     "time": "5:22 PM",
+     "on": 6
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "say": "मेन्यू हो या कैटलॉग, नाम वहीं बदलो।",
+   "text": "Menu ho ya catalogue, naam *wahin* badlo."
+  },
+  {
+   "kind": "cta",
+   "say": "अपने पैक का नाम चाहिए? कमेंट करो, मौका।",
+   "text": "Apne pack ka naam chahiye? Comment karo *MAUKA*.",
+   "word": "MAUKA",
+   "note": "Apne product ke liye"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "sources": [
+  "https://kiosknews.app/article/f80ab14e6c09ec00"
+ ],
+ "facts": "Customer, chat and packs are imagined examples. No numbers or results are claimed."
+}
